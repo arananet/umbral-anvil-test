@@ -1,0 +1,218 @@
+name: anvil-execute
+
+# Execute mode line for anvil-arena-test. One work order per branch:
+# pushing to anvil/run-wo-gh-<issue> runs work-orders/issue-<issue>.json
+# through the ANVIL sdlc-default pipeline with a real runtime executing
+# the stations, commits the run evidence and the product back to the
+# same branch, and comments the run report on the issue. The branch is
+# the trigger because the vault PAT cannot dispatch workflows or apply
+# labels. The evidence commit this workflow pushes uses GITHUB_TOKEN,
+# which does not retrigger workflows, so a run cannot loop on itself.
+#
+# Nothing here merges to main and nothing deploys: every run stops at
+# the human gate on its branch.
+
+on:
+  push:
+    branches: [anvil/run-wo-gh-*]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Issue number whose work order runs (branch anvil/run-wo-gh-<n> must be checked out)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: anvil-execute-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  anvil-execute:
+    name: Run the ANVIL line in execute mode
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      ANTHROPIC_BASE_URL: https://gateway.ai.cloudflare.com/v1/693ae9c587f1f2c34328bb47447366b0/arananet-ai-gateway/anthropic
+      ANTHROPIC_API_KEY: <redacted>
+      ANTHROPIC_CUSTOM_HEADERS: "cf-aig-authorization: Bearer ${{ secrets.CF_AIG_TOKEN }}"
+      CF_AI_API_TOKEN: ${{ secrets.CF_AI_API_TOKEN }}
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+    steps:
+      - name: Resolve the work order from the branch
+        id: wo
+        env:
+          INPUT_ISSUE: ${{ inputs.issue_number }}
+        run: |
+          if [ -n "${INPUT_ISSUE}" ]; then N="${INPUT_ISSUE}"; else N="${GITHUB_REF_NAME##*-}"; fi
+          echo "issue=${N}" >> "${GITHUB_OUTPUT}"
+          echo "id=wo-gh-${N}" >> "${GITHUB_OUTPUT}"
+          echo "Work order wo-gh-${N} (issue ${N})"
+
+      - name: Check out this repository
+        uses: actions/checkout@v4
+
+      - name: Check out the ANVIL factory
+        uses: actions/checkout@v4
+        with:
+          repository: arananet/anvil-factory
+          path: .anvil-factory
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install the station runtimes
+        run: |
+          npm install -g @anthropic-ai/claude-code @openai/codex
+          claude --version
+          codex --version
+
+      - name: Install the checks harness browser
+        run: |
+          npm --prefix tools/checks ci
+          npx --prefix tools/checks playwright install --with-deps chromium
+
+      - name: Gateway smoke for the pinned station models
+        id: smoke
+        env:
+          WO_FILE: work-orders/issue-${{ steps.wo.outputs.issue }}.json
+        run: |
+          BUILDER_MODEL=$(python3 -c "import json; print(json.load(open('anvil.yaml'))['stations']['builder']['model'])")
+          echo "Builder model pinned for this run: ${BUILDER_MODEL}"
+          case "${BUILDER_MODEL}" in
+            gpt-*|openai/*)
+              echo "Astra route: unified endpoint smoke (the form the line uses)."
+              python3 - <<'PYEOF'
+          import json, urllib.request
+          req = urllib.request.Request(
+              "https://api.cloudflare.com/client/v4/accounts/693ae9c587f1f2c34328bb47447366b0/ai/v1/chat/completions",
+              data=json.dumps({"model": "openai/gpt-6.3-astra", "max_completion_tokens": 16,
+                               "messages": [{"role": "user", "content": "Reply with exactly: ASTRA_OK"}]}).encode(),
+              method="POST")
+          req.add_header("Content-Type", "application/json")
+          req.add_header("User-Agent", "claude-cli/2.1.318 (external, sdk-cli)")
+          import os
+          req.add_header("Authorization", "Bearer " + os.environ["CF_AI_API_TOKEN"])
+          req.add_header("cf-aig-gateway-id", "arananet-ai-gateway")
+          with urllib.request.build_opener(urllib.request.HTTPErrorProcessor()).open(req, timeout=120) as resp:
+              body = json.loads(resp.read().decode())
+          reply = body["choices"][0]["message"]["content"].strip()
+          print("Astra reply:", reply)
+          assert reply == "ASTRA_OK", "unexpected Astra reply"
+          print("Astra smoke passed.")
+          PYEOF
+              ;;
+            *)
+              REPLY=$(claude -p "Reply with exactly: GATEWAY_OK" --model "${BUILDER_MODEL}" --output-format text)
+              echo "Gateway reply: ${REPLY}"
+              CLEAN=$(printf '%s' "${REPLY}" | tr -d '[:space:]')
+              if [ "${CLEAN}" != "GATEWAY_OK" ]; then
+                echo "Gateway smoke failed for ${BUILDER_MODEL}. Stopping before the line runs."
+                exit 1
+              fi
+              echo "Gateway smoke passed for ${BUILDER_MODEL}."
+              ;;
+          esac
+
+      - name: Run the ANVIL line in execute mode
+        id: line
+        run: |
+          PYTHONPATH=.anvil-factory python3 -m anvil.cli run . \
+            --pipeline .anvil-factory/pipelines/sdlc-default.json \
+            --work-order "work-orders/issue-${{ steps.wo.outputs.issue }}.json" \
+            --execute
+
+      - name: Commit the run evidence and the product back to the branch
+        if: always() && steps.smoke.outcome == 'success'
+        env:
+          WO_ID: ${{ steps.wo.outputs.id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat > run-diff.txt || true
+          if git diff --cached --quiet; then
+            echo "The run produced no file changes to commit."
+            exit 0
+          fi
+          VERDICT=$(python3 -c "import json; print(json.load(open('runs/${WO_ID}/report.json'))['verdict'])" 2>/dev/null || echo "no-report")
+          git commit -m "ANVIL execute run ${WO_ID}: verdict ${VERDICT}" -m "Stations executed through the Cloudflare AI Gateway. Product and run evidence included; see runs/${WO_ID}/. Human gate: nothing merged."
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Comment the run report on the issue
+        if: always() && steps.smoke.outcome == 'success'
+        env:
+          GH_TOKEN: <redacted>
+          WO_ID: ${{ steps.wo.outputs.id }}
+          ISSUE_NUMBER: ${{ steps.wo.outputs.issue }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os
+          from pathlib import Path
+          wo_id = os.environ["WO_ID"]
+          run_url = os.environ["RUN_URL"]
+          branch = os.environ["BRANCH"]
+          report_path = Path(f"runs/{wo_id}/report.json")
+          if not report_path.exists():
+              lines = [
+                  "## ANVIL execute run report",
+                  "",
+                  f"The executed run of {wo_id} did not produce a report.json, so there is no verdict to report. "
+                  f"See the workflow run for the failure: {run_url}",
+              ]
+              Path("comment.md").write_text("\n".join(lines) + "\n")
+              raise SystemExit(0)
+          report = json.loads(report_path.read_text())
+          lines = [
+              "## ANVIL execute run report",
+              "",
+              f"Work order: {report['work_order_id']}",
+              f"Pipeline: {report['pipeline']}",
+              f"Approver verdict: {report['verdict']}",
+              f"Human review required: {report['human_required']}",
+              "",
+              "| Station | Status | Configured model | Executed model |",
+              "|---|---|---|---|",
+          ]
+          for step in report.get("steps", []):
+              lines.append(
+                  f"| {step['station']} | {step['status']} | "
+                  f"{step.get('configured_model')} | {step.get('executed_model')} |"
+              )
+          skills = report.get("skills") or report.get("skill_resolution") or {}
+          if skills:
+              lines += ["", "Skill resolution: " + json.dumps(skills)[:1200]]
+          diff_path = Path("run-diff.txt")
+          if diff_path.exists() and diff_path.read_text().strip():
+              lines += ["", f"Files changed by the run (committed to `{branch}`):", "",
+                        "```", diff_path.read_text().strip()[:4000], "```"]
+          lines += [
+              "",
+              "This run EXECUTED its stations through the owner's Cloudflare AI Gateway. "
+              "It stops at the human gate on this branch: nothing merged, nothing published.",
+              f"Workflow run: {run_url}",
+          ]
+          Path("comment.md").write_text("\n".join(lines) + "\n")
+          print(f"Verdict: {report['verdict']}")
+          PYEOF
+          gh issue comment "${ISSUE_NUMBER}" --body-file comment.md
+
+      - name: Upload the run directory
+        if: always() && steps.smoke.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: anvil-execute-run-${{ steps.wo.outputs.id }}
+          path: runs/
+          if-no-files-found: ignore
