@@ -1,0 +1,10 @@
+{
+ "dependencies": {
+  "playwright": "1.57.0"
+ },
+ "description": "Deterministic checks harness for the umbral spec (C1 to C5 + S6). Operator infrastructure, not a runtime dependency of the page.",
+ "name": "umbral-checks",
+ "private": true,
+ "type": "module",
+ "version": "0.1.0"
+}

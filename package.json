@@ -1,0 +1,7 @@
+{
+  "name": "umbral-anvil-test",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Disposable ANVIL consumer for the Umbral comparison: one brief, the full factory line on GPT-6.3 Astra, compared against a direct pass and a hand built proof."
+}
