@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbral</title>
+<link rel="icon" href="data:,">
+<style>
+body {margin:0;overflow:hidden;touch-action:none;user-select:none;color:#171717;font-family:Georgia,serif}
+canvas {display:block;width:100vw;height:100dvh}
+header {position:absolute;left:8%;top:21%;text-shadow:0 0 12px white,0 0 24px white}
+h1 {font:normal min(9vw,16vh)/1 Georgia,serif;letter-spacing:-.065em;margin:0 0 .22em}
+header.finished {background:#fafafaf5;padding:24px}
+small,button,output {font:600 clamp(10px,1vw,14px) sans-serif;letter-spacing:.18em;text-transform:uppercase}
+button,output {background:#181818;color:white;border:0;padding:0 20px;min-height:48px;cursor:pointer}
+header button {display:block;margin-top:4vh}
+output {position:absolute;top:4%;left:5%;line-height:48px;cursor:default}
+nav {position:absolute;bottom:3%;left:5%;right:5%}
+nav button {border-radius:50%;width:58px;height:58px;font:22px serif;padding:0}
+#jump {float:right}
+aside {position:absolute;bottom:5%;left:8%;font:14px sans-serif}
+@media(pointer:coarse),(max-width:700px){aside{display:none}h1{font-size:14vw}header{left:5%}small{letter-spacing:.08em}}
+@media(pointer:fine) and (min-width:701px){nav{display:none}}
+</style>
+<canvas aria-label="A wanderer among bamboo"></canvas>
+ <header><h1>Umbral</h1><small>Gather five ink moons</small><button>Enter &nbsp; →</button></header>
+<output hidden></output>
+<aside>← &nbsp; → &nbsp; Walk　　 Space &nbsp; Jump　　 P &nbsp; Pause</aside>
+<nav hidden><button id="left" aria-label="Left">←</button> <button id="right" aria-label="Right">→</button><button id="pause" aria-label="Pause">Ⅱ</button><button id="jump" aria-label="Jump">↑</button></nav>
+<script src="js/game.js"></script>
+</html>

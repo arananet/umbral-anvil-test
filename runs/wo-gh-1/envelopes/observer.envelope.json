@@ -1,0 +1,15 @@
+{
+  "schema": "anvil/envelope@1",
+  "from_station": "observer",
+  "to_station": null,
+  "work_order_id": "wo-gh-1",
+  "artifact_path": "runs/wo-gh-1/observer.output.md",
+  "status": "executed",
+  "created_at": "2026-12-28T21:09:55.429809+00:00",
+  "configured_model": "gpt-6.3-astra",
+  "executor": {
+    "kind": "command",
+    "detail": "python3"
+  },
+  "executed_model": "gpt-6.3-astra"
+}

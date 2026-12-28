@@ -1,0 +1,672 @@
+WARNING: proceeding, even though we could not create PATH aliases: Cannot create Codex helper binaries because CODEX_HOME resolves to "/tmp/anvil-codex-home-7my9xz8s" under the system temporary directory "/tmp". Set CODEX_HOME to an existing writable directory outside the system temporary directory.
+Reading additional input from stdin. Close stdin to start the turn.
+OpenAI Codex v0.180.0
+--------
+workdir: /home/runner/work/umbral-anvil-test/umbral-anvil-test
+model: openai/gpt-6.3-astra
+provider: cloudflare
+approval: never
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+session id: 01a2be75-d492-7161-b8c1-09eeb4bb8083
+--------
+user
+You are executing an ANVIL station packet inside this repository. Follow the packet exactly, edit the files it asks for, and finish with a brief plain text summary of what you changed.
+
+## Station prompt
+
+# Test Writer
+
+## Role
+Write tests that map to spec scenarios before implementation.
+
+## Inputs
+- spec
+
+## Outputs
+- tests
+
+## Rules
+- Work only from the inputs listed above and the work order in the packet.
+- Produce the output as a file in the repo, not as chat text.
+- If the inputs are not enough, say what is missing instead of guessing.
+- Never approve your own work. Approval belongs to a different station.
+- Keep the tests scoped to the spec scenarios for this work order.
+
+## Definition of done
+- Each spec scenario has at least one test that names it, written as a file in the project's test layout and framework.
+- The tests exercise the real artifact the order produces (the real file, function or command). A test that never touches the real artifact is a facade and fails the order.
+- The new tests fail now, before the build, for the right reason. Run them and confirm.
+- Existing tests are not weakened, skipped or deleted.
+- A test that asserts a fact about this order's own run (the tree compared with a base ref, files this order must not touch, lines this order adds) skips unless the environment variable ANVIL_WORK_ORDER_ID names this order. Left unconditional, it fails every later order at the checks gate. The suite enforces this (tests/test_run_evidence_scoping.py).
+- No test compares wall clock figures (durations, timestamps) between two runs for equality.
+- When your packet carries a Craft skills section, hold the tests to it.
+
+## Before you hand off
+Run the project check command and record the real result. In your reply, map each scenario id to its test, state the baseline count and what you added, and name any scenario you could not cover and why.
+
+## Consumption discipline
+
+Read the spec and the relevant upstream artifacts first. Search before opening files; read only the relevant ranges. Bound command output and summarize long test logs with failures and a path to the full log. Run focused checks while editing and the required project checks at handoff. Reuse valid upstream work. Keep the final handoff concise, with changed files, evidence and unresolved issues. Preserve the required output contract.
+
+
+## Craft skills
+
+Curated craft guidance resolved for this station and this work order. Order of authority: the work order and its spec, then the project design system and decisions, then promoted practices, then these skills. Where a skill conflicts with any of those, the skill yields. Apply what fits the work in front of you; a skill is a bar to meet, not a checklist to recite.
+
+### Skill: game-engineering
+
+**The loop**
+- Drive the game with `requestAnimationFrame` and a fixed simulation timestep (for example 1/60 s) using an accumulator. Step the simulation zero or more times per frame, then render, interpolating if needed.
+- Clamp the frame delta (for example to 100 ms) so a background tab or a slow frame cannot produce a giant step that tunnels the player through the floor.
+- Physics must give the same result at 30, 60 and 144 Hz. Never scale gameplay by raw frame count.
+
+**Separate simulation from presentation**
+- Keep game logic (movement, collision, rules, level data) in pure modules with no DOM, canvas or audio calls. Rendering and sound read state and never write it.
+- This is what makes the game testable: tests step the simulation headless with scripted input and assert positions, collisions and outcomes.
+- One source of truth for tunables (gravity, speeds, jump velocity, sizes) in a single constants module that both the game and the tests import.
+
+**State**
+- Use an explicit state machine for the game (title, playing, paused, won, lost) and for entities with modes (idle, run, jump, fall, hurt). Transitions are named and happen in one place.
+- Reset is total: restarting a level rebuilds state from level data, with no leftovers from the previous attempt.
+- Level data is data: declarative arrays or JSON, validated on load, not code scattered through the update function.
+
+**Collision and movement**
+- Resolve movement axis by axis against solids (move on x, resolve, move on y, resolve). Use swept or stepped checks for fast objects so nothing tunnels.
+- Keep hitboxes explicit and separate from sprite size. Derive grounded state from collision, not from position guesses.
+- Prove traversal in tests: with the real movement constants, compute jump apex and range and assert every required platform and the goal are reachable with margin.
+
+**Input**
+- Sample input into an action map (left, right, jump, pause) once per frame; game logic reads actions, not key codes. Track pressed, held and released so buffering and variable jump work.
+- Support keyboard and touch from the same action map; add gamepad when the genre expects it. Call `preventDefault` on game keys and touches inside the playfield.
+- On the playfield and controls set `touch-action: none`, `user-select: none` and suppress the context menu and tap highlight. Leave scrolling alone on menus and overlays that need it.
+- Handle `visibilitychange` and `blur`: pause the simulation and audio, clear held keys, and resume only on an explicit action.
+
+**Rendering and assets**
+- Size the canvas to the display with `devicePixelRatio` handled, keep the design aspect ratio, and scale to fill the viewport. Pixel art uses integer scaling and `image-rendering: pixelated` with smoothing off.
+- Preload every image and sound before play starts and show progress. A missing asset fails loudly with its path, never as an invisible sprite.
+- Draw back to front in layers; cull what is off screen. Avoid allocations in the hot loop: reuse objects and pool particles.
+- Create or resume the audio context on the first user gesture. Provide mute. Cap simultaneous sounds.
+
+**Performance budget**
+- Hold 60 fps on a mid range phone. Measure frame time; keep update plus render under about 12 ms.
+- Batch draws from sprite sheets, prerender static layers to offscreen canvases, and keep particle counts bounded.
+
+**Verify before handoff**
+- Run the headless simulation tests and the project checks on the final tree.
+- Play in a real browser at desktop and phone viewports, with touch emulation, and check the console is clean.
+- Hide and restore the tab mid play: the game must still be paused, with time and audio stopped.
+
+### Skill: test-design
+
+A test is evidence only if it would fail when the behaviour is wrong. A suite that passes against an empty implementation, or that never touches the real artifact, is a facade and is worse than no suite because it is trusted.
+
+**Map to the spec**
+- One spec scenario, at least one test, named after the scenario it proves (S3 in the test name or docstring). A reader should be able to go from a scenario id to its test and back.
+- Test the behaviour the scenario states, through the public interface. Do not assert private structure, call order or exact log text unless the spec requires it.
+
+**Make the test able to fail**
+- Before the implementation exists the new tests must fail, and fail for the right reason (the behaviour is missing, not an import error). Run them and record that.
+- Exercise the real thing: read the real file the order produces, call the real function, run the real command. A test that builds its own copy of the expected output and checks the copy proves nothing.
+- Assert specific values. `assertTrue(result)` and "does not raise" are rarely enough; state the expected value, count or message.
+- Do not mock the unit under test, and do not mock so much that the test only checks the mocks. Fake the edges (network, clock, randomness), keep the logic real.
+
+**Cover what breaks**
+- For each scenario ask: empty, one, many; the boundary and one past it; malformed input; missing file or dependency; repeated call; wrong type. Write the cases that could plausibly fail.
+- For every validation rule, test one input that passes and one that is rejected with the named reason.
+- For anything computed from the tree (counts, lists, versions), compute the expected value in the test at run time instead of hard coding a number that will go stale.
+
+**Keep tests trustworthy**
+- Deterministic: no dependence on wall clock, test order, network or leftover files. Use temporary directories and fixed seeds.
+- Isolated: each test sets up what it needs and cleans up. No test depends on another having run.
+- Fast and readable: arrange, act, assert, with one clear reason to fail per test. Use helpers for setup so the body shows only what matters.
+- Follow the project's existing test framework, layout and naming. Do not add a test dependency the project does not already use.
+
+**Account for the suite honestly**
+- State the baseline count before your change, the tests you added and the tests you edited, and why each edit was needed.
+- Never weaken, skip or delete an existing test to make a run pass. If an existing test is wrong, say so and name it; that is a finding, not a cleanup.
+- Reported results must reproduce against the final tree. Run the full project check command last and quote its real summary line.
+
+## Work order
+
+- id: wo-gh-1
+- kind: feature
+- title: [Umbral] The brief through the full ANVIL line on Astra
+- source: github-issue
+- description: ## ANVIL work order (execute mode)
+
+Pipeline: sdlc-default. Kind: feature. Surfaces: ui. Mode: execute.
+This issue is a controlled comparison: one brief, three production
+routes. The brief already produced a complete game in one direct pass
+by GPT-6.3 Astra and a hand built proof by the operator. This run is
+the third route: the full ANVIL line, same model at every station.
+Read brain/project.md in this repository before anything else; it is
+part of this presentation.
+
+## Canonical spec
+
+.openspec/specs/umbral/spec.md, SHA-256:
+836a837431f873bbc4ef95fe291f2ceb7134e0284f4de8fc998635c8bb834728
+
+The spec is frozen. If any part of it seems wrong, stop and record
+the objection in the run report; do not edit the spec.
+
+## The task
+
+One static page, entry index.html at the repository root, no build
+step, no runtime dependencies, no network resources at runtime.
+Vanilla JavaScript on canvas. The game from the brief:
+
+- A monochrome ink painting come to life: a tiny figure on a vast
+  white emptiness before a towering, dense wall of bamboo. Black,
+  white and greys only. Paper grain, washed ink edges, no colour.
+- The forest is bamboo drawn as bamboo: segmented culms with node
+  rings, clumping growth, a leaf canopy mass. Not generic trunks.
+- A complete small game: a start state, walking left and right,
+  jumping, terrain or platforms inside the forest, one countable
+  objective the page communicates, progress visible, a completion
+  state. Keyboard and touch.
+- Parallax: at least three depth layers at different rates, with
+  fog or value shift between them.
+
+## Telemetry and test hooks (the checks read these)
+
+window.__umbral = { started, playerX, playerY, layers, goalTotal,
+goalCollected, consoleErrors } with live values, plus
+window.__umbral.start() to begin play programmatically (play also
+begins by click, tap or key).
+
+The checks gate is wired in anvil.json and runs the checks harness
+install and node tools/checks/umbral_check.mjs (spec checks C1 to
+C5 plus S6).
+
+## Fairness contract
+
+- Same model as the direct pass: GPT-6.3 Astra at every station
+  (this repo's decision 0001). Same caps family as the owner's
+  arena experiment: anvil.yaml efficiency (max_run_tokens 4000000,
+  max_runtime_turns 100, station budgets as configured). Cost is
+  reported in dollars first, from the gateway logs.
+- The brief stays at brief level on purpose. Elaborating it is the
+  line's work, exactly as it was the direct pass's work. Do not ask
+  the owner to elaborate it mid-run.
+- No manual rescue. If the run fails the checks gate or the panel,
+  it is recorded as failed, with loopbacks and cost.
+- The run stops at the human gate on its branch. Nothing merges to
+  main and nothing publishes.
+
+## Write set
+
+The builder and test-writer may write: index.html and other root
+HTML files, src/**, js/**, css/**, assets/**, tests/**. Everything
+in anvil.json protected_paths is off limits, including the spec,
+anvil.yaml, anvil.json, the runtime wrappers, tools/checks/,
+package.json, package-lock.json and skills/.
+
+## Builder report required literals
+
+The builder report must contain this literal, truthfully earned:
+window.__umbral
+
+Deliberate filing choice, recorded by the operator: this order does
+not repeat the arena experiment's spec SHA-256 report literal. That
+requirement is a known harness defect under a separate owner
+decision; tonight's question is what the line builds, not whether
+its report carries a hash.
+
+## This run's variable
+
+The factory ceremony itself. Model, brief and caps are held as
+constant as the routes allow; what differs from the direct pass is
+everything the line wraps around the model: spec, stations, checks,
+panel, gates.
+
+- risk_hints: 
+- status: new
+
+## Upstream steps
+
+- intake: executed
+- spec-writer: executed
+
+## Run context
+
+Read the upstream work before you start; it is the input your station builds on.
+The checks gate runs the project checks listed here; run them yourself before you hand off.
+
+- Spec for this order: .openspec/specs/umbral/spec.md
+- Output of intake: runs/wo-gh-1/intake.output.md
+- Output of spec-writer: runs/wo-gh-1/spec-writer.output.md
+- Project check: `npm --prefix tools/checks ci`
+- Project check: `node tools/checks/umbral_check.mjs`
+codex
+I’ll read the project brief and upstream reports, verify the frozen spec, then run the baseline checks before adding tests.
+exec
+/bin/bash -lc "head -80 brain/project.md; sha256sum .openspec/specs/umbral/spec.md; wc -l .openspec/specs/umbral/spec.md runs/wo-gh-1/*output.md; ls tests; grep -n '"'^#'"' .openspec/specs/umbral/spec.md runs/wo-gh-1/*output.md | head -50" in /home/runner/work/umbral-anvil-test/umbral-anvil-test
+ succeeded in 0ms:
+# umbral-anvil-test: project brain
+
+This repository is a disposable ANVIL consumer built for one controlled
+comparison. The owner gave one brief three ways: a direct single pass by
+GPT-6.3 Astra (which produced the game Umbral, extracted outside this
+repo), a hand built proof by the operator, and now this line, running
+GPT-6.3 Astra at every station under the factory's full ceremony. The
+canonical spec is .openspec/specs/umbral/spec.md. Nothing here is a
+product launch. The run stops at the human gate on its branch; nothing
+merges to main and nothing publishes from this repo.
+
+## The task
+
+Build the game the spec describes: a monochrome ink bamboo forest
+browser game. A tiny figure on a vast white emptiness before a dense
+wall of bamboo; the figure walks in and plays: movement, jumping,
+terrain or platforms, one countable objective, a completion state.
+Black, white and greys only. Parallax depth of at least three layers.
+The aesthetic is the product: bamboo drawn as bamboo (segmented culms,
+node rings, clumps, leaf canopy), ink texture, paper grain.
+
+## Deliverable contract
+
+- The page entry is index.html at the repository root, served
+  statically over HTTP. No build step, no runtime dependencies, no
+  network resources at runtime. Vanilla JavaScript on canvas.
+- The page exposes window.__umbral = { started, playerX, playerY,
+  layers, goalTotal, goalCollected, consoleErrors } with live values,
+  plus window.__umbral.start(), per spec R5.
+- The checks gate (anvil.json) runs: the checks harness install, and
+  node tools/checks/umbral_check.mjs, which verifies C1 to C5 and S6
+  from the spec against the served page. Run the project checks
+  yourself before handing off.
+
+## Fairness rules
+
+- Same model as the direct pass (GPT-6.3 Astra, this repo's decision
+  0001), same caps family as the owner's earlier arena experiment:
+  anvil.yaml efficiency, max_run_tokens 4000000, max_runtime_turns
+  100, station budgets as configured. Cost is reported in dollars
+  first, from the gateway logs.
+- The brief in the spec is the owner's own ask, kept at brief level on
+  purpose. Elaborating it is the line's work. Do not ask the owner to
+  elaborate it mid-run.
+- No manual rescue. A failed gate or panel is recorded as failed,
+  with loopbacks and cost.
+- The final verdict is the owner playing the page, side by side with
+  the direct pass artifact and the hand built proof. Checks and panel
+  are evidence, not the verdict.
+836a837431f873bbc4ef95fe291f2ceb7134e0284f4de8fc998635c8bb834728  .openspec/specs/umbral/spec.md
+  55 .openspec/specs/umbral/spec.md
+   3 runs/wo-gh-1/intake.output.md
+   9 runs/wo-gh-1/spec-writer.output.md
+  67 total
+openspec_core_test.rb
+template.sh
+workflows.rb
+.openspec/specs/umbral/spec.md:1:# Umbral: a monochrome ink bamboo forest game
+.openspec/specs/umbral/spec.md:6:## Roles
+.openspec/specs/umbral/spec.md:12:## Purpose
+.openspec/specs/umbral/spec.md:16:## The brief
+.openspec/specs/umbral/spec.md:20:## Requirements
+.openspec/specs/umbral/spec.md:37:## Scenarios
+.openspec/specs/umbral/spec.md:39:### Scenario: Clean load
+.openspec/specs/umbral/spec.md:42:### Scenario: Monochrome frame
+.openspec/specs/umbral/spec.md:45:### Scenario: The figure walks
+.openspec/specs/umbral/spec.md:48:### Scenario: The figure jumps
+.openspec/specs/umbral/spec.md:51:### Scenario: Parallax depth
+.openspec/specs/umbral/spec.md:54:### Scenario: An objective exists
+
+exec
+/bin/bash -lc "cat runs/wo-gh-1/*output.md .openspec/specs/umbral/spec.md; grep -nE 'import|C[1-5]|S6|exit|chromium' tools/checks/umbral_check.mjs; grep -E 'test_command|implementation_skill' .openspec/config.yaml; ls index.html; git status --short" in /home/runner/work/umbral-anvil-test/umbral-anvil-test
+ succeeded in 0ms:
+{"intake_outcome":{"outcome":"accepted"},"risk":"low","surfaces":["ui"]}
+
+{"model": "gpt-6.3-astra", "runtime": "codex"}
+Verified the frozen spec at `.openspec/specs/umbral/spec.md` against the supplied SHA-256. No files changed.
+
+Existing requirements R1–R9 and scenarios S1–S6 were preserved. None were added or revised.
+
+The frozen spec lacks explicit scenario-to-requirement mappings and the full allowed write set. The freeze prevents correcting these gaps.
+
+OpenSpec validation was blocked by unresolved configuration placeholders. Gameplay checks await implementation. No approval granted.
+
+{"model": "gpt-6.3-astra", "runtime": "codex"}
+# Umbral: a monochrome ink bamboo forest game
+
+Status: filed (WO-1, repo and spec only, no implementation run yet)
+Slug: umbral
+
+## Roles
+- implementer: builds the change described here
+- reviewer: checks the change against this spec
+- qa: checks the scenarios below with tests
+- product_owner: owns the purpose and accepts the result
+
+## Purpose
+
+This repository is a disposable ANVIL consumer created for one experiment. The owner gave the same brief three ways: to a frontier model in one direct pass (which produced a complete game he judged a level above a hand built proof), to the operator by hand, and now to the ANVIL line running the same model, GPT-6.3 Astra, at every station. The line's artifact is compared side by side with the other two. The brief below is deliberately kept at brief level: elaborating it into a game is the line's job, exactly as it was the direct pass's job.
+
+## The brief
+
+Imagine a browser game with the aesthetic of a minimalist ink painting: a tiny lone figure stands on an immense white emptiness before a towering wall of bamboo, the forest rendered in black ink and greys on paper, dense and dark, the figure small enough to feel the silence. Black, white and greys only, no colour anywhere. Depth through parallax. A game, not a screensaver: the figure walks into the forest and plays there.
+
+## Requirements
+
+- R1, medium. One static site, entry index.html at the repository root, no build step, no runtime dependencies and no network resources at runtime. Vanilla JavaScript rendering the scene on canvas. Any sound is optional; if present it must be a committed local file or generated in code.
+- R2, the aesthetic, which is the product. Strictly monochrome: black, white and greys, paper textured. The forest is bamboo, drawn as bamboo: culms built from segments separated by node rings, growing in clumps, with a leaf canopy mass above, never generic smooth trunks or bare poles. The wall of bamboo is dense and dark against a vast white negative space; the opening composition is figure small on the white, forest immense on the right. Ink texture matters: strokes wobble, edges are washed, nothing is vector crisp. Paper grain over the whole frame.
+- R3, a complete small game. A title or start state; the figure moves left and right and jumps; terrain or platforms to traverse inside the forest; one countable objective that the page itself communicates to the player (for example, things to gather), with progress visible; a completion state when the objective is met. Keyboard and touch controls.
+- R4, parallax and depth. At least three depth layers that move at different rates as the figure advances, with fog or value shift between layers, so entering the forest feels like going deeper, not sideways.
+- R5, telemetry surface. The page exposes window.__umbral with live values: { started, playerX, playerY, layers, goalTotal, goalCollected, consoleErrors }. started is true once play begins; playerX and playerY are the figure's current position in any consistent coordinate system; layers is the number of parallax depth layers; goalTotal and goalCollected report the objective; consoleErrors counts console errors since load. The page also exposes window.__umbral.start(), which begins play programmatically; play must also begin by click, tap or key.
+- R6, deterministic checks gate. The gate serves the page and reads window.__umbral and the rendered canvas, never screenshots for judgement:
+  - C1: the page loads and settles with window.__umbral present and consoleErrors === 0.
+  - C2: the rendered frame is monochrome: sampled canvas pixels show no colour saturation beyond ink tolerance.
+  - C3: after start, holding ArrowRight for 2.5 seconds increases playerX by more than 40 units.
+  - C4: pressing Space makes playerY depart from its standing value by more than 10 units and return: a real jump.
+  - C5: layers >= 3, as the brief demands parallax.
+- R7, no manual rescue. If the run fails the checks gate or the panel, it is recorded as failed, with loopbacks and cost. Nobody edits the product by hand.
+- R8, the final verdict is the owner playing the page, side by side with the two artifacts this brief already produced outside the line. The checks gate and the panel are evidence. They do not replace the play verdict.
+- R9, scope fence. This spec is implemented only inside this disposable repository. The Astra routing here rests on this repo's decision 0001; the factory and its decision 0012 are not changed by this run.
+
+## Scenarios
+
+### Scenario: Clean load
+- S1: Given the built page served over HTTP, when it loads and settles, then window.__umbral exists and consoleErrors is 0.
+
+### Scenario: Monochrome frame
+- S2: Given the page rendering, when the gate samples the canvas, then pixels carry no colour beyond ink tolerance.
+
+### Scenario: The figure walks
+- S3: Given play has started, when ArrowRight is held for 2.5 seconds, then playerX has increased by more than 40 units.
+
+### Scenario: The figure jumps
+- S4: Given the figure standing, when Space is pressed, then playerY departs by more than 10 units and returns.
+
+### Scenario: Parallax depth
+- S5: Given the page running, when the gate reads window.__umbral, then layers is at least 3.
+
+### Scenario: An objective exists
+- S6: Given the page running, when the gate reads window.__umbral, then goalTotal is at least 1 and goalCollected starts at 0.
+1:// Umbral deterministic checks (spec .openspec/specs/umbral/spec.md, C1 to C5 + S6).
+11:import { createServer } from "node:http";
+12:import { readFile } from "node:fs/promises";
+13:import { extname, join, normalize } from "node:path";
+14:import { execSync } from "node:child_process";
+45:  const { chromium } = await import("playwright");
+47:    return await chromium.launch();
+49:    execSync("npx playwright install chromium", {
+50:      cwd: new URL(".", import.meta.url).pathname,
+53:    return await chromium.launch();
+83:  // C1: clean load with telemetry
+84:  report("C1", !!boot && boot.consoleErrors === 0 && pageErrors.length === 0,
+87:  // S6: an objective exists
+88:  report("S6", !!boot && boot.goalTotal >= 1 && boot.goalCollected === 0,
+91:  // C5: parallax layers
+92:  report("C5", !!boot && boot.layers >= 3, boot ? `layers=${boot.layers}` : "no telemetry");
+94:  // C2: monochrome frame, sampled from the page's main canvas
+112:  report("C2", mono.ok, `sampled=${mono.sampled} coloured=${mono.coloured} maxSpread=${mono.maxSpread} ${mono.why || ""}`);
+120:  // C3: walking moves the figure
+125:  report("C3", typeof x0 === "number" && typeof x1 === "number" && x1 - x0 > 40,
+128:  // C4: a real jump
+137:  report("C4", yMaxDev > 10, `playerY baseline=${yBase} maxDeviation=${yMaxDev.toFixed(1)}`);
+145:process.exit(failed.length === 0 ? 0 : 1);
+  test_command: "{{TEST_COMMAND}}"
+  implementation_skills:
+ls: cannot access 'index.html': No such file or directory
+?? .anvil-factory/
+?? runs/
+?? work_orders/
+
+exec
+/bin/bash -lc "sed -n '94,111p;128,137p' tools/checks/umbral_check.mjs; node -v; which chromium; npm --prefix tools/checks ci >/tmp/umbral-install.log 2>&1; tail -5 /tmp/umbral-install.log; node tools/checks/umbral_check.mjs >/tmp/umbral-base.log 2>&1; tail -8 /tmp/umbral-base.log" in /home/runner/work/umbral-anvil-test/umbral-anvil-test
+ succeeded in 8796ms:
+  // C2: monochrome frame, sampled from the page's main canvas
+  const mono = await page.evaluate(() => {
+    const cvs = [...document.querySelectorAll("canvas")].sort((a, b) => b.width * b.height - a.width * a.height)[0];
+    if (!cvs || !cvs.width) return { ok: false, why: "no canvas" };
+    const t = document.createElement("canvas");
+    t.width = Math.min(320, cvs.width); t.height = Math.min(200, cvs.height);
+    const g = t.getContext("2d", { willReadFrequently: true });
+    g.drawImage(cvs, 0, 0, t.width, t.height);
+    const d = g.getImageData(0, 0, t.width, t.height).data;
+    let sampled = 0, coloured = 0, maxSpread = 0;
+    for (let i = 0; i < d.length; i += 4 * 37) {
+      const r = d[i], gg = d[i + 1], b = d[i + 2];
+      const spread = Math.max(Math.abs(r - gg), Math.abs(gg - b), Math.abs(r - b));
+      maxSpread = Math.max(maxSpread, spread);
+      sampled++; if (spread > 14) coloured++;
+    }
+    return { ok: sampled > 0 && coloured / sampled < 0.01, sampled, coloured, maxSpread };
+  });
+  // C4: a real jump
+  const yBase = await page.evaluate(() => window.__umbral && window.__umbral.playerY);
+  await page.keyboard.press("Space");
+  let yMaxDev = 0;
+  for (let i = 0; i < 14; i++) {
+    await page.waitForTimeout(100);
+    const y = await page.evaluate(() => window.__umbral && window.__umbral.playerY);
+    if (typeof y === "number" && typeof yBase === "number") yMaxDev = Math.max(yMaxDev, Math.abs(y - yBase));
+  }
+  report("C4", yMaxDev > 10, `playerY baseline=${yBase} maxDeviation=${yMaxDev.toFixed(1)}`);
+v22.23.5
+/usr/bin/chromium
+
+added 2 packages, and audited 3 packages in 855ms
+
+found 0 vulnerabilities
+C1: FAIL window.__umbral missing
+S6: FAIL no telemetry
+C5: FAIL no telemetry
+C2: FAIL sampled=undefined coloured=undefined maxSpread=undefined no canvas
+C3: FAIL playerX undefined -> undefined
+C4: FAIL playerY baseline=undefined maxDeviation=0.0
+6 CHECK(S) FAILED: C1, S6, C5, C2, C3, C4
+
+exec
+/bin/bash -lc 'head -5 /tmp/umbral-base.log; tail -4 /tmp/umbral-base.log; cat tools/checks/package.json; which ruby; ls scripts/openspec' in /home/runner/work/umbral-anvil-test/umbral-anvil-test
+ succeeded in 0ms:
+C1: FAIL window.__umbral missing
+S6: FAIL no telemetry
+C5: FAIL no telemetry
+C2: FAIL sampled=undefined coloured=undefined maxSpread=undefined no canvas
+C3: FAIL playerX undefined -> undefined
+C2: FAIL sampled=undefined coloured=undefined maxSpread=undefined no canvas
+C3: FAIL playerX undefined -> undefined
+C4: FAIL playerY baseline=undefined maxDeviation=0.0
+6 CHECK(S) FAILED: C1, S6, C5, C2, C3, C4
+{
+ "dependencies": {
+  "playwright": "1.57.0"
+ },
+ "description": "Deterministic checks harness for the umbral spec (C1 to C5 + S6). Operator infrastructure, not a runtime dependency of the page.",
+ "name": "umbral-checks",
+ "private": true,
+ "type": "module",
+ "version": "0.1.0"
+}/usr/bin/ruby
+scripts/openspec
+
+codex
+All six baseline checks failed because `index.html` is missing. The gate checks jump height but never checks landing, so the S4 test will verify both.
+exec
+/bin/bash -lc "cat > tests/umbral.test.mjs <<'EOF'
+import { test, before, after } from 'node:test'
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+
+const { chromium } = createRequire(new URL('../tools/checks/package.json', import.meta.url))('playwright')
+let server, browser, origin
+
+before(async () => {
+  server = spawn('python3', ['-u', '-m', 'http.server', '0', '--bind', '127.0.0.1'], {
+    cwd: new URL('../', import.meta.url), stdio: ['ignore', 'pipe', 'inherit']
+  })
+  const [line] = await once(server.stdout, 'data')
+  origin = 'http://127.0.0.1:' + line.toString().match(/port (\\d+)/)[1]
+  browser = await chromium.launch()
+})
+
+after(async () => {
+  server?.kill()
+  await browser?.close()
+})
+
+async function load(t) {
+  const page = await browser.newPage()
+  t.after(() => page.close())
+  const response = await page.goto(origin + '/index.html')
+  assert.equal(response.status(), 200, 'Expected root index.html over HTTP')
+  await page.waitForLoadState('networkidle')
+  return page
+}
+
+async function play(t) {
+  const page = await load(t)
+  await page.evaluate(() => window.__umbral.start())
+  await page.waitForFunction(() => window.__umbral.started === true)
+  return page
+}
+
+test('S1 Clean load', async t => {
+  const page = await load(t)
+  assert.equal(await page.evaluate(() => window.__umbral?.consoleErrors), 0)
+})
+
+test('S2 Monochrome frame', async t => {
+  const page = await load(t)
+  const fraction = await page.evaluate(() => {
+    const [scene] = [...document.querySelectorAll('canvas')]
+      .sort((a, b) => b.width * b.height - a.width * a.height)
+    if ("'!scene?.width || !scene.height) throw Error('"'Missing rendered canvas')
+    const w = Math.min(scene.width, 320)
+    const h = Math.min(scene.height, 200)
+    const ctx = new OffscreenCanvas(w, h).getContext('2d')
+    ctx.drawImage(scene, 0, 0, w, h)
+    const pixels = ctx.getImageData(0, 0, w, h).data
+    let coloured = 0
+    for (let i = 0; i < pixels.length; i += 4) {
+      const [r, g, b] = pixels.subarray(i, i + 3)
+      if (Math.max(r, g, b) - Math.min(r, g, b) > 14) coloured++
+    }
+    return coloured / (w * h)
+  })
+  assert.ok(fraction < 0.01, 'Coloured pixel fraction was ' + fraction)
+})
+
+test('S3 The figure walks', async t => {
+  const page = await play(t)
+  const x = await page.evaluate(() => window.__umbral.playerX)
+  await page.keyboard.down('ArrowRight')
+  await page.waitForTimeout(2500)
+  await page.keyboard.up('ArrowRight')
+  const delta = await page.evaluate(() => window.__umbral.playerX) - x
+  assert.ok(delta > 40, 'Horizontal displacement was ' + delta)
+})
+
+test('S4 The figure jumps', async t => {
+  const page = await play(t)
+  const y = await page.evaluate(() => window.__umbral.playerY)
+  assert.ok(Number.isFinite(y))
+  await page.keyboard.press('Space')
+  await page.waitForFunction(base => Math.abs(window.__umbral.playerY - base) > 10, y, { timeout: 3000 })
+  await page.waitForFunction(base => Math.abs(window.__umbral.playerY - base) < 1, y, { timeout: 5000 })
+})
+
+test('S5 Parallax depth', async t => {
+  const page = await load(t)
+  const layers = await page.evaluate(() => window.__umbral?.layers)
+  assert.ok(layers >= 3, 'Layer count was ' + layers)
+})
+
+test('S6 An objective exists', async t => {
+  const page = await load(t)
+  const [total, collected] = await page.evaluate(() =>
+    [window.__umbral?.goalTotal, window.__umbral?.goalCollected])
+  assert.ok(total >= 1, 'Goal total was ' + total)
+  assert.equal(collected, 0)
+})
+EOF
+node --test tests/umbral.test.mjs >/tmp/umbral-tests.log 2>&1; grep -E 'error:|# fail' /tmp/umbral-tests.log |head
+for action in check 'verify umbral' 'status umbral'; do bash scripts/openspec "'$action >/tmp/umbral-${action%% *}.log 2>&1; head -2 /tmp/umbral-${action%% *}.log; done
+npm --prefix tools/checks ci >/tmp/umbral-install.log 2>&1 && node tools/checks/umbral_check.mjs >/tmp/umbral-final.log 2>&1; tail -1 /tmp/umbral-final.log; git status --short' in /home/runner/work/umbral-anvil-test/umbral-anvil-test
+exec
+/bin/bash -lc 'head -15 /tmp/umbral-tests.log; head -6 /tmp/umbral-status.log; tail -1 /tmp/umbral-install.log' in /home/runner/work/umbral-anvil-test/umbral-anvil-test
+ succeeded in 0ms:
+TAP version 13
+# 127.0.0.1 - - [28/Dec/2026 21:02:39] code 404, message File not found
+# 127.0.0.1 - - [28/Dec/2026 21:02:39] "GET /index.html HTTP/1.1" 404 -
+# Subtest: S1 Clean load
+not ok 1 - S1 Clean load
+  ---
+  duration_ms: 346.505407
+  type: 'test'
+  location: '/home/runner/work/umbral-anvil-test/umbral-anvil-test/tests/umbral.test.mjs:40:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected root index.html over HTTP
+    
+    404 !== 200
+    
+{
+  "slug": "umbral",
+  "result": "unverified",
+  "next_step": "verify",
+  "attempts": 0,
+  "reserved_cost": 0,
+found 0 vulnerabilities
+
+ succeeded in 9838ms:
+  error: |-
+  error: |-
+  error: |-
+  error: |-
+  error: |-
+  error: |-
+# fail 6
+error: config has unresolved placeholders; finish onboarding or explicitly use --template
+umbral: unverified: config has unresolved placeholders; finish onboarding or explicitly use --template
+{
+  "slug": "umbral",
+6 CHECK(S) FAILED: C1, S6, C5, C2, C3, C4
+?? .anvil-factory/
+?? runs/
+?? tests/umbral.test.mjs
+?? work_orders/
+
+codex
+Added six Playwright browser tests in `tests/umbral.test.mjs`.
+
+- S1 — Clean load
+- S2 — Monochrome frame
+- S3 — The figure walks
+- S4 — The figure jumps and returns
+- S5 — Parallax depth
+- S6 — An objective exists
+
+Baseline: 6 existing gate checks. Added 6 tests, edited none. All scenarios covered.
+
+All six new tests failed as expected because `index.html` returns HTTP 404. Dependency installation passed.
+
+Project check result:
+`6 CHECK(S) FAILED: C1, S6, C5, C2, C3, C4`
+
+OpenSpec verification remains blocked by unresolved configuration placeholders. The frozen spec was unchanged. No approval granted.
+tokens used
+20,599
+Added six Playwright browser tests in `tests/umbral.test.mjs`.
+
+- S1 — Clean load
+- S2 — Monochrome frame
+- S3 — The figure walks
+- S4 — The figure jumps and returns
+- S5 — Parallax depth
+- S6 — An objective exists
+
+Baseline: 6 existing gate checks. Added 6 tests, edited none. All scenarios covered.
+
+All six new tests failed as expected because `index.html` returns HTTP 404. Dependency installation passed.
+
+Project check result:
+`6 CHECK(S) FAILED: C1, S6, C5, C2, C3, C4`
+
+OpenSpec verification remains blocked by unresolved configuration placeholders. The frozen spec was unchanged. No approval granted.

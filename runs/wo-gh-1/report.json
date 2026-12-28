@@ -1,0 +1,1125 @@
+{
+  "work_order_id": "wo-gh-1",
+  "pipeline": "sdlc-default",
+  "title": "[Umbral] The brief through the full ANVIL line on Astra",
+  "kind": "feature",
+  "steps": [
+    {
+      "station": "intake",
+      "status": "executed",
+      "detail": "Executed by command; outcome: accepted",
+      "duration_ms": 5125.986,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/intake.output.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": "gpt-6.3-astra",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 2167,
+      "budget": 48000,
+      "budget_action": "sent"
+    },
+    {
+      "station": "spec-writer",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/spec-writer.output.md",
+      "duration_ms": 14360.536,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/spec-writer.output.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": "gpt-6.3-astra",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 4572,
+      "budget": 48000,
+      "budget_action": "sent"
+    },
+    {
+      "station": "test-writer",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/test-writer.output.md",
+      "duration_ms": 50904.937,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/test-writer.output.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": "gpt-6.3-astra",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 3844,
+      "budget": 48000,
+      "budget_action": "sent",
+      "red_check": {
+        "commands": [
+          "npm --prefix tools/checks ci",
+          "node tools/checks/umbral_check.mjs"
+        ],
+        "exit_codes": [
+          0,
+          1
+        ],
+        "red": true
+      }
+    },
+    {
+      "station": "builder",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/builder.output.md",
+      "duration_ms": 34263.06,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/builder.output.md"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": "gpt-6.3-astra",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 8631,
+      "budget": 48000,
+      "budget_action": "sent"
+    },
+    {
+      "station": "checks-gate",
+      "status": "failed",
+      "detail": "Gate failed: 2 checks, protected paths: pass; artifact validation failed: Required literal not found in full in the builder delta: window.__umbral (searched 511 of 514 delta files, 3 skipped)",
+      "duration_ms": 8586.072,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/checks-gate.pre-review.output.md"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none",
+      "phase": "pre-review",
+      "commands": [
+        "npm --prefix tools/checks ci",
+        "node tools/checks/umbral_check.mjs"
+      ],
+      "exit_codes": [
+        0,
+        1
+      ],
+      "protected_paths": [
+        ".openspec/specs/",
+        "anvil.json",
+        "anvil.yaml",
+        "tools/checks/",
+        "tools/anvil_station.py",
+        "tools/claude_station.py",
+        "tools/astra_station.py",
+        "package.json",
+        "package-lock.json",
+        "skills/"
+      ],
+      "protected_path_verdict": "pass",
+      "protected_path_findings": [],
+      "gate_verdict": "fail",
+      "artifact_validation": {
+        "passed": false,
+        "report": "runs/wo-gh-1/builder.output.md",
+        "observed": "present",
+        "report_source": "station",
+        "required_literals": [
+          "window.__umbral"
+        ],
+        "missing_literals": [
+          "window.__umbral"
+        ],
+        "findings": [
+          "Required literal not found in full in the builder delta: window.__umbral (searched 511 of 514 delta files, 3 skipped)"
+        ],
+        "found_in": {
+          "window.__umbral": []
+        },
+        "delta_files": 514,
+        "delta_files_searched": 511,
+        "delta_files_skipped": 3
+      }
+    },
+    {
+      "station": "loopback",
+      "status": "loopback",
+      "return_to": "builder",
+      "detail": "Loopback to builder: Gate checks failed; artifact validation: Required literal not found in full in the builder delta: window.__umbral (searched 511 of 514 delta files, 3 skipped); completeness: checks gate verdict for attempt 1 is fail, not pass",
+      "reason": "Gate checks failed; artifact validation: Required literal not found in full in the builder delta: window.__umbral (searched 511 of 514 delta files, 3 skipped); completeness: checks gate verdict for attempt 1 is fail, not pass",
+      "duration_ms": 0.0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null,
+      "feedback": "## Artifact validation\n\n- builder report: runs/wo-gh-1/builder.output.md\n- observed: present\n- report source: station\n- required literals declared: 1\n- literal basis: builder delta, 514 files, 511 searched, 3 skipped\n  - skipped: tools/checks/node_modules/playwright-core/lib/server/chromium/appIcon.png (not UTF-8)\n  - skipped: tools/checks/node_modules/playwright-core/lib/vite/recorder/assets/codicon-DCmgc-ay.ttf (not UTF-8)\n  - skipped: tools/checks/node_modules/playwright-core/lib/vite/traceViewer/codicon.DCmgc-ay.ttf (not UTF-8)\n  - MISSING: window.__umbral\n- result: fail\n- finding: Required literal not found in full in the builder delta: window.__umbral (searched 511 of 514 delta files, 3 skipped)\n",
+      "from_station": "checks-gate",
+      "attempt_archive": "runs/wo-gh-1/attempts/1"
+    },
+    {
+      "station": "builder",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/builder.output.md",
+      "duration_ms": 51868.1,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/builder.output.md"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": "gpt-6.3-astra",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 9238,
+      "budget": 48000,
+      "budget_action": "sent",
+      "attempt": 2,
+      "feedback": {
+        "from_station": "checks-gate",
+        "reason": "Gate checks failed; artifact validation: Required literal not found in full in the builder delta: window.__umbral (searched 511 of 514 delta files, 3 skipped); completeness: checks gate verdict for attempt 1 is fail, not pass",
+        "findings": [
+          "completeness gap: checks gate verdict for attempt 1 is fail, not pass",
+          "ot.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright-core/lib/vite/traceViewer/uiMode.Btcz36p_.css (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright-core/lib/server/debugger.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright/lib/runner/loaderHost.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright/jsx-runtime.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright-core/lib/client/clientHelper.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright-core/lib/server/codegen/java.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright-core/lib/utils/isomorphic/locatorGenerators.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright/lib/mcpBundleImpl.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright-core/lib/client/webSocket.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright-core/lib/protocol/serializers.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright/lib/reporters/blob.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright/lib/agents/playwright-test-healer.agent.md (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright/lib/mcp/sdk/proxyBackend.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright-core/cli.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright/lib/agents/playwright-test-coverage.prompt.md (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright/lib/transform/esmLoader.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright-core/lib/remote/playwrightConnection.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright-core/lib/server/firefox/ffInput.js (matches tools/checks/)\nProtected path addition (observed): tools/checks/node_modules/playwright-core/lib/client/fileChooser.js (matches tools/checks/)\n\n# Check Commands\n## Command 1: npm --prefix tools/checks ci\nExit code: 0\nOutput:\n```\n\nadded 2 packages, and audited 3 packages in 597ms\n\nfound 0 vulnerabilities\n\n```\n\n## Command 2: node tools/checks/umbral_check.mjs\nExit code: 1\nOutput:\n```\nC1: FAIL window.__umbral missing\nS6: FAIL no telemetry\nC5: FAIL no telemetry\nC2: FAIL sampled=undefined coloured=undefined maxSpread=undefined no canvas\nC3: FAIL playerX undefined -> undefined\nC4: FAIL playerY baseline=undefined maxDeviation=0.0\n6 CHECK(S) FAILED: C1, S6, C5, C2, C3, C4\n\n```\n"
+        ]
+      }
+    },
+    {
+      "station": "checks-gate",
+      "status": "failed",
+      "detail": "Gate failed: 2 checks, protected paths: pass; artifact validation failed: Required literal not found in full in the builder delta: window.__umbral (searched 0 of 0 delta files, 0 skipped)",
+      "duration_ms": 8468.625,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/checks-gate.pre-review.output.md"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none",
+      "attempt": 2,
+      "phase": "pre-review",
+      "commands": [
+        "npm --prefix tools/checks ci",
+        "node tools/checks/umbral_check.mjs"
+      ],
+      "exit_codes": [
+        0,
+        1
+      ],
+      "protected_paths": [
+        ".openspec/specs/",
+        "anvil.json",
+        "anvil.yaml",
+        "tools/checks/",
+        "tools/anvil_station.py",
+        "tools/claude_station.py",
+        "tools/astra_station.py",
+        "package.json",
+        "package-lock.json",
+        "skills/"
+      ],
+      "protected_path_verdict": "pass",
+      "protected_path_findings": [],
+      "gate_verdict": "fail",
+      "artifact_validation": {
+        "passed": false,
+        "report": "runs/wo-gh-1/builder.output.md",
+        "observed": "present",
+        "report_source": "station",
+        "required_literals": [
+          "window.__umbral"
+        ],
+        "missing_literals": [
+          "window.__umbral"
+        ],
+        "findings": [
+          "Required literal not found in full in the builder delta: window.__umbral (searched 0 of 0 delta files, 0 skipped)"
+        ],
+        "found_in": {
+          "window.__umbral": []
+        },
+        "delta_files": 0,
+        "delta_files_searched": 0,
+        "delta_files_skipped": 0
+      }
+    },
+    {
+      "station": "loopback",
+      "status": "loopback",
+      "return_to": "builder",
+      "detail": "Loopback to builder: Gate checks failed; artifact validation: Required literal not found in full in the builder delta: window.__umbral (searched 0 of 0 delta files, 0 skipped); completeness: run delta file list for attempt 2 is empty: the builder changed no file; checks gate verdict for attempt 2 is fail, not pass",
+      "reason": "Gate checks failed; artifact validation: Required literal not found in full in the builder delta: window.__umbral (searched 0 of 0 delta files, 0 skipped); completeness: run delta file list for attempt 2 is empty: the builder changed no file; checks gate verdict for attempt 2 is fail, not pass",
+      "duration_ms": 0.0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null,
+      "feedback": "## Artifact validation\n\n- builder report: runs/wo-gh-1/builder.output.md\n- observed: present\n- report source: station\n- required literals declared: 1\n- literal basis: builder delta, 0 files, 0 searched, 0 skipped\n  - MISSING: window.__umbral\n- result: fail\n- finding: Required literal not found in full in the builder delta: window.__umbral (searched 0 of 0 delta files, 0 skipped)\n",
+      "from_station": "checks-gate",
+      "attempt_archive": "runs/wo-gh-1/attempts/2"
+    },
+    {
+      "station": "builder",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/builder.output.md",
+      "duration_ms": 185151.015,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/builder.output.md"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": "gpt-6.3-astra",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 9067,
+      "budget": 48000,
+      "budget_action": "sent",
+      "attempt": 3,
+      "feedback": {
+        "from_station": "checks-gate",
+        "reason": "Gate checks failed; artifact validation: Required literal not found in full in the builder delta: window.__umbral (searched 0 of 0 delta files, 0 skipped); completeness: run delta file list for attempt 2 is empty: the builder changed no file; checks gate verdict for attempt 2 is fail, not pass",
+        "findings": [
+          "completeness gap: run delta file list for attempt 2 is empty: the builder changed no file",
+          "completeness gap: checks gate verdict for attempt 2 is fail, not pass",
+          "# Checks Gate: pre-review\nBasis: builder_delta\nAttempt: 2\n\n# Check Commands\n## Command 1: npm --prefix tools/checks ci\nExit code: 0\nOutput:\n```\n\nadded 2 packages, and audited 3 packages in 609ms\n\nfound 0 vulnerabilities\n\n```\n\n## Command 2: node tools/checks/umbral_check.mjs\nExit code: 1\nOutput:\n```\nC1: FAIL window.__umbral missing\nS6: FAIL no telemetry\nC5: FAIL no telemetry\nC2: FAIL sampled=undefined coloured=undefined maxSpread=undefined no canvas\nC3: FAIL playerX undefined -> undefined\nC4: FAIL playerY baseline=undefined maxDeviation=0.0\n6 CHECK(S) FAILED: C1, S6, C5, C2, C3, C4\n\n```\n"
+        ]
+      }
+    },
+    {
+      "station": "checks-gate",
+      "status": "passed",
+      "detail": "Gate passed: 2 checks, protected paths: pass",
+      "duration_ms": 10050.329,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/checks-gate.pre-review.output.md"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none",
+      "attempt": 3,
+      "phase": "pre-review",
+      "commands": [
+        "npm --prefix tools/checks ci",
+        "node tools/checks/umbral_check.mjs"
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "protected_paths": [
+        ".openspec/specs/",
+        "anvil.json",
+        "anvil.yaml",
+        "tools/checks/",
+        "tools/anvil_station.py",
+        "tools/claude_station.py",
+        "tools/astra_station.py",
+        "package.json",
+        "package-lock.json",
+        "skills/"
+      ],
+      "protected_path_verdict": "pass",
+      "protected_path_findings": [],
+      "gate_verdict": "pass",
+      "artifact_validation": {
+        "passed": true,
+        "report": "runs/wo-gh-1/builder.output.md",
+        "observed": "present",
+        "report_source": "station",
+        "required_literals": [
+          "window.__umbral"
+        ],
+        "missing_literals": [],
+        "findings": [],
+        "found_in": {
+          "window.__umbral": [
+            "js/game.js"
+          ]
+        },
+        "delta_files": 516,
+        "delta_files_searched": 513,
+        "delta_files_skipped": 3
+      }
+    },
+    {
+      "station": "reviewer-spec",
+      "status": "failed",
+      "detail": "Station artifact check failed: expected review artifact runs/wo-gh-1/reviewer-spec.review.json is missing; captured channel output is diagnostic only and is never read as the review. Executed by command; output written to runs/wo-gh-1/reviewer-spec.output.md; review file was not written by the station",
+      "duration_ms": 20460.71,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/reviewer-spec.output.md"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": "gpt-6.3-astra",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 2434,
+      "budget": 48000,
+      "budget_action": "sent",
+      "attempt": 3,
+      "expected_artifact": "runs/wo-gh-1/reviewer-spec.review.json",
+      "artifact_state": "missing"
+    },
+    {
+      "station": "reviewer-security",
+      "status": "routed_out",
+      "detail": "Routed out: Routed out by low risk rule with surface exceptions",
+      "duration_ms": 0.611,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/reviewer-security.packet.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none",
+      "attempt": 3
+    },
+    {
+      "station": "reviewer-tests",
+      "status": "failed",
+      "detail": "Station artifact check failed: expected review artifact runs/wo-gh-1/reviewer-tests.review.json is missing; captured channel output is diagnostic only and is never read as the review. Executed by command; output written to runs/wo-gh-1/reviewer-tests.output.md; review file was not written by the station",
+      "duration_ms": 40003.634,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/reviewer-tests.output.md"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": "gpt-6.3-astra",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 3419,
+      "budget": 48000,
+      "budget_action": "sent",
+      "attempt": 3,
+      "expected_artifact": "runs/wo-gh-1/reviewer-tests.review.json",
+      "artifact_state": "missing"
+    },
+    {
+      "station": "reviewer-architecture",
+      "status": "routed_out",
+      "detail": "Routed out: Routed out by low risk rule with surface exceptions",
+      "duration_ms": 1.091,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/reviewer-architecture.packet.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none",
+      "attempt": 3
+    },
+    {
+      "station": "reviewer-design",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/reviewer-design.output.md",
+      "duration_ms": 9768.736,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/reviewer-design.output.md"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": "gpt-6.3-astra",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 6732,
+      "budget": 48000,
+      "budget_action": "sent",
+      "attempt": 3
+    },
+    {
+      "station": "reviewer-ux",
+      "status": "failed",
+      "detail": "Station artifact check failed: expected review artifact runs/wo-gh-1/reviewer-ux.review.json is missing; captured channel output is diagnostic only and is never read as the review. Executed by command; output written to runs/wo-gh-1/reviewer-ux.output.md; review file was not written by the station",
+      "duration_ms": 18188.038,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/reviewer-ux.output.md"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": "gpt-6.3-astra",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 5016,
+      "budget": 48000,
+      "budget_action": "sent",
+      "attempt": 3,
+      "expected_artifact": "runs/wo-gh-1/reviewer-ux.review.json",
+      "artifact_state": "missing"
+    },
+    {
+      "station": "approver",
+      "status": "completed",
+      "detail": "Approver verdict: changes_requested",
+      "duration_ms": 0.063,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/report.json"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none",
+      "attempt": 3
+    },
+    {
+      "station": "triage-human",
+      "status": "completed",
+      "detail": "Human review: required",
+      "duration_ms": 0.014,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none",
+      "attempt": 3
+    },
+    {
+      "station": "deployer",
+      "status": "packet_ready",
+      "detail": "Packet written to runs/wo-gh-1/deployer.packet.md",
+      "duration_ms": 0.824,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/deployer.packet.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 2108,
+      "budget": 48000,
+      "budget_action": "sent",
+      "attempt": 3
+    },
+    {
+      "station": "observer",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/observer.output.md",
+      "duration_ms": 26676.896,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/observer.output.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": "gpt-6.3-astra",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 2115,
+      "budget": 48000,
+      "budget_action": "sent",
+      "attempt": 3
+    }
+  ],
+  "verdict": "changes_requested",
+  "human_required": true,
+  "max_loopbacks": 2,
+  "loopbacks": 2,
+  "deployment_status": null,
+  "verify_results": [],
+  "risk_hints": [],
+  "decision": {
+    "approver": {
+      "reviews_counted": [
+        {
+          "station": "reviewer-design",
+          "verdict": "changes_requested"
+        }
+      ],
+      "reviews_expected": [
+        "reviewer-spec",
+        "reviewer-tests",
+        "reviewer-design",
+        "reviewer-ux"
+      ],
+      "rule": "Expected reviewers were not counted: reviewer-spec (failed: review artifact reviewer-spec.review.json missing), reviewer-tests (failed: review artifact reviewer-tests.review.json missing), reviewer-ux (failed: review artifact reviewer-ux.review.json missing). Reviewer reviewer-design requested changes. (Counted 1 reviews, expected 4.)",
+      "reviews_uncounted": [
+        {
+          "station": "reviewer-spec",
+          "reason": "failed: review artifact reviewer-spec.review.json missing"
+        },
+        {
+          "station": "reviewer-tests",
+          "reason": "failed: review artifact reviewer-tests.review.json missing"
+        },
+        {
+          "station": "reviewer-ux",
+          "reason": "failed: review artifact reviewer-ux.review.json missing"
+        }
+      ]
+    },
+    "human_gate": {
+      "required": true,
+      "rule": "Verdict is changes_requested, not approved, so a human is required.",
+      "hints_matched": []
+    }
+  },
+  "warnings": [
+    "Missing design system: This pipeline includes interface-producing stations, but the project has no design/DESIGN.md. Define the design system to enable design review.",
+    "No reference anchors: This visual run has no reference anchors. The review will proceed under the charter floor alone."
+  ],
+  "astra_measured_tokens_total": 33668,
+  "base_ref": "c3ff0cae452d7d9d1b37e9e2d90b92b16b6f846c",
+  "evidence": [],
+  "cost": {
+    "total": 0,
+    "measured_steps": 0,
+    "unmeasured_steps": 8,
+    "stations": {
+      "intake": {
+        "partition": 100000,
+        "consumed": null,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "spec-writer": {
+        "partition": 250000,
+        "consumed": null,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "test-writer": {
+        "partition": 600000,
+        "consumed": null,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "builder": {
+        "partition": 2000000,
+        "consumed": null,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "reviewer-spec": {
+        "partition": 120000,
+        "consumed": null,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "reviewer-security": {
+        "partition": 120000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "reviewer-tests": {
+        "partition": 120000,
+        "consumed": null,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "reviewer-architecture": {
+        "partition": 120000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "reviewer-design": {
+        "partition": 120000,
+        "consumed": null,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "reviewer-ux": {
+        "partition": 120000,
+        "consumed": null,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "approver": {
+        "partition": 30000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "triage-human": {
+        "partition": 20000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "deployer": {
+        "partition": 80000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "observer": {
+        "partition": 200000,
+        "consumed": null,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      }
+    }
+  },
+  "practices": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [],
+      "test-writer": [],
+      "builder": [],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [],
+      "reviewer-tests": [],
+      "reviewer-architecture": [],
+      "reviewer-design": [],
+      "reviewer-ux": [],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "excluded_topics": [],
+    "active_count": 0
+  },
+  "skills": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [
+        "architecture-fundamentals",
+        "game-design-feel",
+        "spec-writing"
+      ],
+      "test-writer": [
+        "game-engineering",
+        "test-design"
+      ],
+      "builder": [
+        "architecture-fundamentals",
+        "game-design-feel",
+        "game-engineering",
+        "image-to-code",
+        "implementation-craft",
+        "security-baseline"
+      ],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [
+        "security-baseline"
+      ],
+      "reviewer-tests": [
+        "test-design"
+      ],
+      "reviewer-architecture": [
+        "architecture-fundamentals"
+      ],
+      "reviewer-design": [
+        "image-to-code"
+      ],
+      "reviewer-ux": [],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "disabled": [],
+    "catalog_count": 18,
+    "signals": {
+      "surfaces": [
+        "ui"
+      ],
+      "product_types": [
+        "game"
+      ],
+      "kinds": [
+        "feature"
+      ]
+    }
+  },
+  "token_usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_input_tokens": null,
+    "cache_creation_input_tokens": null,
+    "reasoning_tokens": null,
+    "total_tokens": null,
+    "measured_calls": 0,
+    "unmeasured_calls": 11,
+    "calls": 11,
+    "retries": 0,
+    "complete": false,
+    "by_station": {
+      "intake": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "spec-writer": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "test-writer": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "builder": {
+        "calls": 3,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "reviewer-spec": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "reviewer-tests": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "reviewer-design": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "reviewer-ux": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "observer": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      }
+    },
+    "by_model": {
+      "gpt-6.3-astra": {
+        "calls": 11,
+        "measured_calls": 0,
+        "total_tokens": null
+      }
+    }
+  },
+  "efficiency": {
+    "limits": {
+      "cache_read_weight": 0.1,
+      "carry_passed_reviews": true,
+      "max_agent_calls": 32,
+      "max_packet_tokens": 48000,
+      "max_run_tokens": 4000000,
+      "max_runtime_turns": 100,
+      "require_usage": false,
+      "station_budgets": {
+        "approver": 30000,
+        "builder": 2000000,
+        "deployer": 80000,
+        "intake": 100000,
+        "observer": 200000,
+        "reviewer-architecture": 120000,
+        "reviewer-design": 120000,
+        "reviewer-security": 120000,
+        "reviewer-spec": 120000,
+        "reviewer-tests": 120000,
+        "reviewer-ux": 120000,
+        "spec-writer": 250000,
+        "test-writer": 600000,
+        "triage-human": 20000
+      },
+      "tool_output_tokens": 2000
+    },
+    "stopped": false
+  },
+  "run_id": "143d68fe5521445798b57fe5ebf1bc2f",
+  "built_at": "2026-12-28T21:03:36.138464+00:00",
+  "delivery_state": "unverified",
+  "checkpoint": {
+    "last_completed_station": "observer",
+    "elapsed_ms": 492500.491,
+    "usage_so_far": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "measured_calls": 0,
+      "unmeasured_calls": 11,
+      "calls": 11,
+      "retries": 0,
+      "complete": false,
+      "by_station": {
+        "intake": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        },
+        "spec-writer": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        },
+        "test-writer": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        },
+        "builder": {
+          "calls": 3,
+          "measured_calls": 0,
+          "total_tokens": null
+        },
+        "reviewer-spec": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        },
+        "reviewer-tests": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        },
+        "reviewer-design": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        },
+        "reviewer-ux": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        },
+        "observer": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        }
+      },
+      "by_model": {
+        "gpt-6.3-astra": {
+          "calls": 11,
+          "measured_calls": 0,
+          "total_tokens": null
+        }
+      }
+    }
+  },
+  "exit_status": "completed",
+  "termination_reason": "run completed with verdict changes_requested",
+  "budgets": {
+    "stations": {
+      "intake": {
+        "partition": 100000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 1,
+        "unmeasured_calls": 1
+      },
+      "spec-writer": {
+        "partition": 250000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 1,
+        "unmeasured_calls": 1
+      },
+      "test-writer": {
+        "partition": 600000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 1,
+        "unmeasured_calls": 1
+      },
+      "builder": {
+        "partition": 2000000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 3,
+        "unmeasured_calls": 3
+      },
+      "reviewer-spec": {
+        "partition": 120000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 1,
+        "unmeasured_calls": 1
+      },
+      "reviewer-security": {
+        "partition": 120000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-tests": {
+        "partition": 120000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 1,
+        "unmeasured_calls": 1
+      },
+      "reviewer-architecture": {
+        "partition": 120000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-design": {
+        "partition": 120000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 1,
+        "unmeasured_calls": 1
+      },
+      "reviewer-ux": {
+        "partition": 120000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 1,
+        "unmeasured_calls": 1
+      },
+      "approver": {
+        "partition": 30000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "triage-human": {
+        "partition": 20000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "deployer": {
+        "partition": 80000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "observer": {
+        "partition": 200000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 1,
+        "unmeasured_calls": 1
+      }
+    },
+    "outcomes": [
+      {
+        "station": "builder",
+        "outcome": "proceeded_unmeasured",
+        "partition": 2000000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "unmeasured_calls": 1,
+        "dispatch": "loopback",
+        "checked_at": "2026-12-28T21:03:44.733509+00:00"
+      },
+      {
+        "station": "builder",
+        "outcome": "proceeded_unmeasured",
+        "partition": 2000000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "unmeasured_calls": 2,
+        "dispatch": "loopback",
+        "checked_at": "2026-12-28T21:04:45.083093+00:00"
+      }
+    ],
+    "source": "per-attempt usage artifacts (token-efficiency), summed per station"
+  },
+  "completeness": [
+    {
+      "attempt": 1,
+      "passed": false,
+      "gaps": [
+        "checks gate verdict for attempt 1 is fail, not pass"
+      ],
+      "gate_verdict": "fail",
+      "evaluated_at": "2026-12-28T21:03:44.732914+00:00"
+    },
+    {
+      "attempt": 2,
+      "passed": false,
+      "gaps": [
+        "run delta file list for attempt 2 is empty: the builder changed no file",
+        "checks gate verdict for attempt 2 is fail, not pass"
+      ],
+      "gate_verdict": "fail",
+      "evaluated_at": "2026-12-28T21:04:45.082696+00:00"
+    },
+    {
+      "attempt": 3,
+      "passed": true,
+      "gaps": [],
+      "gate_verdict": "pass",
+      "evaluated_at": "2026-12-28T21:08:00.297365+00:00"
+    }
+  ]
+}

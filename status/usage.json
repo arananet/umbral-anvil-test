@@ -1,0 +1,500 @@
+{
+  "project": "umbral-anvil-test",
+  "generated_at": "2026-12-28 21:09:55 UTC",
+  "token_usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_input_tokens": null,
+    "cache_creation_input_tokens": null,
+    "reasoning_tokens": null,
+    "total_tokens": null,
+    "measured_calls": 0,
+    "unmeasured_calls": 11,
+    "calls": 11,
+    "retries": 0,
+    "complete": false,
+    "by_station": {
+      "intake": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "spec-writer": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "test-writer": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "builder": {
+        "calls": 3,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "reviewer-spec": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "reviewer-tests": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "reviewer-design": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "reviewer-ux": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "observer": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      }
+    },
+    "by_model": {
+      "gpt-6.3-astra": {
+        "calls": 11,
+        "measured_calls": 0,
+        "total_tokens": null
+      }
+    }
+  },
+  "portfolio_token_usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_input_tokens": null,
+    "cache_creation_input_tokens": null,
+    "reasoning_tokens": null,
+    "total_tokens": null,
+    "measured_calls": 0,
+    "unmeasured_calls": 11,
+    "calls": 11,
+    "retries": 0,
+    "complete": false,
+    "by_station": {
+      "intake": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "spec-writer": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "test-writer": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "builder": {
+        "calls": 3,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "reviewer-spec": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "reviewer-tests": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "reviewer-design": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "reviewer-ux": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "observer": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      }
+    },
+    "by_model": {
+      "gpt-6.3-astra": {
+        "calls": 11,
+        "measured_calls": 0,
+        "total_tokens": null
+      }
+    }
+  },
+  "runs": [
+    {
+      "work_order_id": "wo-gh-1",
+      "run_id": "143d68fe5521445798b57fe5ebf1bc2f",
+      "title": "[Umbral] The brief through the full ANVIL line on Astra",
+      "pipeline": "sdlc-default",
+      "kind": "feature",
+      "verdict": "changes_requested",
+      "human_required": true,
+      "deployment_status": null,
+      "loopbacks": 2,
+      "steps": [
+        {
+          "station": "intake",
+          "status": "executed",
+          "duration_ms": 5125.986,
+          "configured_model": "gpt-6.3-astra",
+          "executed_model": "gpt-6.3-astra",
+          "measured_tokens": 2167,
+          "budget": 48000,
+          "budget_action": "sent",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        },
+        {
+          "station": "spec-writer",
+          "status": "executed",
+          "duration_ms": 14360.536,
+          "configured_model": "gpt-6.3-astra",
+          "executed_model": "gpt-6.3-astra",
+          "measured_tokens": 4572,
+          "budget": 48000,
+          "budget_action": "sent",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        },
+        {
+          "station": "test-writer",
+          "status": "executed",
+          "duration_ms": 50904.937,
+          "configured_model": "gpt-6.3-astra",
+          "executed_model": "gpt-6.3-astra",
+          "measured_tokens": 3844,
+          "budget": 48000,
+          "budget_action": "sent",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        },
+        {
+          "station": "builder",
+          "status": "executed",
+          "duration_ms": 34263.06,
+          "configured_model": "claude-opus-5-5",
+          "executed_model": "gpt-6.3-astra",
+          "measured_tokens": 8631,
+          "budget": 48000,
+          "budget_action": "sent",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        },
+        {
+          "station": "checks-gate",
+          "status": "failed",
+          "duration_ms": 8586.072,
+          "configured_model": "claude-opus-5-5",
+          "executed_model": null,
+          "measured_tokens": 0,
+          "budget": 0,
+          "budget_action": "none",
+          "cost": null,
+          "usage": null
+        },
+        {
+          "station": "loopback",
+          "status": "loopback",
+          "duration_ms": 0.0,
+          "configured_model": null,
+          "executed_model": null,
+          "cost": null,
+          "usage": null
+        },
+        {
+          "station": "builder",
+          "status": "executed",
+          "duration_ms": 51868.1,
+          "configured_model": "claude-opus-5-5",
+          "executed_model": "gpt-6.3-astra",
+          "measured_tokens": 9238,
+          "budget": 48000,
+          "budget_action": "sent",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        },
+        {
+          "station": "checks-gate",
+          "status": "failed",
+          "duration_ms": 8468.625,
+          "configured_model": "claude-opus-5-5",
+          "executed_model": null,
+          "measured_tokens": 0,
+          "budget": 0,
+          "budget_action": "none",
+          "cost": null,
+          "usage": null
+        },
+        {
+          "station": "loopback",
+          "status": "loopback",
+          "duration_ms": 0.0,
+          "configured_model": null,
+          "executed_model": null,
+          "cost": null,
+          "usage": null
+        },
+        {
+          "station": "builder",
+          "status": "executed",
+          "duration_ms": 185151.015,
+          "configured_model": "claude-opus-5-5",
+          "executed_model": "gpt-6.3-astra",
+          "measured_tokens": 9067,
+          "budget": 48000,
+          "budget_action": "sent",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        },
+        {
+          "station": "checks-gate",
+          "status": "passed",
+          "duration_ms": 10050.329,
+          "configured_model": "claude-opus-5-5",
+          "executed_model": null,
+          "measured_tokens": 0,
+          "budget": 0,
+          "budget_action": "none",
+          "cost": null,
+          "usage": null
+        },
+        {
+          "station": "reviewer-spec",
+          "status": "failed",
+          "duration_ms": 20460.71,
+          "configured_model": "claude-opus-5-5",
+          "executed_model": "gpt-6.3-astra",
+          "measured_tokens": 2434,
+          "budget": 48000,
+          "budget_action": "sent",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        },
+        {
+          "station": "reviewer-security",
+          "status": "routed_out",
+          "duration_ms": 0.611,
+          "configured_model": "gpt-6.3-astra",
+          "executed_model": null,
+          "measured_tokens": 0,
+          "budget": 0,
+          "budget_action": "none",
+          "cost": null,
+          "usage": null
+        },
+        {
+          "station": "reviewer-tests",
+          "status": "failed",
+          "duration_ms": 40003.634,
+          "configured_model": "claude-opus-5-5",
+          "executed_model": "gpt-6.3-astra",
+          "measured_tokens": 3419,
+          "budget": 48000,
+          "budget_action": "sent",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        },
+        {
+          "station": "reviewer-architecture",
+          "status": "routed_out",
+          "duration_ms": 1.091,
+          "configured_model": "gpt-6.3-astra",
+          "executed_model": null,
+          "measured_tokens": 0,
+          "budget": 0,
+          "budget_action": "none",
+          "cost": null,
+          "usage": null
+        },
+        {
+          "station": "reviewer-design",
+          "status": "executed",
+          "duration_ms": 9768.736,
+          "configured_model": "claude-opus-5-5",
+          "executed_model": "gpt-6.3-astra",
+          "measured_tokens": 6732,
+          "budget": 48000,
+          "budget_action": "sent",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        },
+        {
+          "station": "reviewer-ux",
+          "status": "failed",
+          "duration_ms": 18188.038,
+          "configured_model": "claude-opus-5-5",
+          "executed_model": "gpt-6.3-astra",
+          "measured_tokens": 5016,
+          "budget": 48000,
+          "budget_action": "sent",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        },
+        {
+          "station": "approver",
+          "status": "completed",
+          "duration_ms": 0.063,
+          "configured_model": "gpt-6.3-astra",
+          "executed_model": null,
+          "measured_tokens": 0,
+          "budget": 0,
+          "budget_action": "none",
+          "cost": null,
+          "usage": null
+        },
+        {
+          "station": "triage-human",
+          "status": "completed",
+          "duration_ms": 0.014,
+          "configured_model": "gpt-6.3-astra",
+          "executed_model": null,
+          "measured_tokens": 0,
+          "budget": 0,
+          "budget_action": "none",
+          "cost": null,
+          "usage": null
+        },
+        {
+          "station": "deployer",
+          "status": "packet_ready",
+          "duration_ms": 0.824,
+          "configured_model": "gpt-6.3-astra",
+          "executed_model": null,
+          "measured_tokens": 2108,
+          "budget": 48000,
+          "budget_action": "sent",
+          "cost": null,
+          "usage": null
+        },
+        {
+          "station": "observer",
+          "status": "executed",
+          "duration_ms": 26676.896,
+          "configured_model": "gpt-6.3-astra",
+          "executed_model": "gpt-6.3-astra",
+          "measured_tokens": 2115,
+          "budget": 48000,
+          "budget_action": "sent",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        }
+      ],
+      "token_usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cached_input_tokens": null,
+        "cache_creation_input_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "measured_calls": 0,
+        "unmeasured_calls": 11,
+        "calls": 11,
+        "retries": 0,
+        "complete": false,
+        "by_station": {
+          "intake": {
+            "calls": 1,
+            "measured_calls": 0,
+            "total_tokens": null
+          },
+          "spec-writer": {
+            "calls": 1,
+            "measured_calls": 0,
+            "total_tokens": null
+          },
+          "test-writer": {
+            "calls": 1,
+            "measured_calls": 0,
+            "total_tokens": null
+          },
+          "builder": {
+            "calls": 3,
+            "measured_calls": 0,
+            "total_tokens": null
+          },
+          "reviewer-spec": {
+            "calls": 1,
+            "measured_calls": 0,
+            "total_tokens": null
+          },
+          "reviewer-tests": {
+            "calls": 1,
+            "measured_calls": 0,
+            "total_tokens": null
+          },
+          "reviewer-design": {
+            "calls": 1,
+            "measured_calls": 0,
+            "total_tokens": null
+          },
+          "reviewer-ux": {
+            "calls": 1,
+            "measured_calls": 0,
+            "total_tokens": null
+          },
+          "observer": {
+            "calls": 1,
+            "measured_calls": 0,
+            "total_tokens": null
+          }
+        },
+        "by_model": {
+          "gpt-6.3-astra": {
+            "calls": 11,
+            "measured_calls": 0,
+            "total_tokens": null
+          }
+        }
+      }
+    }
+  ],
+  "projects": []
+}
