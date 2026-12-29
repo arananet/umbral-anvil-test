@@ -1,0 +1,664 @@
+{
+  "work_order_id": "wo-gh-1",
+  "pipeline": "sdlc-default",
+  "title": "[Umbral] The brief through the full ANVIL line on Astra",
+  "kind": "feature",
+  "steps": [
+    {
+      "station": "intake",
+      "status": "budget_exceeded",
+      "detail": "Station stopped at its token partition 50000 (Authoritative input count unavailable (/responses/input_tokens HTTP 400). No generation dispatched.); command executor exited 70: astra wrapper: unhandled exception in station intake:\nTraceback (most recent call last):\n  File \"/home/runner/work/umbral-anvil-test/umbral-anvil-test/tools/astra_station.py\", line 337, in main\n    finish_meter(env[\"ANVIL_SESSION\"])\n  File \"/home/runner/work/umbral-anvil-test/umbral-anvil-test/tools/astra_station.py\", line 233, in finish_meter\n    raise ValueError(stop or \"Missing provider usage\")\nValueError: Authoritative input count unavailable (/responses/input_tokens HTTP 400). No generation",
+      "duration_ms": 701.342,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/intake.packet.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": "gpt-6.3-astra",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 2167,
+      "budget": 48000,
+      "budget_action": "sent",
+      "attempts": [
+        {
+          "status": "budget_exceeded",
+          "reason": "Authoritative input count unavailable (/responses/input_tokens HTTP 400). No generation dispatched."
+        }
+      ],
+      "usage_complete": false,
+      "budget_ceiling": {
+        "station": "intake",
+        "outcome": "budget_exceeded",
+        "partition": 50000,
+        "elapsed_ms": 701.342,
+        "reason": "Authoritative input count unavailable (/responses/input_tokens HTTP 400). No generation dispatched.",
+        "dispatched_model": null,
+        "consumed": null,
+        "usage": null,
+        "termination_reason": "station intake stopped by its in-flight ceiling at efficiency.station_budgets intake 50000: measured unmeasured tokens; the undone work is not resumed in this dispatch"
+      }
+    },
+    {
+      "station": "spec-writer",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "test-writer",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "builder",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "checks-gate",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-spec",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-security",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-tests",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-architecture",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-design",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-ux",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "approver",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "triage-human",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "deployer",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "observer",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    }
+  ],
+  "verdict": "budget_exceeded",
+  "human_required": false,
+  "max_loopbacks": 2,
+  "loopbacks": 0,
+  "deployment_status": null,
+  "verify_results": [],
+  "risk_hints": [],
+  "decision": {
+    "approver": {
+      "reviews_counted": [],
+      "reviews_expected": [
+        "reviewer-spec",
+        "reviewer-security",
+        "reviewer-tests",
+        "reviewer-architecture",
+        "reviewer-design",
+        "reviewer-ux"
+      ],
+      "rule": "The run ended (budget_exceeded) before the approver step, so no reviews were aggregated into a verdict.",
+      "reliability": {
+        "required": 6,
+        "completed": 0,
+        "completion_rate": 0.0,
+        "dispatches": 0,
+        "corrections": 0,
+        "correction_rate": null,
+        "recovered": 0,
+        "recovery_rate": null
+      }
+    },
+    "human_gate": {
+      "required": false,
+      "rule": "No approver verdict was produced by this pipeline and no risk hints matched (scanned: auth, payments, data-deletion, production-deploy, secrets, publishing), so no human is required.",
+      "hints_matched": []
+    }
+  },
+  "warnings": [
+    "Missing design system: This pipeline includes interface-producing stations, but the project has no design/DESIGN.md. Define the design system to enable design review.",
+    "No reference anchors: This visual run has no reference anchors. The review will proceed under the charter floor alone."
+  ],
+  "astra_measured_tokens_total": 0,
+  "base_ref": "74148a89481536285711cc7b2ff962f258d91123",
+  "evidence": [],
+  "cost": {
+    "total": 0,
+    "measured_steps": 0,
+    "unmeasured_steps": 0,
+    "stations": {
+      "intake": {
+        "partition": 50000,
+        "consumed": null,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "spec-writer": {
+        "partition": 125000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "test-writer": {
+        "partition": 300000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "builder": {
+        "partition": 1000000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "reviewer-spec": {
+        "partition": 60000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "reviewer-security": {
+        "partition": 60000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "reviewer-tests": {
+        "partition": 60000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "reviewer-architecture": {
+        "partition": 60000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "reviewer-design": {
+        "partition": 60000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "reviewer-ux": {
+        "partition": 60000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "approver": {
+        "partition": 15000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "triage-human": {
+        "partition": 10000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "deployer": {
+        "partition": 40000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "observer": {
+        "partition": 100000,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      }
+    }
+  },
+  "practices": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [],
+      "test-writer": [],
+      "builder": [],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [],
+      "reviewer-tests": [],
+      "reviewer-architecture": [],
+      "reviewer-design": [],
+      "reviewer-ux": [],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "excluded_topics": [],
+    "active_count": 0
+  },
+  "skills": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [
+        "architecture-fundamentals",
+        "environment-art",
+        "game-design-feel",
+        "interaction-continuity",
+        "spec-writing"
+      ],
+      "test-writer": [
+        "game-engineering",
+        "interaction-continuity",
+        "motion-timing",
+        "test-design"
+      ],
+      "builder": [
+        "architecture-fundamentals",
+        "environment-art",
+        "game-design-feel",
+        "game-engineering",
+        "image-to-code",
+        "implementation-craft",
+        "interaction-continuity",
+        "motion-timing",
+        "security-baseline"
+      ],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [
+        "security-baseline"
+      ],
+      "reviewer-tests": [
+        "interaction-continuity",
+        "test-design"
+      ],
+      "reviewer-architecture": [
+        "architecture-fundamentals"
+      ],
+      "reviewer-design": [
+        "environment-art",
+        "image-to-code",
+        "interaction-continuity",
+        "motion-timing"
+      ],
+      "reviewer-ux": [
+        "interaction-continuity"
+      ],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "disabled": [],
+    "catalog_count": 24,
+    "signals": {
+      "surfaces": [
+        "ui"
+      ],
+      "product_types": [
+        "game"
+      ],
+      "kinds": [
+        "feature"
+      ]
+    }
+  },
+  "token_usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_input_tokens": null,
+    "cache_creation_input_tokens": null,
+    "reasoning_tokens": null,
+    "total_tokens": null,
+    "measured_calls": 0,
+    "unmeasured_calls": 1,
+    "calls": 1,
+    "retries": 0,
+    "complete": false,
+    "by_station": {
+      "intake": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      }
+    },
+    "by_model": {
+      "gpt-6.3-astra": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      }
+    }
+  },
+  "efficiency": {
+    "limits": {
+      "cache_read_weight": 1,
+      "carry_passed_reviews": true,
+      "max_agent_calls": 32,
+      "max_packet_tokens": 48000,
+      "max_run_tokens": 2000000,
+      "max_runtime_turns": 100,
+      "require_usage": true,
+      "station_budgets": {
+        "approver": 15000,
+        "builder": 1000000,
+        "deployer": 40000,
+        "intake": 50000,
+        "observer": 100000,
+        "reviewer-architecture": 60000,
+        "reviewer-design": 60000,
+        "reviewer-security": 60000,
+        "reviewer-spec": 60000,
+        "reviewer-tests": 60000,
+        "reviewer-ux": 60000,
+        "spec-writer": 125000,
+        "test-writer": 300000,
+        "triage-human": 10000
+      },
+      "tool_output_tokens": 2000
+    },
+    "stopped": true
+  },
+  "run_id": "dd1516dd5fa14837b78014e2f4e446aa",
+  "delivery_state": "unverified",
+  "checkpoint": {
+    "last_completed_station": "intake",
+    "elapsed_ms": 813.016,
+    "usage_so_far": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "measured_calls": 0,
+      "unmeasured_calls": 1,
+      "calls": 1,
+      "retries": 0,
+      "complete": false,
+      "by_station": {
+        "intake": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        }
+      },
+      "by_model": {
+        "gpt-6.3-astra": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        }
+      }
+    }
+  },
+  "exit_status": "budget_exceeded",
+  "termination_reason": "station intake stopped by its in-flight ceiling at efficiency.station_budgets intake 50000: measured unmeasured tokens; the undone work is not resumed in this dispatch",
+  "budget_death": {
+    "limit": "station_budget",
+    "measured_tokens": null,
+    "max_run_tokens": 2000000,
+    "station_in_flight": "intake",
+    "station_usage": null,
+    "station_usage_reason": "the runtime exposed no usage for this station"
+  },
+  "budgets": {
+    "stations": {
+      "intake": {
+        "partition": 50000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 1,
+        "unmeasured_calls": 1
+      },
+      "spec-writer": {
+        "partition": 125000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "test-writer": {
+        "partition": 300000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "builder": {
+        "partition": 1000000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-spec": {
+        "partition": 60000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-security": {
+        "partition": 60000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-tests": {
+        "partition": 60000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-architecture": {
+        "partition": 60000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-design": {
+        "partition": 60000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-ux": {
+        "partition": 60000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "approver": {
+        "partition": 15000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "triage-human": {
+        "partition": 10000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "deployer": {
+        "partition": 40000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "observer": {
+        "partition": 100000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      }
+    },
+    "outcomes": [
+      {
+        "station": "intake",
+        "outcome": "budget_exceeded",
+        "partition": 50000,
+        "elapsed_ms": 701.342,
+        "reason": "Authoritative input count unavailable (/responses/input_tokens HTTP 400). No generation dispatched.",
+        "dispatched_model": null,
+        "consumed": null,
+        "usage": null,
+        "termination_reason": "station intake stopped by its in-flight ceiling at efficiency.station_budgets intake 50000: measured unmeasured tokens; the undone work is not resumed in this dispatch"
+      }
+    ],
+    "source": "per-attempt usage artifacts (token-efficiency), summed per station"
+  }
+}
