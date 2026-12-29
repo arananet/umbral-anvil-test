@@ -3,6 +3,8 @@ import base64
 from contextlib import closing
 import hashlib
 import secrets
+import re
+import subprocess
 import sqlite3
 import json
 import os
@@ -19,23 +21,64 @@ PREFIX = "umbral/" + ORDER + "/"
 LIMIT = 12 * 1024 * 1024
 
 
-def read_object(client, bucket, key):
-    obj = client.get_object(Bucket=bucket, Key=PREFIX + key)
-    data = obj["Body"].read(LIMIT + 1)
-    if len(data) > LIMIT:
-        raise ValueError("Operator object exceeds size limit")
-    return data, obj["ETag"]
+class GitHubStore:
+    """Use a private repository and compare the previous file SHA on every PUT."""
+    def __init__(self, repo, token, branch="main"):
+        if not re.fullmatch(r"[\w-]+/[\w.-]+", repo, re.ASCII) or not token:
+            raise ValueError("Missing GitHub operator repository or credential")
+        self.repo = repo
+        self.token = token
+        self.branch = branch
+        metadata = self.api("")
+        if metadata.get("private") is not True or metadata["full_name"].lower() != repo.lower():
+            raise ValueError("Expected the designated private operator repository")
+
+    def api(self, suffix, payload=None):
+        args = ["/usr/bin/gh", "api", "repos/" + self.repo + suffix]
+        if payload is not None:
+            args.extend(["--method", "PUT", "--input", "-"])
+        result = subprocess.run(args, input=json.dumps(payload).encode() if payload is not None else b"",
+                                env={"GH_TOKEN": self.token, "GH_HOST": "github.com",
+                                     "PATH": "/usr/bin:/bin", "HOME": "/nonexistent"},
+                                cwd="/", capture_output=True, timeout=45)
+        if result.returncode:
+            raise OSError("GitHub refused operator storage access or a conditional write")
+        return json.loads(result.stdout)
+
+    def read(self, key):
+        obj = self.api("/contents/" + PREFIX + key + "?ref=" + self.branch)
+        if obj["type"] != "file" or obj["size"] > LIMIT:
+            raise ValueError("Invalid operator object")
+        sha = obj["sha"]
+        if obj["encoding"] == "none":
+            obj = self.api("/git/blobs/" + sha)
+        if obj["encoding"] != "base64" or obj["sha"] != sha:
+            raise ValueError("Unexpected GitHub object")
+        data = base64.b64decode(obj["content"].replace("\n", ""), validate=True)
+        if len(data) != obj["size"] or len(data) > LIMIT:
+            raise ValueError("Incomplete GitHub object")
+        return data, sha
+
+    def write(self, data, previous):
+        payload = dict(message="Checkpoint Umbral #1 [skip ci]", branch=self.branch,
+                       content=base64.b64encode(data).decode())
+        if previous:
+            payload["sha"] = previous
+        result = self.api("/contents/" + PREFIX + "ledger.json", payload)
+        sha = result["content"]["sha"]
+        if not sha or sha == previous:
+            raise ValueError("GitHub did not acknowledge a new ledger version")
+        return sha
 
 
 class RemoteLedger:
     """One key per order, independent of branch, run ID and profile changes."""
-    def __init__(self, client, bucket):
+    def __init__(self, client):
         self.client = client
-        self.bucket = bucket
-        self.etag = None
+        self.sha = None
 
     def restore(self, path):
-        data, self.etag = read_object(self.client, self.bucket, "ledger.json")
+        data, self.sha = self.client.read("ledger.json")
         snapshot = json.loads(data)
         if snapshot["order"] != ORDER:
             raise ValueError("Wrong operator snapshot")
@@ -56,17 +99,12 @@ class RemoteLedger:
         if database.is_file():
             with closing(sqlite3.connect(database)) as db:
                 files[database.name] = base64.b64encode(db.serialize()).decode()
-        # Unique payloads prevent a stale ETag matching an identical re-write.
+        # Unique payloads prevent a stale file SHA matching an identical re-write.
         data = json.dumps(dict(order=ORDER, version=secrets.token_hex(16), files=files,
                                ledger=base64.b64encode(path.read_bytes()).decode())).encode()
         if len(data) > LIMIT:
             raise ValueError("Ledger exceeds size limit")
-        condition = {"IfMatch": self.etag} if self.etag else {"IfNoneMatch": "*"}
-        result = self.client.put_object(Bucket=self.bucket, Key=PREFIX + "ledger.json",
-                                        Body=data, **condition)
-        self.etag = result["ETag"]
-        if not self.etag:
-            raise ValueError("Storage did not confirm the checkpoint")
+        self.sha = self.client.write(data, self.sha)
 
 
 def materialize(project, root, raw, digest):
@@ -107,28 +145,19 @@ def materialize(project, root, raw, digest):
 
 
 def provision(order):
-    import boto3
-    from botocore.config import Config
-    from astra_station import UNIFIED_BASE_URL
-
     if order != ORDER:
         raise ValueError("Only Umbral #1 is configured")
-    account = UNIFIED_BASE_URL.split("/accounts/")[1].split("/")[0]
-    bucket = os.environ.pop("ANVIL_R2_BUCKET")
-    access = os.environ.pop("ANVIL_R2_KEY_ID")
-    secret = os.environ.pop("ANVIL_R2_SECRET")
+    repo = os.environ.pop("ANVIL_OPERATOR_REPO")
+    token = os.environ.pop("ANVIL_OPERATOR_TOKEN")
     digest = os.environ.pop("ANVIL_OPERATOR_SHA256")
-    if not all((access, secret, digest, bucket)):
-        raise ValueError("Missing Cloudflare operator configuration")
-    client = boto3.client("s3", endpoint_url=f"https://{account}.r2.cloudflarestorage.com",
-                          region_name="auto", aws_access_key_id=access, aws_secret_access_key=secret,
-                          config=Config(retries={"total_max_attempts": 1}, connect_timeout=5,
-                                        read_timeout=15, request_checksum_calculation="when_required"))
+    if not digest or repo.lower() == os.environ["GITHUB_REPOSITORY"].lower():
+        raise ValueError("A separate operator repository and approved bundle are required")
+    client = GitHubStore(repo, token)
     project = Path.cwd().resolve()
     root = Path(tempfile.mkdtemp(prefix="operator-", dir=os.environ["RUNNER_TEMP"])).resolve()
     if root.is_relative_to(project):
         raise ValueError("Unsafe operator storage")
-    data, _ = read_object(client, bucket, "operator.json")
+    data, _ = client.read("operator.json")
     materialize(project, root, data, digest)
     os.environ["ANVIL_POLICY_DIR"] = str(root)
-    return RemoteLedger(client, bucket)
+    return RemoteLedger(client)

@@ -2,7 +2,7 @@ name: Umbral offline readiness
 on:
   workflow_dispatch:
   push:
-    branches: [readiness/umbral-1, readiness/hosted-policy]
+    branches: [readiness/umbral-1, readiness/hosted-policy, readiness/github-operator]
 permissions:
   contents: read
 jobs:
@@ -19,7 +19,7 @@ jobs:
           INPUT_RATE: ${{ vars.ASTRA_INPUT_CENTS_PER_MILLION }}
           OUTPUT_RATE: ${{ vars.ASTRA_OUTPUT_CENTS_PER_MILLION }}
           PROFILE_SET: ${{ vars.ASTRA_METER_PROFILE != '' }}
-          R2_SET: ${{ vars.ANVIL_R2_BUCKET != '' && vars.ANVIL_OPERATOR_SHA256 != '' }}
+          GITHUB_STORE_SET: ${{ vars.ANVIL_OPERATOR_REPO != '' && vars.ANVIL_OPERATOR_SHA256 != '' }}
           POLICY_SET: ${{ vars.ANVIL_POLICY_DIR != '' }}
           CUSTOM_RUNNER: ${{ vars.ANVIL_OPERATOR_RUNNER != '' }}
         run: |
@@ -37,8 +37,8 @@ jobs:
               "Output rate 6000": env["OUTPUT_RATE"] == "6000",
               "2M token allocation": limits["max_run_tokens"] == sum(budgets.values()) == 2000000,
               "ASTRA_METER_PROFILE configured": env["PROFILE_SET"] == "true",
-              "Operator path or hosted R2 settings": (
-                  env["POLICY_SET"] if env["CUSTOM_RUNNER"] == "true" else env["R2_SET"]
+              "Operator path or private GitHub storage settings": (
+                  env["POLICY_SET"] if env["CUSTOM_RUNNER"] == "true" else env["GITHUB_STORE_SET"]
               ) == "true",
           }
           lines = ["## Umbral #1 offline readiness", "",

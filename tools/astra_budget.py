@@ -227,7 +227,7 @@ def main():
             order_file = Path(sys.argv[sys.argv.index("--work-order") + 1])
             order = json.loads(order_file.read_text())["id"]
             remote = None
-            if os.environ.pop("ANVIL_HOSTED_R2", "") == "1":
+            if os.environ.pop("ANVIL_HOSTED_GITHUB", "") == "1":
                 from hosted_policy import provision
                 remote = provision(order)
             policy = OutcomePolicy.load(Path.cwd(), order)
