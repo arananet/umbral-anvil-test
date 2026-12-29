@@ -66,7 +66,7 @@ the authoritative ledger under ANVIL_POLICY_DIR, even if artifact upload fails.
 
 Leave ANVIL_OPERATOR_RUNNER unset for GitHub-hosted Ubuntu. The broker
 creates a 0700 directory under RUNNER_TEMP and sets ANVIL_POLICY_DIR for
-the factory process. It retrieves the approved bundle from Cloudflare R2.
+the factory process. It retrieves the approved bundle from a separate private GitHub repository.
 Self-hosted execution still needs a durable ANVIL_POLICY_DIR mount.
 
 ### Hosted setup for wo-gh-1
@@ -82,13 +82,20 @@ Self-hosted execution still needs a durable ANVIL_POLICY_DIR mount.
    two builder attempts, three repeats, five owner minutes and partitions.
    Supply contractual station fees. Fund visual grading within the cap
    or attest free execution only for an actually free judge.
-2. Create a dedicated private R2 bucket in the same Cloudflare account.
-   Upload the exact approved bytes at umbral/wo-gh-1/operator.json. Set
-   ANVIL_R2_BUCKET and ANVIL_OPERATOR_SHA256 (lowercase SHA256 of those bytes)
-   as Actions variables. Restrict ANVIL_R2_KEY_ID and ANVIL_R2_SECRET to this
-   bucket, with object read/write only. Store both as GitHub Actions secrets.
-   Protect workflow changes, execution branches and operator access. Do not
-   enable credentials for untrusted branches. No builder receives R2 keys.
+2. Choose a private GitHub repository accessible only to operators. Its
+   name is configurable. Keep builder and project credentials out of it.
+   Store the approved bytes at umbral/wo-gh-1/operator.json on main.
+   Configure the anvil-production GitHub Environment with required reviewers
+   and restrict deployment branches to anvil/run-wo-gh-*. The workflow
+   reference alone does not create reviewer rules. From a trusted admin
+   workstation run `bash tools/configure_operator.sh OWNER/PRIVATE_REPO`.
+   This verifies the environment and private repository, reads the policy
+   digest and sets ANVIL_OPERATOR_REPO and ANVIL_OPERATOR_SHA256. The script
+   never creates a repo or triggers execution. Use the environment secret
+   ANVIL_OPERATOR_TOKEN for a fine-grained token limited to Contents read
+   and write on the operator repository only. Never use a personal token
+   with broad scope. GITHUB_TOKEN from Umbral cannot reach another repo.
+   Keep execution branches and workflow edits restricted to maintainers.
 3. Fill [the disabled meter draft](operator-draft/meter.json) from the provider
    guarantee and redacted receipts described above. Set ASTRA_METER_PROFILE
    only after verification. Neither draft authorizes generation.
@@ -97,11 +104,11 @@ Self-hosted execution still needs a durable ANVIL_POLICY_DIR mount.
    adapters and the metering contract before starting a paid order.
 
 The broker creates umbral/wo-gh-1/ledger.json conditionally and requires the
-prior ETag for every update. Writes include a fresh version, the reservation
+previous GitHub file SHA for every update. Writes include a fresh version, the reservation
 ledger, and available SQLite charges and builder checkpoint. A stale writer,
-failed write or oversized snapshot stops dispatch. Never delete the object to
-retry. Do not configure expiration. Protect this sensitive bucket from
-deletion or replacement. Product files, approval and release records are
+failed write or oversized snapshot stops dispatch. Never delete the file to
+retry. Prevent force pushes or deletion on main. The ledger path and
+repository must remain stable across retries. Git history retains old versions. Product files, approval and release records are
 outside this snapshot. Recovery needs the original worktree and report.
 The source and execution branches must agree on tools, workflow files,
 configuration, the order and reference. The existing local directory path

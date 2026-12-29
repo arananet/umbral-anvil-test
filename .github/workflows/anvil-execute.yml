@@ -38,6 +38,7 @@ jobs:
   anvil-execute:
     name: Run the ANVIL line in execute mode
     runs-on: ${{ vars.ANVIL_OPERATOR_RUNNER || 'ubuntu-24.04' }}
+    environment: anvil-production
     timeout-minutes: 300
     steps:
       - name: Require an execution branch before checkout
@@ -113,7 +114,7 @@ jobs:
         run: |
           git fetch --no-tags origin main
           git diff --exit-code --quiet FETCH_HEAD HEAD -- .github tools anvil.yaml work-orders design/reference
-          python3 -m pip install boto3==1.40.61
+          test -x /usr/bin/gh
 
       - name: Run the metered ANVIL line
         id: line
@@ -121,10 +122,9 @@ jobs:
           RECOVER: ${{ inputs.recover_builder }}
           ORDER_NUMBER: ${{ steps.wo.outputs.issue }}
           ANVIL_PRODUCTION: "1"
-          ANVIL_HOSTED_R2: ${{ vars.ANVIL_OPERATOR_RUNNER == '' && '1' || '0' }}
-          ANVIL_R2_KEY_ID: ${{ vars.ANVIL_OPERATOR_RUNNER == '' && secrets.ANVIL_R2_KEY_ID || '' }}
-          ANVIL_R2_SECRET: ${{ vars.ANVIL_OPERATOR_RUNNER == '' && secrets.ANVIL_R2_SECRET || '' }}
-          ANVIL_R2_BUCKET: ${{ vars.ANVIL_R2_BUCKET }}
+          ANVIL_HOSTED_GITHUB: ${{ vars.ANVIL_OPERATOR_RUNNER == '' && '1' || '0' }}
+          ANVIL_OPERATOR_TOKEN: ${{ vars.ANVIL_OPERATOR_RUNNER == '' && secrets.ANVIL_OPERATOR_TOKEN || '' }}
+          ANVIL_OPERATOR_REPO: ${{ vars.ANVIL_OPERATOR_REPO }}
           ANVIL_OPERATOR_SHA256: ${{ vars.ANVIL_OPERATOR_SHA256 }}
           ANVIL_POLICY_DIR: ${{ vars.ANVIL_POLICY_DIR }}
           ASTRA_METER_PROFILE: ${{ vars.ASTRA_METER_PROFILE }}

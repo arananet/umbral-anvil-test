@@ -1,7 +1,7 @@
 """No provider keys, network, real approvals or paid dispatches."""
 import base64
 import hashlib
-import io
+from unittest.mock import patch
 import json
 from pathlib import Path
 import shutil
@@ -17,18 +17,18 @@ import anvil
 
 
 class Store:
-    etag = None
+    sha = None
     fail = False
 
-    def put_object(self, **kw):
-        if self.fail or (kw.get("IfNoneMatch") == "*" and self.etag) or kw.get("IfMatch") != self.etag:
+    def write(self, data, previous):
+        if self.fail or previous != self.sha:
             raise OSError("Conditional write rejected")
-        self.data = kw["Body"]
-        self.etag = hashlib.sha256(self.data).hexdigest()
-        return {"ETag": self.etag}
+        self.data = data
+        self.sha = hashlib.sha256(data).hexdigest()
+        return self.sha
 
-    def get_object(self, **kw):
-        return {"Body": io.BytesIO(self.data), "ETag": self.etag}
+    def read(self, key):
+        return self.data, self.sha
 
 
 class Hosted(unittest.TestCase):
@@ -37,13 +37,32 @@ class Hosted(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.store = Store()
-        self.remote = hosted.RemoteLedger(self.store, "fixture")
+        self.remote = hosted.RemoteLedger(self.store)
         self.path = self.root / "ledger"
+
+    def test_private_only(self):
+        with patch.object(hosted.GitHubStore, "api", return_value={"private": False}):
+            with self.assertRaises(ValueError):
+                hosted.GitHubStore("org/vault", "fixture")
+
+    def test_contents_protocol(self):
+        with patch.object(hosted.GitHubStore, "api") as api:
+            api.side_effect = [dict(private=True, full_name="org/vault"),
+                               dict(content=dict(sha="first")),
+                               dict(content=dict(sha="second")),
+                               dict(type="file", size=3, encoding="none", sha="second"),
+                               dict(size=3, encoding="base64", content="YWJj", sha="second")]
+            store = hosted.GitHubStore("org/vault", "fixture")
+            sha = store.write(b"original", None)
+            self.assertNotIn("sha", api.call_args.args[1])
+            store.write(b"abc", sha)
+            self.assertEqual(api.call_args.args[1]["sha"], "first")
+            self.assertEqual(store.read("ledger.json"), (b"abc", "second"))
 
     def test_create_conflict_and_stale_writer(self):
         self.path.write_bytes(b"first")
         self.remote.checkpoint(self.path)
-        second = hosted.RemoteLedger(self.store, "fixture")
+        second = hosted.RemoteLedger(self.store)
         with self.assertRaises(OSError):
             second.checkpoint(self.path)
         restored = self.root / "restored"
