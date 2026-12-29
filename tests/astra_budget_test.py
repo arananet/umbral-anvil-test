@@ -51,7 +51,7 @@ class Meter(unittest.TestCase):
         limits = cfg["efficiency"]
         self.assertEqual(limits["max_run_tokens"], 2_000_000)
         self.assertEqual(sum(limits["station_budgets"].values()), 2_000_000)
-        self.assertEqual(limits["station_budgets"]["builder"], 1_000_000)
+        self.assertEqual(limits["station_budgets"]["builder"], 816_000)
         limits["max_run_tokens"] = 4_000_000
         self.assertEqual(meter.Budget(cfg, 100, 1, 1, self.path.with_name("other")).tokens, 2_000_000)
 
@@ -147,32 +147,41 @@ class Meter(unittest.TestCase):
                 meter.station_bound(profile, "builder", (100,100), 1)
         self.assertFalse(self.calls)
 
+    def visual_fixture(self):
+        return dict(self.profile,scope="umbral-replay-high-v1",max_input_tokens=9600,
+                    planned_output_tokens=1536,max_request_bytes=32*1024**2,
+                    receipts=[dict(self.profile["receipts"][0],id=f"fixture{i}",
+                        high_detail_images=11,input_tokens=8762,output_tokens=768,
+                        total_tokens=9530,request_bytes=8470000,cost_microcents=11830000)
+                        for i in range(3)])
+
     def test_visual_contract_and_full_plan(self):
         from check_meter import check
         cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
         policy = dict(visual=dict(engine="astra-broker", batch_frames=True, free=False, components={"hero":"pose"}),
-                      fixed_fee_cents={"visual_judge":10}, station_cents={"visual_judge":40},
+                      fixed_fee_cents={"visual_judge":25}, station_cents={"visual_judge":100},
                       cap_cents=500, builder_attempts=2)
-        entry = dict(self.profile, scope="umbral-replay-high-v1", max_input_tokens=3370,
-                     receipts=[dict(self.profile["receipts"][0], high_detail_images=11)])
+        entry = self.visual_fixture()
         profile = dict(verified=True, stations=dict(visual_judge=entry))
         check(profile,policy,cfg)
-        self.assertEqual(meter.funded_plan(profile,policy,cfg,(1600,6000))["visual_judge"],(4,3370,768))
-        for bad in (dict(max_input_tokens=3371), dict(scope="text"), dict(verified=False),
+        self.assertEqual(meter.funded_plan(profile,policy,cfg,(1600,6000))["visual_judge"],(4,9600,1536))
+        with self.assertRaises(ValueError):
+            meter.funded_plan(profile,policy,cfg,(1700,6000))
+        for bad in (dict(planned_output_tokens=768),dict(receipts=entry["receipts"][:2]),
+                    dict(max_input_tokens=9601), dict(scope="text"), dict(verified=False),
                     dict(receipts=self.profile["receipts"])):
             with self.assertRaises(ValueError):
                 check(dict(profile,stations={"visual_judge":dict(entry,**bad)}),policy,cfg)
-        for bad in (dict(fixed_fee_cents={}),dict(station_cents={"visual_judge":39}),
+        for bad in (dict(fixed_fee_cents={}),dict(station_cents={"visual_judge":99}),
                     dict(visual=dict(policy["visual"],free=True))):
             with self.assertRaises(ValueError):
                 check(profile,dict(policy,**bad),cfg)
 
     def test_visual_dispatch_requires_plan_and_both_images(self):
         cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
-        entry = dict(self.profile,scope="umbral-replay-high-v1",max_request_bytes=5000,
-                     receipts=[dict(self.profile["receipts"][0],high_detail_images=11)])
+        entry = self.visual_fixture()
         profile = dict(verified=True,stations=dict(visual_judge=entry))
-        body = dict(request(),max_output_tokens=768,input=[dict(role="user",content=[
+        body = dict(request(),max_output_tokens=1536,input=[dict(role="user",content=[
             dict(type="input_text",text="criteria"),
             dict(type="input_image",detail="high",image_url="data:image/jpeg;base64,QQ=="),
             *[dict(type="input_image",detail="high",image_url="data:image/png;base64,Qg==")]*10])])
