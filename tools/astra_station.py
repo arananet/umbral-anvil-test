@@ -35,23 +35,12 @@ with full access by design, and the reviewer with full access at the CLI
 level but read only enforced by this wrapper's before and after diff,
 which is a verification, not a sandbox, and is documented as such.
 
-Runtime choice, and why: the UI and design model is OpenAI's GPT-6
-Astra, reachable for this project through Cloudflare AI Gateway. Claude
-Code cannot speak to an OpenAI model route. This station runs on Codex
-(OpenAI's agent CLI) with a custom model provider pointing at the
-Cloudflare unified AI endpoint family on api.cloudflare.com:
+The workflow launches ANVIL under tools/astra_budget.py. Only that broker
+receives the Cloudflare credential. Codex connects to the local Responses
+endpoint using a per-dispatch session key. See docs/astra-budget.md for
+the required provider guarantees, budget variables and threat model.
 
-    https://api.cloudflare.com/client/v4/accounts/693ae9c587f1f2c34328bb47447366b0/ai/v1
-
-with the request header cf-aig-gateway-id: arananet-ai-gateway selecting
-the gateway, wire_api "responses", and env_key CF_AI_API_TOKEN carrying
-the Authorization bearer. The gateway id is not a secret, so it is a
-literal http_headers entry in the generated Codex config. The token is a
-dedicated account API token named "sentia-ci-ai-gateway", scoped to this
-Cloudflare account only with the Workers AI Write permission group, stored
-in this repository as the Actions secret CF_AI_API_TOKEN. It is read from
-the environment at runtime; it is never printed and never written to any
-file (the generated Codex config references the environment variable only).
+Historical routing notes follow. The wrapper no longer connects directly.
 
 Why the unified endpoints and not the gateway's classic provider
 endpoints: the first Codex wiring pointed at the classic provider endpoint
@@ -106,6 +95,8 @@ cannot run, this wrapper fails and the run reports it.
 from __future__ import annotations
 
 import hashlib
+import http.client
+from urllib.parse import urlsplit
 import json
 import os
 import subprocess
@@ -132,10 +123,15 @@ GATEWAY_ID = "arananet-ai-gateway"
 
 CONFIG_TEMPLATE = """model = "{model}"
 model_provider = "cloudflare"
+web_search = "disabled"
 [model_providers.cloudflare]
 name = "Cloudflare Unified AI (AI Gateway: {gateway_id})"
 base_url = "{base_url}"
-env_key = "CF_AI_API_TOKEN"
+env_key = "ANVIL_SESSION"
+request_max_retries = 0
+stream_max_retries = 0
+stream_idle_timeout_ms = 650000
+supports_websockets = false
 wire_api = "responses"
 http_headers = {{ "cf-aig-gateway-id" = "{gateway_id}" }}
 """
@@ -211,6 +207,32 @@ def save_review(output_path, station, text):
         artifact.write(text)
 
 
+def broker(route, body):
+    address = urlsplit(os.environ["ANVIL_BROKER"])
+    if address.hostname != "127.0.0.1" or not address.port:
+        raise ValueError("Invalid budget broker")
+    conn = http.client.HTTPConnection(address.hostname, address.port, timeout=660)
+    try:
+        conn.request("POST", route, json.dumps(body),
+                     {"Authorization": "Bearer " + os.environ["ANVIL_CONTROLLER"]})
+        resp = conn.getresponse()
+        if resp.status != 200:
+            raise ValueError("Astra budget broker refused dispatch")
+        return json.loads(resp.read())
+    finally:
+        conn.close()
+
+
+def finish_meter(key):
+    receipt = broker("/finish", {"key": key})
+    stop = receipt["stopped"]
+    data = {"schema": "anvil/usage@1", "usage": receipt["usage"],
+            "attempts": [{"status": "budget_exceeded" if stop else "completed", "reason": stop}]}
+    Path(os.environ["ANVIL_USAGE_PATH"]).write_text(json.dumps(data))
+    if stop or not receipt["usage"]:
+        raise ValueError(stop or "Missing provider usage")
+
+
 def main() -> int:
     if len(sys.argv) not in (4, 5):
         print("usage: astra_station.py <packet> <output> <model> [station]", file=sys.stderr)
@@ -253,9 +275,8 @@ def main() -> int:
                 f"astra wrapper: no gateway mapping for configured model {configured_model!r}; "
                 "refusing to substitute another model",
             )
-        token = os.environ.get("CF_AI_API_TOKEN", "")
-        if not token:
-            return fail(5, "astra wrapper: CF_AI_API_TOKEN is not set in the environment")
+        if not all(os.environ.get(k) for k in ("ANVIL_BROKER", "ANVIL_CONTROLLER", "ANVIL_USAGE_PATH")):
+            return fail(5, "Astra requires a funded broker and usage sidecar")
 
         if reviewer:
             prompt = (
@@ -276,6 +297,8 @@ def main() -> int:
             )
 
         env = dict(os.environ)
+        for key in ("ANVIL_CONTROLLER", "ANVIL_USAGE_PATH", "CF_AI_API_TOKEN", "OPENAI_API_KEY"):
+            env.pop(key, None)
         # mkdtemp, and deliberately no cleanup here: the context manager
         # form is what crashed the first executed run, and CI runners are
         # ephemeral, so leaving the home behind costs nothing and can
@@ -284,7 +307,7 @@ def main() -> int:
         with open(os.path.join(codex_home, "config.toml"), "w", encoding="utf-8") as handle:
             handle.write(
                 CONFIG_TEMPLATE.format(
-                    model=gateway_model, base_url=UNIFIED_BASE_URL, gateway_id=GATEWAY_ID
+                    model=gateway_model, base_url=env["ANVIL_BROKER"], gateway_id=GATEWAY_ID
                 )
             )
         env["CODEX_HOME"] = codex_home
@@ -303,16 +326,15 @@ def main() -> int:
         if reviewer:
             exclude = {os.path.relpath(output_path), os.path.relpath(sidecar_path)}
             before = worktree_snapshot(exclude)
+        env["ANVIL_SESSION"] = broker("/start", {"station": station})["key"]
         try:
-            proc = subprocess.run(
-                command,
-                stdin=subprocess.DEVNULL,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=True,
-                timeout=TIMEOUT_SECONDS,
-                env=env,
-            )
+            try:
+                proc = subprocess.run(
+                    command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT, text=True, timeout=TIMEOUT_SECONDS, env=env,
+                )
+            finally:
+                finish_meter(env["ANVIL_SESSION"])
         except FileNotFoundError:
             return fail(5, "astra wrapper: codex CLI not found on PATH")
         except subprocess.TimeoutExpired as exc:
