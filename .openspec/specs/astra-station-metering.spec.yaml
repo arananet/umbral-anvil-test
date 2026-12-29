@@ -23,7 +23,10 @@ acceptance_criteria:
 - Validate each station contract and use the same selection during planning and dispatch.
 - Reject missing coverage, unsupported receipts and oversized requests before generation.
 - Keep legacy profiles and enforce environment and meter readiness before pinning.
+- Reserve a separate visual judge partition using only deterministic station allocations.
+- Plan all visual calls with an attested eleven-image contract and reject before dispatch if unfunded.
 test_plan:
+- Exercise the visual plan, missing image evidence, price overrun and session boundaries.
 - Run offline broker tests for station selection, cost partitions and invalid receipts.
 - Run hosted policy tests and syntax check the operator setup script.
 implementation_skill:

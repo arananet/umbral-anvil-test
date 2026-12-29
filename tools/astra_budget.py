@@ -37,6 +37,57 @@ def validate_profile(profile, budget):
         station_bound(profile, station, budget.rates, 1)
 
 
+def visual_contract(profile):
+    entry = profile["stations"]["visual_judge"]
+    if (entry.get("scope") != "umbral-replay-high-v1"
+            or entry.get("verified") is not True or profile.get("verified") is not True
+            or not any(row.get("high_detail_images") == 11 for row in entry["receipts"])):
+        raise ValueError("Attested eleven-image visual coverage required")
+    return entry
+
+
+def funded_plan(profile, policy, cfg, rates, resume=False):
+    fees = policy["fixed_fee_cents"]
+    plans = {s: (policy["builder_attempts"] if s == "builder" else 1,
+                 station_bound(profile, s, rates, 1), 16)
+             for s in fees if s not in ("visual_judge", "explorer", "preference")
+             and (not resume or s not in ("intake", "spec-writer", "test-writer"))}
+    if policy.get("visual", {}).get("engine") == "astra-broker" and "visual_judge" not in fees:
+        raise ValueError("Paid visual review requires a dedicated partition")
+    if "visual_judge" in fees:
+        from anvil.journey import PHASES
+        visual = policy["visual"]
+        if (visual.get("free") is not False or not visual.get("components")
+                or visual.get("engine") != "astra-broker" or fees["visual_judge"] != 10 or visual.get("batch_frames") is not True):
+            raise ValueError("Require independent funded visual criteria")
+        visual_contract(profile)
+        if len(PHASES) * len(cfg["servable"]["breakpoints"]) != 10:
+            raise ValueError("Require the complete ten-frame Umbral replay")
+        calls = policy["builder_attempts"] + 2
+        if calls * fees["visual_judge"] > policy["station_cents"]["visual_judge"]:
+            raise ValueError("Visual fee partition exhausted")
+        bound = station_bound(profile, "visual_judge", rates, 1)
+        if bound * rates[0] + 768 * rates[1] > 10_000_000:
+            raise ValueError("Visual reservation exceeds ten cents")
+        plans["visual_judge"] = (calls, bound, 768)
+    return plans
+
+
+def check_visual_request(profile, body):
+    visual_contract(profile)
+    messages = body["input"]
+    if (not isinstance(messages, list) or len(messages) != 1 or messages[0]["role"] != "user"
+            or body.get("tools") or body.get("max_output_tokens") != 768):
+        raise ValueError("Unexpected judge request")
+    items = messages[0]["content"]
+    if len(items) != 12 or items[0]["type"] != "input_text":
+        raise ValueError("Expected criteria and eleven images")
+    for item, mime in zip(items[1:], ["jpeg"] + ["png"] * 10):
+        if (item["type"] != "input_image" or item["detail"] != "high"
+                or not item["image_url"].startswith(f"data:image/{mime};base64,")):
+            raise ValueError("Require inline anchor and render")
+
+
 def local_tool(tool):
     if tool.get("type") == "namespace":
         return all(local_tool(child) for child in tool["tools"])
@@ -55,6 +106,7 @@ def receipt(raw):
 class Budget(Ledger):
     def __init__(self, cfg, cents, input_rate, output_rate, path, profile=None, remote=None, **recovery):
         self.remote = remote
+        self.visual_limit = 0
         limits = cfg["efficiency"]
         super().__init__(min(2_000_000, positive(limits["max_run_tokens"])),
                          min(500, positive(cents)), (input_rate, output_rate),
@@ -81,6 +133,10 @@ class Budget(Ledger):
                 raise
 
     def _responses(self, station, body, send):
+        if station == "visual_judge":
+            if sum(row["station"] == station for row in self.rows) >= self.visual_limit:
+                raise ValueError("Visual dispatches not funded or exhausted")
+            check_visual_request(self.profile, body)
         count_keys = ("model", "instructions", "input", "tools", "tool_choice",
                       "parallel_tool_calls", "text", "reasoning", "truncation")
         transport = {"stream", "service_tier", "store", "include", "prompt_cache_key",
@@ -101,7 +157,10 @@ class Budget(Ledger):
             raw = send(station, body)
             return raw, receipt(raw)
 
-        return self.reserve_call(station, bound, requested, generate, minimum=16)
+        minimum = 768 if station == "visual_judge" else 16
+        if station == "visual_judge" and bound * self.rates[0] + minimum * self.rates[1] > 10_000_000:
+            raise ValueError("Visual reservation exceeds ten cents")
+        return self.reserve_call(station, bound, requested, generate, minimum=minimum)
 
     def dispatch(self, path, token, body, send):
         if path == "/responses":
@@ -254,10 +313,7 @@ def main():
                 raise ValueError("Require an isolated broker launcher and funded operator policy")
             rates[0] = policy.cap
             budget.money = policy.cap * 1_000_000
-            estimates = {s: (policy.limit if s == "builder" else 1,
-                             station_bound(profile, s, budget.rates, 1), 16)
-                         for s in policy.fees if s not in ("visual_judge", "explorer", "preference")
-                         and (not resume or s not in ("intake", "spec-writer", "test-writer"))}
+            estimates = funded_plan(profile, policy.config, cfg, budget.rates, resume)
             if not resume:
                 check_plan(budget, estimates)
             identity = hashlib.sha256(order_file.read_bytes() + policy.digest.encode() + raw_profile.encode()).hexdigest()
@@ -265,6 +321,8 @@ def main():
             if remote and resume:
                 remote.restore(ledger)
             budget = Budget(cfg, *rates, ledger, profile, remote=remote, identity=identity, resume=resume)
+            if "visual_judge" in estimates:
+                budget.visual_limit = estimates["visual_judge"][0]
         except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
             budget.stop = budget.stop or "Missing operator policy, unsafe funding or incompatible ledger"
             budget.save()

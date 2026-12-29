@@ -147,6 +147,48 @@ class Meter(unittest.TestCase):
                 meter.station_bound(profile, "builder", (100,100), 1)
         self.assertFalse(self.calls)
 
+    def test_visual_contract_and_full_plan(self):
+        from check_meter import check
+        cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
+        policy = dict(visual=dict(engine="astra-broker", batch_frames=True, free=False, components={"hero":"pose"}),
+                      fixed_fee_cents={"visual_judge":10}, station_cents={"visual_judge":40},
+                      cap_cents=500, builder_attempts=2)
+        entry = dict(self.profile, scope="umbral-replay-high-v1", max_input_tokens=3370,
+                     receipts=[dict(self.profile["receipts"][0], high_detail_images=11)])
+        profile = dict(verified=True, stations=dict(visual_judge=entry))
+        check(profile,policy,cfg)
+        self.assertEqual(meter.funded_plan(profile,policy,cfg,(1600,6000))["visual_judge"],(4,3370,768))
+        for bad in (dict(max_input_tokens=3371), dict(scope="text"), dict(verified=False),
+                    dict(receipts=self.profile["receipts"])):
+            with self.assertRaises(ValueError):
+                check(dict(profile,stations={"visual_judge":dict(entry,**bad)}),policy,cfg)
+        for bad in (dict(fixed_fee_cents={}),dict(station_cents={"visual_judge":39}),
+                    dict(visual=dict(policy["visual"],free=True))):
+            with self.assertRaises(ValueError):
+                check(profile,dict(policy,**bad),cfg)
+
+    def test_visual_dispatch_requires_plan_and_both_images(self):
+        cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
+        entry = dict(self.profile,scope="umbral-replay-high-v1",max_request_bytes=5000,
+                     receipts=[dict(self.profile["receipts"][0],high_detail_images=11)])
+        profile = dict(verified=True,stations=dict(visual_judge=entry))
+        body = dict(request(),max_output_tokens=768,input=[dict(role="user",content=[
+            dict(type="input_text",text="criteria"),
+            dict(type="input_image",detail="high",image_url="data:image/jpeg;base64,QQ=="),
+            *[dict(type="input_image",detail="high",image_url="data:image/png;base64,Qg==")]*10])])
+        for n in (0,1):
+            b=meter.Budget(cfg,500,1600,6000,self.path.with_name(str(n)),profile)
+            b.visual_limit=n
+            if n:
+                b.request("visual_judge",body,lambda *_:event(10,5))
+                self.assertEqual(b.rows[0]["station"],"visual_judge")
+            with self.assertRaises(ValueError):
+                b.request("visual_judge",body,self.send)
+        body["input"][0]["content"].pop()
+        with self.assertRaises(ValueError):
+            meter.check_visual_request(profile,body)
+        self.assertFalse(self.calls)
+
     def test_missing_profile(self):
         self.meter.profile = {}
         with self.assertRaises(ValueError):
