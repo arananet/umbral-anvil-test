@@ -1,0 +1,42 @@
+{
+  "schema": "anvil/run-state@1",
+  "run_id": "a89516e390e24cfaa6b44cd2d798a843",
+  "work_order_id": "wo-gh-1",
+  "project": "umbral-anvil-test",
+  "pipeline": "sdlc-default",
+  "state": "crashed",
+  "current_station": "intake",
+  "verdict": null,
+  "loopbacks": 0,
+  "started_at": "2026-12-29T22:12:17.581168+00:00",
+  "updated_at": "2026-12-29T22:12:34.589590+00:00",
+  "stations": [
+    "intake",
+    "spec-writer",
+    "test-writer",
+    "builder",
+    "checks-gate",
+    "reviewer-spec",
+    "reviewer-security",
+    "reviewer-tests",
+    "reviewer-architecture",
+    "reviewer-design",
+    "reviewer-ux",
+    "approver",
+    "triage-human",
+    "deployer",
+    "observer"
+  ],
+  "steps": [],
+  "token_usage": {
+    "calls": 0,
+    "total_tokens": 0,
+    "measured_calls": 0,
+    "unmeasured_calls": 0
+  },
+  "cost": null,
+  "export_errors": [],
+  "sinks": [],
+  "error": "ValueError: Invalid surface values: ['390x844 reference viewport', 'Countable objective and visible progress', 'Keyboard and touch controls', 'Live window.__umbral telemetry', 'Monochrome ink bamboo forest and layered parallax', 'Player movement, jumping and terrain collision', 'Repository-root index.html', 'St",
+  "exit_status": "error"
+}

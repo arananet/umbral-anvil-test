@@ -1,0 +1,2 @@
+{"event": "run.started", "executed": true, "pipeline": "sdlc-default", "project": "umbral-anvil-test", "risk_hints": [], "run_id": "a89516e390e24cfaa6b44cd2d798a843", "schema": "anvil/event@1", "ts": "2026-12-29T22:12:17.581176+00:00", "work_order_id": "wo-gh-1", "work_order_kind": "feature"}
+{"error": "ValueError", "event": "run.crashed", "pipeline": "sdlc-default", "project": "umbral-anvil-test", "run_id": "a89516e390e24cfaa6b44cd2d798a843", "schema": "anvil/event@1", "station": "intake", "ts": "2026-12-29T22:12:34.589590+00:00", "work_order_id": "wo-gh-1"}
