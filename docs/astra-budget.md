@@ -129,3 +129,23 @@ rates and partitions must match. A settled ledger reopens under a process lock.
 An unresolved reservation or stopped ledger requires operator reconciliation.
 The runner must support POSIX locking. The ledger alone cannot restore lost
 product files. Offline tests use `PYTHONPATH=.anvil-factory python3 tests/astra_budget_test.py`.
+
+## Separate station contracts
+
+A single verified profile still works. Alternatively ASTRA_METER_PROFILE
+can contain a boolean verified and a stations object keyed by each paid
+station ID. Each value must be a complete independently attested profile
+as described above. Both verification levels must be true. No default is
+used for missing stations. Planning and dispatch select the same profile
+using the controller's station ID. The ledger identity binds the full map.
+
+An operator can check the private file before configuring GitHub with
+`PYTHONPATH=/path/to/anvil-factory python3 tools/check_meter.py /path/to/operator.json < meter.json`.
+Export the same PYTHONPATH when running configure_operator.sh. Use a trusted
+checkout of the factory. Setup checks the protected environment, token
+metadata, exact rates and funded profile before writing either pin.
+
+At the current rates a two-attempt builder can reserve 78065 input tokens
+per attempt with 16 output tokens, while intake can reserve only 7752.
+These funding limits are not provider guarantees. Never infer byte counts
+from tokens, relabel gateway routes or attest a profile from sample maxima.
