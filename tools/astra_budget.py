@@ -43,7 +43,7 @@ class Budget:
     def __init__(self, cfg, cents, input_rate, output_rate, path):
         limits = cfg["efficiency"]
         self.tokens = min(2_000_000, positive(limits["max_run_tokens"]))
-        self.money = positive(cents) * UNIT
+        self.money = min(500, positive(cents)) * UNIT
         self.rates = positive(input_rate), positive(output_rate)
         self.parts = {s: positive(v) for s, v in limits["station_budgets"].items()}
         if sum(self.parts.values()) > self.tokens or not self.parts:
@@ -58,7 +58,7 @@ class Budget:
 
     def save(self):
         exposure = sum(r["units"] for r in self.rows)
-        data = dict(cap_cents=self.money // UNIT, cap_tokens=self.tokens,
+        data = dict(meter="cloudflare-openai-native", cap_cents=self.money // UNIT, cap_tokens=self.tokens,
                     cents_per_million=self.rates, stopped=self.stop,
                     exposure_usd=f"{exposure // (100 * UNIT)}.{exposure % (100 * UNIT):08d}",
                     tokens_reserved_or_used=sum(r["tokens"] for r in self.rows), calls=self.rows)
@@ -168,12 +168,18 @@ class ProviderError(ValueError):
 
 
 def upstream(secret, route, body):
-    host, base = UNIFIED_BASE_URL.removeprefix("https://").split("/", 1)
-    conn = http.client.HTTPSConnection(host, timeout=600)
+    if route not in ("/responses/input_tokens", "/responses") or body["model"] != MODEL:
+        raise ValueError("Unapproved Astra route")
+    account = UNIFIED_BASE_URL.split("/accounts/")[1].split("/")[0]
+    base = f"/v1/{account}/{GATEWAY_ID}/openai"
+    # Both operations must address the same model on the same gateway.
+    native = dict(body, model=MODEL.removeprefix("openai/"))
+    conn = http.client.HTTPSConnection("gateway.ai.cloudflare.com", timeout=600)
     try:
-        conn.request("POST", "/" + base + route, json.dumps(body).encode(),
-                     {"User-Agent": "ANVIL-Umbral/1.0", "Authorization": "Bearer " + secret, "Content-Type": "application/json",
-                      "cf-aig-gateway-id": GATEWAY_ID})
+        conn.request("POST", base + route, json.dumps(native).encode(),
+                     {"User-Agent": "ANVIL-Umbral/1.0", "Content-Type": "application/json",
+                      "cf-aig-authorization": "Bearer " + secret,
+                      "cf-aig-skip-cache": "true", "cf-aig-max-attempts": "1"})
         resp = conn.getresponse()
         if resp.status != 200:
             import re
@@ -223,9 +229,10 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     if os.environ.get("GITHUB_RUN_ATTEMPT", "1") != "1":
         raise SystemExit("Refusing a rerun with a fresh ledger")
-    secret = os.environ.pop("CF_AI_API_TOKEN")
+    secret = os.environ.pop("CF_AIG_TOKEN", "") or os.environ.get("CF_AI_API_TOKEN")
+    os.environ.pop("CF_AI_API_TOKEN", None)
     if not secret:
-        raise SystemExit("Missing provider credential")
+        raise SystemExit("Missing Cloudflare gateway credential")
     rates = []
     for name in ("ASTRA_CAP_CENTS", "ASTRA_INPUT_CENTS_PER_MILLION", "ASTRA_OUTPUT_CENTS_PER_MILLION"):
         value = os.environ.get(name, "")

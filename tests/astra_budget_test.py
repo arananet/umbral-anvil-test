@@ -101,6 +101,23 @@ class Meter(unittest.TestCase):
         self.assertFalse(self.meter.rows)
         self.assertIn("minimal count succeeded", self.meter.stop)
 
+    def test_native_count_and_generation_use_same_route_and_model(self):
+        with patch.object(meter.http.client, "HTTPSConnection") as connect:
+            connection = connect.return_value
+            connection.getresponse.return_value.status = 200
+            for path in ("/responses/input_tokens", "/responses"):
+                body = request()
+                meter.upstream("test-key", path, body)
+                self.assertEqual(connect.call_args.args[0], "gateway.ai.cloudflare.com")
+                method, url, data, headers = connection.request.call_args.args
+                self.assertEqual(method, "POST")
+                self.assertTrue(url.endswith("/" + meter.GATEWAY_ID + "/openai" + path))
+                self.assertEqual(json.loads(data)["model"], "gpt-6.3-astra")
+                self.assertEqual(body["model"], meter.MODEL)
+                self.assertNotIn("Authorization", headers)
+                self.assertEqual(headers["cf-aig-authorization"], "Bearer test-key")
+        self.assertEqual(meter.Budget(self.cfg, 9999, 1, 1, self.path).money, 500 * meter.UNIT)
+
     def test_parallel_calls_share_one_partition(self):
         def call(_):
             try:
