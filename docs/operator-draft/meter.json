@@ -1,0 +1,9 @@
+{
+  "verified": false,
+  "contract_url": null,
+  "route": "https://api.cloudflare.com/client/v4/accounts/693ae9c587f1f2c34328bb47447366b0/ai/v1/responses#arananet-ai-gateway",
+  "model": "openai/gpt-6.3-astra",
+  "max_request_bytes": null,
+  "max_input_tokens": null,
+  "receipts": []
+}

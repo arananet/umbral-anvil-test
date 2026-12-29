@@ -23,6 +23,7 @@ description: |
   placeholders, the OpenSpec lifecycle, human approval and manual workflows.
 
 acceptance_criteria:
+  - "Hosted Umbral requires a pinned external policy and acknowledged conditional storage before dispatch."
   - "CLI, hooks and CI share structured YAML validation, coverage classification and documented enforcement settings."
   - "Verification records the command, exit result, code/spec fingerprint and pass/fail/unverified verdict without claiming semantic acceptance."
   - "Persistent state reports the active spec, next step, blocker and last result; changed inputs invalidate evidence."
@@ -31,6 +32,7 @@ acceptance_criteria:
   - "Offline regression tests exercise malformed YAML, policy flags, verification, stale state, pauses, bounds and fake adapters."
 
 test_plan:
+  - "Run tests/hosted_policy_test.py with offline storage fixtures for stale writers and interrupted reservations."
   - "Run focused Ruby integration tests in isolated Git repositories with no model calls."
   - "Run make test-template, strict OpenSpec validation, shell syntax and workflow YAML checks."
   - "Verify existing placeholders and changes are preserved and docs describe residual limits."

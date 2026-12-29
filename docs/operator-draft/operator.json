@@ -1,0 +1,66 @@
+{
+  "policy": {
+    "cap_cents": 500,
+    "station_cents": {
+      "intake": 12,
+      "spec-writer": 31,
+      "test-writer": 75,
+      "builder": 250,
+      "reviewer-spec": 15,
+      "reviewer-tests": 15,
+      "reviewer-ux": 15,
+      "reviewer-architecture": 15,
+      "reviewer-security": 15,
+      "reviewer-design": 15
+    },
+    "fixed_fee_cents": {},
+    "domain": "visual",
+    "anchor": "Umbral forest, 390 \u00d7 844",
+    "lesson": {
+      "references": [
+        "design/reference/umbral.jpg"
+      ],
+      "criteria": [
+        "Segmented bamboo culms and visible node rings",
+        "Ink values, paper grain, atmospheric depth",
+        "Legible movement, failure and checkpoint recovery"
+      ],
+      "vocabulary": [
+        "ink wash",
+        "negative space",
+        "fog",
+        "parallax"
+      ]
+    },
+    "visual": {
+      "reference": "anchor.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "ec9468078486b792aaed08707806ef33c5a19270048f852b6df1a2e60b2655c0",
+      "judge": "judge",
+      "minimum": 8
+    },
+    "owner_minutes": 5,
+    "repeatable": true,
+    "repeats": 3,
+    "satisfaction": 1,
+    "builder_attempts": 2,
+    "isolated_runtime": {
+      "launcher": "launcher",
+      "isolation_verified": false
+    },
+    "release_adapter": "release",
+    "probe": "probe",
+    "examples": [
+      {
+        "input": "start",
+        "expected": "playable"
+      }
+    ],
+    "holdouts": []
+  },
+  "launcher": null,
+  "judge": null,
+  "probe": null,
+  "release": null
+}

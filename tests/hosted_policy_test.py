@@ -1,0 +1,127 @@
+"""No provider keys, network, real approvals or paid dispatches."""
+import base64
+import hashlib
+import io
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import hosted_policy as hosted
+import astra_budget as broker
+import anvil
+
+
+class Store:
+    etag = None
+    fail = False
+
+    def put_object(self, **kw):
+        if self.fail or (kw.get("IfNoneMatch") == "*" and self.etag) or kw.get("IfMatch") != self.etag:
+            raise OSError("Conditional write rejected")
+        self.data = kw["Body"]
+        self.etag = hashlib.sha256(self.data).hexdigest()
+        return {"ETag": self.etag}
+
+    def get_object(self, **kw):
+        return {"Body": io.BytesIO(self.data), "ETag": self.etag}
+
+
+class Hosted(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.store = Store()
+        self.remote = hosted.RemoteLedger(self.store, "fixture")
+        self.path = self.root / "ledger"
+
+    def test_create_conflict_and_stale_writer(self):
+        self.path.write_bytes(b"first")
+        self.remote.checkpoint(self.path)
+        second = hosted.RemoteLedger(self.store, "fixture")
+        with self.assertRaises(OSError):
+            second.checkpoint(self.path)
+        restored = self.root / "restored"
+        second.restore(restored)
+        self.assertEqual(restored.read_bytes(), b"first")
+        # Same content still needs an exclusive writer.
+        self.remote.checkpoint(self.path)
+        with self.assertRaises(OSError):
+            second.checkpoint(restored)
+
+    def test_restore_protected_files(self):
+        import sqlite3
+        with sqlite3.connect(self.root / "charges.sqlite") as db:
+            db.execute("CREATE TABLE charges (usd INTEGER)")
+            db.execute("INSERT INTO charges VALUES (5)")
+        db.close()
+        (self.root / "wo-gh-1.checkpoint").write_bytes(b"saved")
+        self.path.write_bytes(b"original")
+        self.remote.checkpoint(self.path)
+        dest = self.root / "new"
+        dest.mkdir()
+        self.remote.restore(dest / "ledger")
+        self.assertEqual((dest / "wo-gh-1.checkpoint").read_bytes(), b"saved")
+        db = sqlite3.connect(dest / "charges.sqlite")
+        self.assertEqual(db.execute("SELECT usd FROM charges").fetchone()[0], 5)
+        db.close()
+
+    def budget(self):
+        cfg = dict(efficiency=dict(max_run_tokens=100, station_budgets=dict(builder=100)))
+        return broker.Budget(cfg, 1, 10, 10, self.path, remote=self.remote)
+
+    def test_outage_prevents_dispatch(self):
+        budget = self.budget()
+        self.store.fail = True
+        with self.assertRaises(OSError):
+            budget.reserve_call("builder", 10, 20, self.fail)
+        self.assertTrue(budget.stop)
+
+    def test_reservation_then_receipt(self):
+        budget = self.budget()
+        def generate(n):
+            self.assertEqual(json.loads(base64.b64decode(json.loads(self.store.data)["ledger"]))["calls"][0]["status"], "reserved")
+            return "ok", dict(input_tokens=7, output_tokens=2, total_tokens=9)
+        budget.reserve_call("builder", 10, 20, generate)
+        self.assertEqual(json.loads(base64.b64decode(json.loads(self.store.data)["ledger"]))["calls"][0]["status"], "settled")
+
+    def test_interruption_keeps_reservation(self):
+        budget = self.budget()
+        with self.assertRaises(TimeoutError):
+            budget.reserve_call("builder", 10, 20, lambda n: (_ for _ in ()).throw(TimeoutError()))
+        self.assertEqual(json.loads(base64.b64decode(json.loads(self.store.data)["ledger"]))["calls"][0]["status"], "reserved")
+
+    def test_draft_disabled(self):
+        profile = json.loads((ROOT / "docs/operator-draft/meter.json").read_text())
+        self.assertEqual(profile["route"], broker.ROUTE)
+        with self.assertRaises(ValueError):
+            broker.verified_bound(profile, broker.ROUTE, broker.MODEL, (1600, 6000), 1)
+
+    def test_provision_fixture(self):
+        project = self.root / "project"
+        for name in ("design/reference/umbral.jpg", "work-orders/issue-1.json", "anvil.yaml"):
+            (project / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / name, project / name)
+        (project / ".anvil-factory").symlink_to(Path(anvil.__file__).resolve().parents[1])
+        bundle = json.loads((ROOT / "docs/operator-draft/operator.json").read_text())
+        for key in ("launcher", "probe", "judge", "release"):
+            bundle[key] = "#!/bin/sh\nexit 1\n"
+        cfg = bundle["policy"]
+        cfg["fixed_fee_cents"] = dict.fromkeys(cfg["station_cents"], 1)
+        cfg["isolated_runtime"]["isolation_verified"] = True
+        cfg["visual"]["free"] = True
+        cfg["holdouts"] = [dict(input="fixture", expected="ok")]
+        raw = json.dumps(bundle).encode()
+        with self.assertRaises(ValueError):
+            hosted.materialize(project, self.root, raw, "invalid")
+        result = hosted.materialize(project, self.root, raw, hashlib.sha256(raw).hexdigest())
+        self.assertEqual(result.cap, 500)
+
+
+if __name__ == "__main__":
+    unittest.main()
