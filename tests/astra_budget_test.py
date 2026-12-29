@@ -51,7 +51,7 @@ class Meter(unittest.TestCase):
         limits = cfg["efficiency"]
         self.assertEqual(limits["max_run_tokens"], 2_000_000)
         self.assertEqual(sum(limits["station_budgets"].values()), 2_000_000)
-        self.assertEqual(limits["station_budgets"]["builder"], 816_000)
+        self.assertEqual(limits["station_budgets"]["builder"], 716_000)
         limits["max_run_tokens"] = 4_000_000
         self.assertEqual(meter.Budget(cfg, 100, 1, 1, self.path.with_name("other")).tokens, 2_000_000)
 
@@ -147,6 +147,26 @@ class Meter(unittest.TestCase):
                 meter.station_bound(profile, "builder", (100,100), 1)
         self.assertFalse(self.calls)
 
+    def test_order_cap_and_panel(self):
+        cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
+        parts = cfg["efficiency"]["station_budgets"]
+        self.assertEqual(sum(parts.values()), 2_000_000)
+        for cap in (500, 1000, 1001):
+            b = meter.Budget(cfg, cap, 1600, 6000, self.path.with_name(str(cap)), self.profile)
+            self.assertEqual(b.money, min(cap, 1000)*1_000_000)
+        for role, limit in meter.PANEL_OUTPUT.items():
+            bound = 30000 if limit == 1536 else 28672
+            entry = dict(self.profile, planned_output_tokens=limit, max_input_tokens=bound)
+            profile = dict(verified=True, stations={role:entry})
+            policy = dict(fixed_fee_cents={role:parts[role]//2000})
+            plan = meter.funded_plan(profile,policy,cfg,(1600,6000))
+            self.assertEqual(plan[role],(1,bound,limit))
+            self.assertTrue(b.plan(plan)[role]["feasible"])
+            b.profile = profile
+            with self.assertRaises(ValueError):
+                b.request(role,dict(request(),max_output_tokens=limit-1),self.send)
+        self.assertFalse(self.calls)
+
     def visual_fixture(self):
         return dict(self.profile,scope="umbral-replay-high-v1",max_input_tokens=9600,
                     planned_output_tokens=1536,max_request_bytes=32*1024**2,
@@ -160,7 +180,7 @@ class Meter(unittest.TestCase):
         cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
         policy = dict(visual=dict(engine="astra-broker", batch_frames=True, free=False, components={"hero":"pose"}),
                       fixed_fee_cents={"visual_judge":25}, station_cents={"visual_judge":100},
-                      cap_cents=500, builder_attempts=2)
+                      cap_cents=1000, builder_attempts=2)
         entry = self.visual_fixture()
         profile = dict(verified=True, stations=dict(visual_judge=entry))
         check(profile,policy,cfg)
@@ -186,7 +206,7 @@ class Meter(unittest.TestCase):
             dict(type="input_image",detail="high",image_url="data:image/jpeg;base64,QQ=="),
             *[dict(type="input_image",detail="high",image_url="data:image/png;base64,Qg==")]*10])])
         for n in (0,1):
-            b=meter.Budget(cfg,500,1600,6000,self.path.with_name(str(n)),profile)
+            b=meter.Budget(cfg,1000,1600,6000,self.path.with_name(str(n)),profile)
             b.visual_limit=n
             if n:
                 b.request("visual_judge",body,lambda *_:event(10,5))

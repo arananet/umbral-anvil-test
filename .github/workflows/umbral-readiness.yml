@@ -32,7 +32,7 @@ jobs:
           budgets = limits["station_budgets"]
           checks = {
               "Umbral work order": order["id"] == "wo-gh-1",
-              "USD 5 ceiling": env["CAP"] == "500",
+              "USD 10 ceiling": env["CAP"] == "1000",
               "Input rate 1600": env["INPUT_RATE"] == "1600",
               "Output rate 6000": env["OUTPUT_RATE"] == "6000",
               "2M token allocation": limits["max_run_tokens"] == sum(budgets.values()) == 2000000,

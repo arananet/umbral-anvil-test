@@ -15,7 +15,7 @@ env_api="repos/$project/environments/anvil-production"
   echo 'Set the deployment branch rule first'; exit 1;
 }
 gh api "$env_api/secrets/ANVIL_OPERATOR_TOKEN" --silent
-for pair in ASTRA_CAP_CENTS:500 ASTRA_INPUT_CENTS_PER_MILLION:1600 ASTRA_OUTPUT_CENTS_PER_MILLION:6000; do
+for pair in ASTRA_CAP_CENTS:1000 ASTRA_INPUT_CENTS_PER_MILLION:1600 ASTRA_OUTPUT_CENTS_PER_MILLION:6000; do
   [[ "$(gh variable get "${pair%:*}" --repo "$project")" == "${pair#*:}" ]] || exit 1
 done
 umask 077
@@ -29,7 +29,7 @@ raw=sys.stdin.buffer.read()
 bundle=json.loads(raw)
 policy=bundle["policy"]
 if not (policy["isolated_runtime"]["isolation_verified"] is True and policy["holdouts"]
-        and 0 < policy["cap_cents"] <= 500 and all(bundle.get(k) for k in ("launcher","probe","judge","release"))):
+        and 0 < policy["cap_cents"] <= 1000 and all(bundle.get(k) for k in ("launcher","probe","judge","release"))):
     sys.exit("Incomplete policy")
 print(hashlib.sha256(raw).hexdigest())' < "$bundle_file")
 current=$(gh variable list --repo "$project" --json name,value --jq '.[] | select(.name=="ANVIL_OPERATOR_REPO") | .value')

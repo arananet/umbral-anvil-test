@@ -13,13 +13,15 @@ roles:
   product_owner:
 description: |
   A single input ceiling sufficient for builder calls can block intake before
-  execution. Support operator-attested station profiles under the existing cap.
+  execution. Support operator-attested station profiles under the owner-approved $10 cap.
 root_cause: The plan and dispatch shared one input guarantee across every station.
 reproduction_steps:
 - Set a global input guarantee of 44683 tokens on a five dollar order.
 - Plan intake with a 50000 token partition out of two million.
 - Observe rejection even when a separate smaller intake contract exists.
 acceptance_criteria:
+- Clamp each run at 1000 cents or a lower configured ceiling, retaining two million tokens.
+- Fund 1536 output tokens for image reviewers and 384 for text reviewers before dispatch.
 - Validate each station contract and use the same selection during planning and dispatch.
 - Reject missing coverage, unsupported receipts and oversized requests before generation.
 - Keep legacy profiles and enforce environment and meter readiness before pinning.
