@@ -1,11 +1,11 @@
 # Astra spending controls for Umbral
 
-The execution workflow requires three Actions repository variables. Each
+The execution workflow requires three numeric Actions repository variables. Each
 must be a positive integer. Leaving any value blank disables paid execution.
 
 | Variable | Meaning |
 | --- | --- |
-| ASTRA_CAP_CENTS | Owner-approved ceiling in US cents per fresh workflow run |
+| ASTRA_CAP_CENTS | Owner-approved ceiling in US cents per order |
 | ASTRA_INPUT_CENTS_PER_MILLION | Upper bound in cents per million input tokens |
 | ASTRA_OUTPUT_CENTS_PER_MILLION | Upper bound in cents per million output tokens |
 
@@ -54,15 +54,34 @@ millionths of a cent. Unspent capacity stays in that station. Calls serialize
 across sessions. Every call reserves the full input cost plus the smaller of
 the requested output limit (default 16,384) and remaining funded capacity.
 A timeout or malformed response leaves the reservation outstanding and
-blocks further calls. Retries within a station share its partition. GitHub
-reruns are refused because they would restart with an empty ledger. Each
-new branch execution has a separate budget.
+blocks further calls. Retries within a station share its partition. Ordinary GitHub
+reruns and fresh executions that reuse an existing ledger are refused.
 
 The workflow uploads astra-budget.json as an artifact on normal exit or
 failure. It contains no prompt or response text. The issue report includes
-the conservative exposure in dollars, including unsettled calls. The ledger
-is local until upload. A destroyed runner can lose it. Reconcile with the
-provider before starting another execution after an interrupted run.
+the conservative exposure in dollars, including unsettled calls. Production keeps
+the authoritative ledger under ANVIL_POLICY_DIR, even if artifact upload fails.
 
-Run offline tests with `PYTHONPATH=.anvil-factory python3 tests/astra_budget_test.py`. The local HTTP
-fixture checks the wrapper, session credentials and ANVIL usage file.
+## Production and recovery
+
+Use the production setup in anvil-factory docs/OUTCOME-CONTROLS.md. Set
+ANVIL_OPERATOR_RUNNER to a trusted ephemeral runner label and ANVIL_POLICY_DIR
+to durable project-specific storage outside the workspace. Restrict the
+runner and execution branches to trusted maintainers. Standard hosted jobs
+cannot access this storage and will stop before paid work.
+
+Use an operator-owned isolated_runtime launcher to run the station wrapper
+and isolate the builder from the controller, operator files and credentials.
+The launcher receives the packet and output paths. It must preserve the
+broker handoff to the trusted wrapper and deny direct provider access.
+The repository wrapper by itself cannot establish isolation. Keep the
+operator cap within the owner limit. The broker tests a minimum of one
+request per funded model station and one per builder attempt before spend.
+This is a lower bound on demand. Retries still need their own reservations.
+
+For recovery restore the exact worktree, run report and external checkpoint,
+then dispatch recover_builder on the same order. The profile, policy, order,
+rates and partitions must match. A settled ledger reopens under a process lock.
+An unresolved reservation or stopped ledger requires operator reconciliation.
+The runner must support POSIX locking. The ledger alone cannot restore lost
+product files. Offline tests use `PYTHONPATH=.anvil-factory python3 tests/astra_budget_test.py`.

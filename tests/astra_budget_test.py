@@ -84,6 +84,38 @@ class Meter(unittest.TestCase):
                 ledger.request("review", request(), self.send)
         self.assertFalse(self.calls)
 
+    def test_infeasible_builder_blocks_before_any_call(self):
+        with self.assertRaisesRegex(ValueError, "builder"):
+            meter.check_plan(self.meter, {"builder": (2, 10, 16)})
+        self.assertFalse(self.calls)
+        self.assertFalse(self.meter.rows)
+
+    def test_restored_budget_includes_prior_spend(self):
+        path = self.path.with_name("protected")
+        args = (self.cfg, 1, 100, 100, path, self.profile)
+        ledger = meter.Budget(*args, identity="original")
+        ledger.request("builder", request(), lambda *args: event())
+        ledger.guard.close()
+        restored = meter.Budget(*args, identity="original", resume=True)
+        self.addCleanup(restored.guard.close)
+        with self.assertRaisesRegex(ValueError, "builder"):
+            meter.check_plan(restored, {"builder": (1, 10, 16)})
+        self.assertEqual(restored.rows[0]["tokens"], 25)
+
+    def test_production_missing_contract_no_dispatch(self):
+        env = dict(ANVIL_PRODUCTION="1", ASTRA_CAP_CENTS="500", RUNNER_TEMP=str(self.path.parent),
+                   CF_AI_API_TOKEN="fixture", ASTRA_INPUT_CENTS_PER_MILLION="1600",
+                   ASTRA_OUTPUT_CENTS_PER_MILLION="6000")
+        config_path = Path(__file__).resolve().parents[1] / "anvil.yaml"
+        from contextlib import chdir
+        with chdir(config_path.parent), patch.dict(os.environ, env, clear=True), patch.object(meter, "post") as post:
+            with self.assertRaisesRegex(SystemExit, "contract"):
+                meter.main()
+            post.assert_not_called()
+        result = json.loads((self.path.parent / "astra-budget.json").read_text())
+        self.assertEqual(result["calls"], [])
+        self.assertEqual(result["exposure_usd"], "0.00000000")
+
     def test_missing_profile(self):
         self.meter.profile = {}
         with self.assertRaises(ValueError):
