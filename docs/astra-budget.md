@@ -149,3 +149,26 @@ At the current rates a two-attempt builder can reserve 78065 input tokens
 per attempt with 16 output tokens, while intake can reserve only 7752.
 These funding limits are not provider guarantees. Never infer byte counts
 from tokens, relabel gateway routes or attest a profile from sample maxima.
+
+## Opt-in independent visual review
+
+The candidate allocates 160,000 of the existing two million tokens to
+visual_judge from the deterministic approver, deployer, observer and human
+triage partitions. Each retains 1,250. No builder or panel increase and
+no borrowing. The $5 order ceiling allows $0.40 of judge exposure.
+
+Only a paid astra-broker policy with batch_frames and named components may
+use this route. Two attempts plus approval and release rechecks fund four
+requests at ten cents each. The exact first image is the JPEG anchor and
+the next ten are high-detail PNG frames covering both viewports and five
+states. The broker reserves 768 output tokens including reasoning and at
+most 3,370 input tokens at 1600/6000. This is a financial limit, not a
+provider guarantee. The evidence can easily exceed it.
+
+The owner must verify a separate stations.visual_judge profile scoped to
+umbral-replay-high-v1, including a matched receipt with high_detail_images
+equal to 11. The provider guarantee must bound the entire serialized batch
+including framing and image processing. Never reuse text receipts or
+synthetic fixtures to authorize real calls. If the actual bound does not
+fit, keep the profile disabled. Reconcile open ledgers before changing
+partitions. Existing reservation identities prevent incompatible recovery.

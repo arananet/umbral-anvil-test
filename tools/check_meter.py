@@ -4,17 +4,14 @@ from pathlib import Path
 import sys
 import tempfile
 
-from astra_budget import Budget, check_plan, station_bound, validate_profile
+from astra_budget import Budget, check_plan, funded_plan, validate_profile
 
 
 def check(profile, policy, config):
     with tempfile.TemporaryDirectory() as tmp:
         budget = Budget(config, policy["cap_cents"], 1600, 6000, Path(tmp)/"plan.json")
         validate_profile(profile, budget)
-        estimates = {s: (policy["builder_attempts"] if s == "builder" else 1,
-                         station_bound(profile, s, budget.rates, 1), 16)
-                     for s in policy["fixed_fee_cents"]
-                     if s not in ("visual_judge", "explorer", "preference")}
+        estimates = funded_plan(profile, policy, config, budget.rates)
         check_plan(budget, estimates)
 
 
