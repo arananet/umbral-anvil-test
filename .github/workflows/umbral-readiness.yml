@@ -1,0 +1,59 @@
+name: Umbral offline readiness
+on:
+  workflow_dispatch:
+  push:
+    branches: [readiness/umbral-1]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check configuration without exposing operator material
+        env:
+          CAP: ${{ vars.ASTRA_CAP_CENTS }}
+          INPUT_RATE: ${{ vars.ASTRA_INPUT_CENTS_PER_MILLION }}
+          OUTPUT_RATE: ${{ vars.ASTRA_OUTPUT_CENTS_PER_MILLION }}
+          PROFILE_SET: ${{ vars.ASTRA_METER_PROFILE != '' }}
+          POLICY_SET: ${{ vars.ANVIL_POLICY_DIR != '' }}
+          CUSTOM_RUNNER: ${{ vars.ANVIL_OPERATOR_RUNNER != '' }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          env = os.environ
+          order = json.loads(Path("work-orders/issue-1.json").read_text())
+          limits = json.loads(Path("anvil.yaml").read_text())["efficiency"]
+          budgets = limits["station_budgets"]
+          checks = {
+              "Umbral work order": order["id"] == "wo-gh-1",
+              "USD 5 ceiling": env["CAP"] == "500",
+              "Input rate 1600": env["INPUT_RATE"] == "1600",
+              "Output rate 6000": env["OUTPUT_RATE"] == "6000",
+              "2M token allocation": limits["max_run_tokens"] == sum(budgets.values()) == 2000000,
+              "ASTRA_METER_PROFILE configured": env["PROFILE_SET"] == "true",
+              "ANVIL_POLICY_DIR configured": env["POLICY_SET"] == "true",
+          }
+          lines = ["## Umbral #1 offline readiness", "",
+                   "Custom execution runner selected: " + env["CUSTOM_RUNNER"],
+                   "Only variable presence is checked for the profile and operator directory."]
+          for name, ok in checks.items():
+              lines.append(("- PASS " if ok else "- BLOCKED ") + name)
+          lines.append("No provider credentials, model dispatch, deployment or approval.")
+          summary = "\n".join(lines)
+          print(summary)
+          Path(env["GITHUB_STEP_SUMMARY"]).write_text(summary + "\n")
+          if not all(checks.values()):
+              print("::warning::Production prerequisites incomplete. Keep paid execution disabled.")
+          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: arananet/anvil-factory
+          path: .anvil-factory
+          persist-credentials: false
+      - name: Exercise broker with offline fixtures only
+        run: PYTHONPATH=.anvil-factory python3 tests/astra_budget_test.py
