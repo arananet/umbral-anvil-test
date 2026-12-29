@@ -12,13 +12,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from astra_station import UNIFIED_BASE_URL, GATEWAY_ID
 
 MODEL = "openai/gpt-6.3-astra"
-UNIT = 1_000_000  # millionths of one cent
+from anvil.metering import Ledger, positive, verified_bound
 
-
-def positive(n):
-    if type(n) is not int or n <= 0:
-        raise ValueError("Expected positive integer budget or rate")
-    return n
+ROUTE = UNIFIED_BASE_URL + "/responses#" + GATEWAY_ID
 
 
 def local_tool(tool):
@@ -33,52 +29,32 @@ def receipt(raw):
     if not events or events[-1].get("type") not in ("response.completed", "response.incomplete"):
         raise ValueError("Missing final usage")
     usage = events[-1]["response"]["usage"]
-    a, b = usage["input_tokens"], usage["output_tokens"]
-    if type(a) is not int or a < 1 or type(b) is not int or b < 0 or usage["total_tokens"] != a + b:
-        raise ValueError("Invalid token usage")
-    return a, b
+    return usage
 
 
-class Budget:
-    def __init__(self, cfg, cents, input_rate, output_rate, path):
+class Budget(Ledger):
+    def __init__(self, cfg, cents, input_rate, output_rate, path, profile=None):
         limits = cfg["efficiency"]
-        self.tokens = min(4_000_000, positive(limits["max_run_tokens"]))
-        self.money = positive(cents) * UNIT
-        self.rates = positive(input_rate), positive(output_rate)
-        self.parts = {s: positive(v) for s, v in limits["station_budgets"].items()}
-        if sum(self.parts.values()) > self.tokens or not self.parts:
-            raise ValueError("Invalid station partitions")
-        self.path = path
-        self.rows = []
-        self.stop = None
-        self.lock = threading.RLock()
+        super().__init__(min(2_000_000, positive(limits["max_run_tokens"])),
+                         min(500, positive(cents)), (input_rate, output_rate),
+                         limits["station_budgets"], path, "cloudflare-unified")
+        self.profile = profile or {}
         self.control = secrets.token_urlsafe()
         self.session = None
-        self.save()
-
-    def save(self):
-        exposure = sum(r["units"] for r in self.rows)
-        data = dict(cap_cents=self.money // UNIT, cap_tokens=self.tokens,
-                    cents_per_million=self.rates, stopped=self.stop,
-                    exposure_usd=f"{exposure // (100 * UNIT)}.{exposure % (100 * UNIT):08d}",
-                    tokens_reserved_or_used=sum(r["tokens"] for r in self.rows), calls=self.rows)
-        tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(data, indent=2))
-        tmp.replace(self.path)
 
     def request(self, station, body, send):
-        # Lock spans count, durable reservation, generation and settlement.
+        # Lock spans validation, durable reservation, generation and settlement.
         with self.lock:
             if self.stop:
                 raise ValueError(self.stop)
             try:
-                return self._call(station, body, send)
+                return self._responses(station, body, send)
             except Exception:
                 self.stop = self.stop or "Unverified provider usage or unsupported request"
                 self.save()
                 raise
 
-    def _call(self, station, body, send):
+    def _responses(self, station, body, send):
         count_keys = ("model", "instructions", "input", "tools", "tool_choice",
                       "parallel_tool_calls", "text", "reasoning", "truncation")
         transport = {"stream", "service_tier", "store", "include", "prompt_cache_key",
@@ -89,38 +65,17 @@ class Budget:
             raise ValueError("Unsupported model or hosted tool")
         body["service_tier"] = "default"
         body["store"] = False
-        part = self.parts[station]
-        own = [r for r in self.rows if r["station"] == station]
-        tokens = min(part - sum(r["tokens"] for r in own),
-                     self.tokens - sum(r["tokens"] for r in self.rows))
-        units = min(self.money * part // self.tokens - sum(r["units"] for r in own),
-                    self.money - sum(r["units"] for r in self.rows))
-        rin, rout = self.rates
-        # Only a provider-authoritative, unbilled count is acceptable.
-        count = {k: body[k] for k in count_keys if k in body}
-        try:
-            n = positive(json.loads(send("/responses/input_tokens", count))["input_tokens"])
-        except Exception:
-            self.stop = "Authoritative input count unavailable. No generation dispatched."
-            raise
-        out = min(positive(body.get("max_output_tokens", 16384)), tokens - n, (units - n * rin) // rout)
-        if out < 16:
-            self.stop = "Insufficient token or dollar partition for " + station
-            raise ValueError(self.stop)
-        body["max_output_tokens"] = out
-        row = dict(station=station, tokens=n+out, units=n*rin+out*rout, status="reserved",
-                   input_bound=n, output_bound=out)
-        self.rows.append(row)
-        self.save()
-        raw = send("/responses", body)
-        a, b = receipt(raw)
-        if a > n or b > out:
-            row.update(status="provider_bound_violation", tokens=max(a+b, n+out),
-                       units=max(row["units"], a*rin+b*rout), input_tokens=a, output_tokens=b)
-            raise ValueError("Provider exceeded reservation")
-        row.update(status="settled", tokens=a+b, units=a*rin+b*rout, input_tokens=a, output_tokens=b)
-        self.save()
-        return raw
+        requested = min(positive(body.get("max_output_tokens", 16384)), 16384)
+        body["max_output_tokens"] = requested
+        bound = verified_bound(self.profile, ROUTE, MODEL, self.rates,
+                               len(json.dumps(body).encode()))
+
+        def generate(limit):
+            body["max_output_tokens"] = limit
+            raw = send(station, body)
+            return raw, receipt(raw)
+
+        return self.reserve_call(station, bound, requested, generate, minimum=16)
 
     def dispatch(self, path, token, body, send):
         if path == "/responses":
@@ -151,16 +106,51 @@ class Budget:
             return json.dumps(dict(usage=usage, stopped=self.stop)).encode()
 
 
-def upstream(secret, route, body):
+class ProviderError(ValueError):
+    """Only include non-sensitive status information in public reports."""
+
+
+def transport(env):
+    key = env.pop("CF_AI_API_TOKEN", "")
+    if not key:
+        raise SystemExit("Missing Cloudflare Unified Billing credential")
     host, base = UNIFIED_BASE_URL.removeprefix("https://").split("/", 1)
+    run_id = env.get("GITHUB_RUN_ID", "local")
+
+    def send(station, body):
+        metadata = dict(factory="anvil", run_id=run_id, station=station)
+        return post(host, "/" + base + "/responses", body,
+                    {"Authorization": "Bearer " + key, "cf-aig-gateway-id": GATEWAY_ID,
+                     "cf-aig-metadata": json.dumps(metadata),
+                     "cf-aig-skip-cache": "true", "cf-aig-max-attempts": "1"})
+    return send
+
+
+def post(host, route, body, headers):
     conn = http.client.HTTPSConnection(host, timeout=600)
     try:
-        conn.request("POST", "/" + base + route, json.dumps(body).encode(),
-                     {"Authorization": "Bearer " + secret, "Content-Type": "application/json",
-                      "cf-aig-gateway-id": GATEWAY_ID})
+        conn.request("POST", route, json.dumps(body).encode(),
+                     {"User-Agent": "ANVIL-Umbral/1.0", "Content-Type": "application/json", **headers})
         resp = conn.getresponse()
         if resp.status != 200:
-            raise ValueError("Metering or generation endpoint unavailable")
+            import re
+            info = ""
+            try:
+                payload = json.loads(resp.read(16384))
+                error = payload.get("error") or payload["errors"][0]
+                code = str(error.get("code", "unknown"))
+                if re.fullmatch(r"[a-zA-Z0-9_-]{1,32}", code):
+                    info = " code " + code
+                message = str(error.get("message", "")).lower()
+                for phrase in ("unknown endpoint", "unsupported endpoint", "not supported",
+                               "unsupported parameter", "invalid request", "no route", "not found",
+                               "invalid model", "unauthorized", "authentication"):
+                    if phrase in message:
+                        info += " " + phrase
+                        break
+            except (ValueError, AttributeError, TypeError, IndexError, KeyError):
+                pass
+            raise ProviderError(f"{route} HTTP {resp.status}{info}")
         return resp.read()
     finally:
         conn.close()
@@ -190,9 +180,7 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     if os.environ.get("GITHUB_RUN_ATTEMPT", "1") != "1":
         raise SystemExit("Refusing a rerun with a fresh ledger")
-    secret = os.environ.pop("CF_AI_API_TOKEN")
-    if not secret:
-        raise SystemExit("Missing provider credential")
+    send = transport(os.environ)
     rates = []
     for name in ("ASTRA_CAP_CENTS", "ASTRA_INPUT_CENTS_PER_MILLION", "ASTRA_OUTPUT_CENTS_PER_MILLION"):
         value = os.environ.get(name, "")
@@ -200,11 +188,19 @@ def main():
             raise SystemExit(f"Missing positive integer {name}. No paid execution.")
         rates.append(int(value))
     path = Path(os.environ["RUNNER_TEMP"]) / "astra-budget.json"
-    path.touch(exist_ok=False)
     budget = Budget(json.loads(Path("anvil.yaml").read_text()), *rates, path)
+    try:
+        if rates[1] < 1600 or rates[2] < 6000:
+            raise ValueError("Unsafe rates")
+        budget.profile = json.loads(os.environ.pop("ASTRA_METER_PROFILE", "") or "{}")
+        verified_bound(budget.profile, ROUTE, MODEL, budget.rates, 1)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        budget.stop = "Missing or invalid Astra contract, rates or historical receipts"
+        budget.save()
+        raise SystemExit(budget.stop) from None
     with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as srv:
         srv.budget = budget
-        srv.send = lambda route, body: upstream(secret, route, body)
+        srv.send = send
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         env = dict(os.environ, ANVIL_BROKER=f"http://127.0.0.1:{srv.server_port}",
                    ANVIL_CONTROLLER=budget.control)

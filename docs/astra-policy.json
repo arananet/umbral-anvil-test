@@ -1,0 +1,8 @@
+{
+  "name": "ANVIL Astra daily backstop",
+  "enabled": true,
+  "actor": "anvil-astra",
+  "condition": "metadata.factory == \"anvil\"",
+  "resource": {"models": ["openai/gpt-6.3-astra"]},
+  "action": {"type": "limit", "amount": 5, "period": "daily", "technique": "named-interval"}
+}
