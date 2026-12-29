@@ -38,7 +38,7 @@ def validate_profile(profile, budget):
 
 
 MAX_CENTS = 1000
-PANEL_OUTPUT = {"reviewer-" + role: (1536 if role in ("design", "tests", "ux") else 384)
+PANEL_OUTPUT = {"reviewer-" + role: (3072 if role in ("design", "ux") else 1536 if role == "tests" else 384)
                 for role in ("design", "tests", "ux", "security", "architecture", "spec")}
 VISUAL_OUTPUT = 1536
 VISUAL_CENTS = 25

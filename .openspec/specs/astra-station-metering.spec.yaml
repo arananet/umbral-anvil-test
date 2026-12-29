@@ -21,7 +21,7 @@ reproduction_steps:
 - Observe rejection even when a separate smaller intake contract exists.
 acceptance_criteria:
 - Clamp each run at 1000 cents or a lower configured ceiling, retaining two million tokens.
-- Fund 1536 output tokens for image reviewers and 384 for text reviewers before dispatch.
+- Fund 3072 output tokens for design and UX, 1536 for tests and 384 for text reviewers before dispatch.
 - Validate each station contract and use the same selection during planning and dispatch.
 - Reject missing coverage, unsupported receipts and oversized requests before generation.
 - Keep legacy profiles and enforce environment and meter readiness before pinning.

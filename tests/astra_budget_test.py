@@ -51,7 +51,7 @@ class Meter(unittest.TestCase):
         limits = cfg["efficiency"]
         self.assertEqual(limits["max_run_tokens"], 2_000_000)
         self.assertEqual(sum(limits["station_budgets"].values()), 2_000_000)
-        self.assertEqual(limits["station_budgets"]["builder"], 716_000)
+        self.assertEqual(limits["station_budgets"]["builder"], 676_000)
         limits["max_run_tokens"] = 4_000_000
         self.assertEqual(meter.Budget(cfg, 100, 1, 1, self.path.with_name("other")).tokens, 2_000_000)
 
@@ -155,7 +155,12 @@ class Meter(unittest.TestCase):
             b = meter.Budget(cfg, cap, 1600, 6000, self.path.with_name(str(cap)), self.profile)
             self.assertEqual(b.money, min(cap, 1000)*1_000_000)
         for role, limit in meter.PANEL_OUTPUT.items():
-            bound = 30000 if limit == 1536 else 28672
+            if role in ("reviewer-design","reviewer-ux"):
+                self.assertEqual(limit,3072)
+                self.assertEqual(parts[role],140000)
+            elif role=="reviewer-tests":
+                self.assertEqual(limit,1536)
+            bound = 30000 if limit >= 1536 else 28672
             entry = dict(self.profile, planned_output_tokens=limit, max_input_tokens=bound)
             profile = dict(verified=True, stations={role:entry})
             policy = dict(fixed_fee_cents={role:parts[role]//2000})
