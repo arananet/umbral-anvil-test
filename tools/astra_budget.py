@@ -1,4 +1,5 @@
 """Run one ANVIL line behind a fail-closed Responses API budget broker."""
+import hashlib
 import http.client
 import json
 import os
@@ -33,11 +34,11 @@ def receipt(raw):
 
 
 class Budget(Ledger):
-    def __init__(self, cfg, cents, input_rate, output_rate, path, profile=None):
+    def __init__(self, cfg, cents, input_rate, output_rate, path, profile=None, **recovery):
         limits = cfg["efficiency"]
         super().__init__(min(2_000_000, positive(limits["max_run_tokens"])),
                          min(500, positive(cents)), (input_rate, output_rate),
-                         limits["station_budgets"], path, "cloudflare-unified")
+                         limits["station_budgets"], path, "cloudflare-unified", **recovery)
         self.profile = profile or {}
         self.control = secrets.token_urlsafe()
         self.session = None
@@ -177,8 +178,17 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
+def check_plan(budget, estimates):
+    failed = {s: v for s, v in budget.plan(estimates).items() if not v["feasible"]}
+    if failed:
+        budget.stop = "Insufficient station funding " + json.dumps(failed)
+        budget.save()
+        raise ValueError(budget.stop)
+
+
 def main():
-    if os.environ.get("GITHUB_RUN_ATTEMPT", "1") != "1":
+    resume = "--recover-builder" in sys.argv
+    if os.environ.get("GITHUB_RUN_ATTEMPT", "1") != "1" and not resume:
         raise SystemExit("Refusing a rerun with a fresh ledger")
     send = transport(os.environ)
     rates = []
@@ -188,16 +198,51 @@ def main():
             raise SystemExit(f"Missing positive integer {name}. No paid execution.")
         rates.append(int(value))
     path = Path(os.environ["RUNNER_TEMP"]) / "astra-budget.json"
-    budget = Budget(json.loads(Path("anvil.yaml").read_text()), *rates, path)
+    cfg = json.loads(Path("anvil.yaml").read_text())
+    raw_profile = os.environ.pop("ASTRA_METER_PROFILE", "") or "{}"
+    production = os.environ.get("ANVIL_PRODUCTION") == "1"
+    # Preflight failures leave evidence without claiming a new paid order.
+    budget = Budget(cfg, *rates, path)
     try:
         if rates[1] < 1600 or rates[2] < 6000:
             raise ValueError("Unsafe rates")
-        budget.profile = json.loads(os.environ.pop("ASTRA_METER_PROFILE", "") or "{}")
-        verified_bound(budget.profile, ROUTE, MODEL, budget.rates, 1)
+        profile = json.loads(raw_profile)
+        bound = verified_bound(profile, ROUTE, MODEL, budget.rates, 1)
     except (ValueError, KeyError, TypeError, AttributeError):
         budget.stop = "Missing or invalid Astra contract, rates or historical receipts"
         budget.save()
         raise SystemExit(budget.stop) from None
+    budget.profile = profile
+    if production:
+        from anvil.outcomes import OutcomePolicy
+        import atexit
+        import shutil
+        try:
+            order_file = Path(sys.argv[sys.argv.index("--work-order") + 1])
+            order = json.loads(order_file.read_text())["id"]
+            policy = OutcomePolicy.load(Path.cwd(), order)
+            if not policy.isolated or not policy.isolated.get("launcher") or policy.cap > min(500, rates[0]):
+                raise ValueError("Require an isolated broker launcher and funded operator policy")
+            rates[0] = policy.cap
+            budget.money = policy.cap * 1_000_000
+            estimates = {s: (policy.limit if s == "builder" else 1, bound, 16)
+                         for s in policy.fees if s not in ("visual_judge", "explorer", "preference")
+                         and (not resume or s not in ("intake", "spec-writer", "test-writer"))}
+            if not resume:
+                check_plan(budget, estimates)
+            identity = hashlib.sha256(order_file.read_bytes() + policy.digest.encode() + raw_profile.encode()).hexdigest()
+            ledger = policy.root / (order + ".astra-ledger")
+            budget = Budget(cfg, *rates, ledger, profile, identity=identity, resume=resume)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+            budget.stop = budget.stop or "Missing operator policy, unsafe funding or incompatible ledger"
+            budget.save()
+            raise SystemExit(budget.stop) from None
+        atexit.register(shutil.copyfile, ledger, path)
+        path = ledger
+        if resume:
+            check_plan(budget, estimates)
+    elif resume:
+        raise SystemExit("Recovery requires durable operator storage")
     with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as srv:
         srv.budget = budget
         srv.send = send

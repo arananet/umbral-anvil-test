@@ -17,6 +17,10 @@ on:
     branches: [anvil/run-wo-gh-*]
   workflow_dispatch:
     inputs:
+      recover_builder:
+        description: "Resume from a restored builder checkpoint and its original protected ledger"
+        type: boolean
+        default: false
       issue_number:
         description: "Issue number whose work order runs (branch anvil/run-wo-gh-<n> must be checked out)"
         required: true
@@ -33,7 +37,7 @@ concurrency:
 jobs:
   anvil-execute:
     name: Run the ANVIL line in execute mode
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.ANVIL_OPERATOR_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 300
     steps:
       - name: Resolve the work order from the branch
@@ -42,6 +46,7 @@ jobs:
           INPUT_ISSUE: ${{ inputs.issue_number }}
         run: |
           if [ -n "${INPUT_ISSUE}" ]; then N="${INPUT_ISSUE}"; else N="${GITHUB_REF_NAME##*-}"; fi
+          [[ "$N" =~ ^[1-9][0-9]*$ ]] || { echo "Invalid issue number"; exit 2; }
           echo "issue=${N}" >> "${GITHUB_OUTPUT}"
           echo "id=wo-gh-${N}" >> "${GITHUB_OUTPUT}"
           echo "Work order wo-gh-${N} (issue ${N})"
@@ -102,15 +107,21 @@ jobs:
       - name: Run the metered ANVIL line
         id: line
         env:
+          RECOVER: ${{ inputs.recover_builder }}
+          ORDER_NUMBER: ${{ steps.wo.outputs.issue }}
+          ANVIL_PRODUCTION: "1"
+          ANVIL_POLICY_DIR: ${{ vars.ANVIL_POLICY_DIR }}
           ASTRA_METER_PROFILE: ${{ vars.ASTRA_METER_PROFILE }}
           CF_AI_API_TOKEN: ${{ secrets.CF_AI_API_TOKEN }}
           ASTRA_CAP_CENTS: ${{ vars.ASTRA_CAP_CENTS }}
           ASTRA_INPUT_CENTS_PER_MILLION: ${{ vars.ASTRA_INPUT_CENTS_PER_MILLION }}
           ASTRA_OUTPUT_CENTS_PER_MILLION: ${{ vars.ASTRA_OUTPUT_CENTS_PER_MILLION }}
         run: |
-          PYTHONPATH=.anvil-factory python3 tools/astra_budget.py run . \
+          flags=()
+          if [[ "$RECOVER" == "true" ]]; then flags+=(--recover-builder); fi
+          PYTHONPATH=.anvil-factory python3 tools/astra_budget.py run . "${flags[@]}" \
             --pipeline .anvil-factory/pipelines/sdlc-default.json \
-            --work-order "work-orders/issue-${{ steps.wo.outputs.issue }}.json" \
+            --work-order "work-orders/issue-${ORDER_NUMBER}.json" \
             --execute
 
       - name: Commit the run evidence and the product back to the branch
