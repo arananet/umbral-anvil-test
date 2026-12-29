@@ -34,7 +34,8 @@ def receipt(raw):
 
 
 class Budget(Ledger):
-    def __init__(self, cfg, cents, input_rate, output_rate, path, profile=None, **recovery):
+    def __init__(self, cfg, cents, input_rate, output_rate, path, profile=None, remote=None, **recovery):
+        self.remote = remote
         limits = cfg["efficiency"]
         super().__init__(min(2_000_000, positive(limits["max_run_tokens"])),
                          min(500, positive(cents)), (input_rate, output_rate),
@@ -42,6 +43,11 @@ class Budget(Ledger):
         self.profile = profile or {}
         self.control = secrets.token_urlsafe()
         self.session = None
+
+    def save(self):
+        super().save()
+        if self.remote:
+            self.remote.checkpoint(self.path)
 
     def request(self, station, body, send):
         # Lock spans validation, durable reservation, generation and settlement.
@@ -220,6 +226,10 @@ def main():
         try:
             order_file = Path(sys.argv[sys.argv.index("--work-order") + 1])
             order = json.loads(order_file.read_text())["id"]
+            remote = None
+            if os.environ.pop("ANVIL_HOSTED_R2", "") == "1":
+                from hosted_policy import provision
+                remote = provision(order)
             policy = OutcomePolicy.load(Path.cwd(), order)
             if not policy.isolated or not policy.isolated.get("launcher") or policy.cap > min(500, rates[0]):
                 raise ValueError("Require an isolated broker launcher and funded operator policy")
@@ -232,7 +242,9 @@ def main():
                 check_plan(budget, estimates)
             identity = hashlib.sha256(order_file.read_bytes() + policy.digest.encode() + raw_profile.encode()).hexdigest()
             ledger = policy.root / (order + ".astra-ledger")
-            budget = Budget(cfg, *rates, ledger, profile, identity=identity, resume=resume)
+            if remote and resume:
+                remote.restore(ledger)
+            budget = Budget(cfg, *rates, ledger, profile, remote=remote, identity=identity, resume=resume)
         except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
             budget.stop = budget.stop or "Missing operator policy, unsafe funding or incompatible ledger"
             budget.save()
@@ -253,6 +265,9 @@ def main():
             code = subprocess.call([sys.executable, "-m", "anvil.cli", *sys.argv[1:]], env=env)
         finally:
             srv.shutdown()
+            if budget.remote:
+                with budget.lock:
+                    budget.save()
             print(path.read_text())
         return 1 if budget.stop or budget.session or not budget.rows else code
 

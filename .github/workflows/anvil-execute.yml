@@ -40,6 +40,10 @@ jobs:
     runs-on: ${{ vars.ANVIL_OPERATOR_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 300
     steps:
+      - name: Require an execution branch before checkout
+        run: |
+          [[ "$GITHUB_REF" == refs/heads/anvil/run-wo-gh-* ]] || exit 2
+
       - name: Resolve the work order from the branch
         id: wo
         env:
@@ -104,12 +108,24 @@ jobs:
           done
           exit "$missing"
 
+      - name: Require reviewed sources for hosted operator access
+        if: vars.ANVIL_OPERATOR_RUNNER == ''
+        run: |
+          git fetch --no-tags origin main
+          git diff --exit-code --quiet FETCH_HEAD HEAD -- .github tools anvil.yaml work-orders design/reference
+          python3 -m pip install boto3==1.40.61
+
       - name: Run the metered ANVIL line
         id: line
         env:
           RECOVER: ${{ inputs.recover_builder }}
           ORDER_NUMBER: ${{ steps.wo.outputs.issue }}
           ANVIL_PRODUCTION: "1"
+          ANVIL_HOSTED_R2: ${{ vars.ANVIL_OPERATOR_RUNNER == '' && '1' || '0' }}
+          ANVIL_R2_KEY_ID: ${{ vars.ANVIL_OPERATOR_RUNNER == '' && secrets.ANVIL_R2_KEY_ID || '' }}
+          ANVIL_R2_SECRET: ${{ vars.ANVIL_OPERATOR_RUNNER == '' && secrets.ANVIL_R2_SECRET || '' }}
+          ANVIL_R2_BUCKET: ${{ vars.ANVIL_R2_BUCKET }}
+          ANVIL_OPERATOR_SHA256: ${{ vars.ANVIL_OPERATOR_SHA256 }}
           ANVIL_POLICY_DIR: ${{ vars.ANVIL_POLICY_DIR }}
           ASTRA_METER_PROFILE: ${{ vars.ASTRA_METER_PROFILE }}
           CF_AI_API_TOKEN: ${{ secrets.CF_AI_API_TOKEN }}

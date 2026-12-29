@@ -64,11 +64,48 @@ the authoritative ledger under ANVIL_POLICY_DIR, even if artifact upload fails.
 
 ## Production and recovery
 
-Use the production setup in anvil-factory docs/OUTCOME-CONTROLS.md. Set
-ANVIL_OPERATOR_RUNNER to a trusted ephemeral runner label and ANVIL_POLICY_DIR
-to durable project-specific storage outside the workspace. Restrict the
-runner and execution branches to trusted maintainers. Standard hosted jobs
-cannot access this storage and will stop before paid work.
+Leave ANVIL_OPERATOR_RUNNER unset for GitHub-hosted Ubuntu. The broker
+creates a 0700 directory under RUNNER_TEMP and sets ANVIL_POLICY_DIR for
+the factory process. It retrieves the approved bundle from Cloudflare R2.
+Self-hosted execution still needs a durable ANVIL_POLICY_DIR mount.
+
+### Hosted setup for wo-gh-1
+
+1. Start with [the operator draft](operator-draft/operator.json). Keep the
+   completed file private. Supply distinct private tests and executable
+   UTF-8 scripts for launcher, probe, judge and release. Follow the contracts
+   in anvil-factory docs/OUTCOME-CONTROLS.md. The probe receives a project
+   path and a scenario on stdin. Exercise the running game in isolation.
+   The judge receives PNG comparisons and must return scores and feedback.
+   Verify isolation before attesting it. Approve the proposed reference
+   (the unmodified mobile forest screenshot from anvil-arcade e138886),
+   two builder attempts, three repeats, five owner minutes and partitions.
+   Supply contractual station fees. Fund visual grading within the cap
+   or attest free execution only for an actually free judge.
+2. Create a dedicated private R2 bucket in the same Cloudflare account.
+   Upload the exact approved bytes at umbral/wo-gh-1/operator.json. Set
+   ANVIL_R2_BUCKET and ANVIL_OPERATOR_SHA256 (lowercase SHA256 of those bytes)
+   as Actions variables. Restrict ANVIL_R2_KEY_ID and ANVIL_R2_SECRET to this
+   bucket, with object read/write only. Store both as GitHub Actions secrets.
+   Protect workflow changes, execution branches and operator access. Do not
+   enable credentials for untrusted branches. No builder receives R2 keys.
+3. Fill [the disabled meter draft](operator-draft/meter.json) from the provider
+   guarantee and redacted receipts described above. Set ASTRA_METER_PROFILE
+   only after verification. Neither draft authorizes generation.
+4. Run the offline readiness workflow. Its status only reports configuration
+   presence and offline fixtures. Independently verify storage permissions,
+   adapters and the metering contract before starting a paid order.
+
+The broker creates umbral/wo-gh-1/ledger.json conditionally and requires the
+prior ETag for every update. Writes include a fresh version, the reservation
+ledger, and available SQLite charges and builder checkpoint. A stale writer,
+failed write or oversized snapshot stops dispatch. Never delete the object to
+retry. Do not configure expiration. Protect this sensitive bucket from
+deletion or replacement. Product files, approval and release records are
+outside this snapshot. Recovery needs the original worktree and report.
+The source and execution branches must agree on tools, workflow files,
+configuration, the order and reference. The existing local directory path
+still applies on a dedicated runner.
 
 Use an operator-owned isolated_runtime launcher to run the station wrapper
 and isolate the builder from the controller, operator files and credentials.
