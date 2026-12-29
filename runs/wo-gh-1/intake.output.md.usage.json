@@ -1,0 +1,1 @@
+{"schema": "anvil/usage@1", "usage": null, "attempts": [{"status": "budget_exceeded", "reason": "Authoritative input count unavailable (/responses/input_tokens HTTP 403). No generation dispatched."}]}
