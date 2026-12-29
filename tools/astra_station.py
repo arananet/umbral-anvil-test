@@ -112,6 +112,7 @@ import subprocess
 import sys
 import tempfile
 import traceback
+from pathlib import Path
 
 # ANVIL configured model -> model string Codex sends to the endpoint.
 # Arena: gpt-6.3-astra is the Phase 2 model under test (see
@@ -145,7 +146,7 @@ TIMEOUT_SECONDS = 3300
 # appends for its reviewer stations (the factory docs/EXECUTION.md contract).
 REVIEW_SUFFIX = (
     "\n\n## Output contract\n\n"
-    "Answer with a single JSON object and nothing else, in exactly this shape:\n"
+    "Return one JSON object. The wrapper saves the review file after the read-only check. Include all additional packet requirements such as quality, compliance, evidence and transition scores. Base fields:\n"
     '{"station": "<your station id>", "verdict": "pass", "findings": ["..."]}\n'
     "The verdict must be one of: pass, fail, changes_requested. "
     "Findings must be concrete and checkable against the spec, the code and the tests.\n"
@@ -199,6 +200,15 @@ def snapshot_changes(before: dict, after: dict) -> list:
         else:
             changed.append(key)
     return changed
+
+
+def save_review(output_path, station, text):
+    """Persist the exact reviewer response. The factory validates the full contract."""
+    output = Path(output_path)
+    if output.name != station + ".output.md" or Path(station).name != station:
+        raise ValueError("Unexpected review output path")
+    with output.with_name(station + ".review.json").open("x", encoding="utf-8") as artifact:
+        artifact.write(text)
 
 
 def main() -> int:
@@ -372,6 +382,8 @@ def main() -> int:
                     "astra wrapper: codex produced no final message and no working tree "
                     f"change; full output is in {sidecar_path}",
                 )
+        if reviewer:
+            save_review(output_path, station, text)
         body = text or "(codex changed the working tree without a final message)"
         provenance = json.dumps({"model": configured_model, "runtime": "codex"})
         with open(output_path, "w", encoding="utf-8") as handle:
