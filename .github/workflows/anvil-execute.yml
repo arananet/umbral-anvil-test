@@ -33,7 +33,7 @@ concurrency:
 jobs:
   anvil-execute:
     name: Run the ANVIL line in execute mode
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
       - name: Resolve the work order from the branch
@@ -83,6 +83,21 @@ jobs:
 
       - name: Check budget enforcement offline
         run: python3 tests/astra_budget_test.py
+
+      - name: Validate billing settings without exposing values
+        env:
+          ASTRA_CAP_CENTS: ${{ vars.ASTRA_CAP_CENTS }}
+          ASTRA_INPUT_CENTS_PER_MILLION: ${{ vars.ASTRA_INPUT_CENTS_PER_MILLION }}
+          ASTRA_OUTPUT_CENTS_PER_MILLION: ${{ vars.ASTRA_OUTPUT_CENTS_PER_MILLION }}
+        run: |
+          missing=0
+          for name in ASTRA_CAP_CENTS ASTRA_INPUT_CENTS_PER_MILLION ASTRA_OUTPUT_CENTS_PER_MILLION; do
+            if [[ ! "${!name}" =~ ^[1-9][0-9]*$ ]]; then
+              echo "::error::Missing or invalid positive integer $name"
+              missing=1
+            fi
+          done
+          exit "$missing"
 
       - name: Run the metered ANVIL line
         id: line
