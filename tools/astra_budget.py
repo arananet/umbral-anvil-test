@@ -100,8 +100,9 @@ class Budget:
         count = {k: body[k] for k in count_keys if k in body}
         try:
             n = positive(json.loads(send("/responses/input_tokens", count))["input_tokens"])
-        except Exception:
-            self.stop = "Authoritative input count unavailable. No generation dispatched."
+        except Exception as exc:
+            detail = str(exc) if isinstance(exc, ProviderError) else type(exc).__name__
+            self.stop = f"Authoritative input count unavailable ({detail}). No generation dispatched."
             raise
         out = min(positive(body.get("max_output_tokens", 16384)), tokens - n, (units - n * rin) // rout)
         if out < 16:
@@ -151,16 +152,20 @@ class Budget:
             return json.dumps(dict(usage=usage, stopped=self.stop)).encode()
 
 
+class ProviderError(ValueError):
+    """Only include non-sensitive status information in public reports."""
+
+
 def upstream(secret, route, body):
     host, base = UNIFIED_BASE_URL.removeprefix("https://").split("/", 1)
     conn = http.client.HTTPSConnection(host, timeout=600)
     try:
         conn.request("POST", "/" + base + route, json.dumps(body).encode(),
-                     {"Authorization": "Bearer " + secret, "Content-Type": "application/json",
+                     {"User-Agent": "ANVIL-Umbral/1.0", "Authorization": "Bearer " + secret, "Content-Type": "application/json",
                       "cf-aig-gateway-id": GATEWAY_ID})
         resp = conn.getresponse()
         if resp.status != 200:
-            raise ValueError("Metering or generation endpoint unavailable")
+            raise ProviderError(f"{route} HTTP {resp.status}")
         return resp.read()
     finally:
         conn.close()

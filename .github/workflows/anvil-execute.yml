@@ -132,7 +132,7 @@ jobs:
       - name: Comment the run report on the issue
         if: always() && steps.line.outcome != 'skipped' && hashFiles('runs/**/report.json') != ''
         env:
-          GH_TOKEN: <redacted>
+          GH_TOKEN: ${{ github.token }}
           WO_ID: ${{ steps.wo.outputs.id }}
           ISSUE_NUMBER: ${{ steps.wo.outputs.issue }}
           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -161,6 +161,7 @@ jobs:
               "",
               f"Maximum exposure including unsettled calls: USD {budget['exposure_usd']} of {budget['cap_cents']/100:.2f}",
               f"Tokens consumed or reserved: {budget['tokens_reserved_or_used']} of {budget['cap_tokens']}",
+              f"Metering stop: {budget['stopped'] or 'none'}",
               f"Work order: {report['work_order_id']}",
               f"Pipeline: {report['pipeline']}",
               f"Approver verdict: {report['verdict']}",
