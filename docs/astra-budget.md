@@ -24,7 +24,7 @@ full-access project tools. It cannot isolate hostile code or guarantee the
 provider's invoice. Only execute trusted branches.
 
 The broker snapshots station limits before the line starts. The effective
-token ceiling is the lower of the filed limit and 4,000,000 raw tokens.
+token ceiling is the lower of the filed limit and 2,000,000 raw tokens.
 Each station gets its filed fraction of the dollar ceiling, rounded down to
 millionths of a cent. Unspent capacity stays in that station. Calls serialize
 across sessions. Every call reserves the full input cost plus the smaller of

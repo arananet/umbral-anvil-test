@@ -42,7 +42,7 @@ def receipt(raw):
 class Budget:
     def __init__(self, cfg, cents, input_rate, output_rate, path):
         limits = cfg["efficiency"]
-        self.tokens = min(4_000_000, positive(limits["max_run_tokens"]))
+        self.tokens = min(2_000_000, positive(limits["max_run_tokens"]))
         self.money = positive(cents) * UNIT
         self.rates = positive(input_rate), positive(output_rate)
         self.parts = {s: positive(v) for s, v in limits["station_budgets"].items()}

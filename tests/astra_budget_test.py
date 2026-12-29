@@ -39,6 +39,15 @@ class Meter(unittest.TestCase):
         self.assertEqual(json.loads(self.path.read_text())["calls"][-1]["status"], "reserved")
         return event()
 
+    def test_umbral_run_ceiling_and_station_split(self):
+        cfg = json.loads((Path(__file__).resolve().parents[1] / "anvil.yaml").read_text())
+        limits = cfg["efficiency"]
+        self.assertEqual(limits["max_run_tokens"], 2_000_000)
+        self.assertEqual(sum(limits["station_budgets"].values()), 2_000_000)
+        self.assertEqual(limits["station_budgets"]["builder"], 1_000_000)
+        limits["max_run_tokens"] = 4_000_000
+        self.assertEqual(meter.Budget(cfg, 100, 1, 1, self.path).tokens, 2_000_000)
+
     def test_station_retries_and_run_partition(self):
         for sid in ("builder", "review"):
             self.meter.request(sid, request(), self.send)
