@@ -88,6 +88,19 @@ class Meter(unittest.TestCase):
         self.assertEqual(self.meter.rows, [])
         self.assertIsNotNone(self.meter.stop)
 
+    def test_minimal_count_cannot_authorize_a_failed_full_count(self):
+        calls = []
+        def send(route, body):
+            calls.append(route)
+            if len(calls) == 1:
+                raise meter.ProviderError("HTTP 400")
+            return b'{"input_tokens": 1}'
+        with self.assertRaises(meter.ProviderError):
+            self.meter.request("builder", request(), send)
+        self.assertEqual(calls, ["/responses/input_tokens"] * 2)
+        self.assertFalse(self.meter.rows)
+        self.assertIn("minimal count succeeded", self.meter.stop)
+
     def test_parallel_calls_share_one_partition(self):
         def call(_):
             try:

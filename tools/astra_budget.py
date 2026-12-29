@@ -102,6 +102,17 @@ class Budget:
             n = positive(json.loads(send("/responses/input_tokens", count))["input_tokens"])
         except Exception as exc:
             detail = str(exc) if isinstance(exc, ProviderError) else type(exc).__name__
+            if isinstance(exc, ProviderError) and "HTTP 400" in detail:
+                # A tiny count-only diagnostic distinguishes an unavailable
+                # endpoint from an incompatible request. Never use its count.
+                try:
+                    probe = send("/responses/input_tokens", {"model": MODEL, "input": "test"})
+                    positive(json.loads(probe)["input_tokens"])
+                    detail += ", minimal count succeeded"
+                except ProviderError as probe_error:
+                    detail += ", minimal count also failed: " + str(probe_error)
+                except Exception:
+                    detail += ", minimal count invalid"
             self.stop = f"Authoritative input count unavailable ({detail}). No generation dispatched."
             raise
         out = min(positive(body.get("max_output_tokens", 16384)), tokens - n, (units - n * rin) // rout)
@@ -165,7 +176,24 @@ def upstream(secret, route, body):
                       "cf-aig-gateway-id": GATEWAY_ID})
         resp = conn.getresponse()
         if resp.status != 200:
-            raise ProviderError(f"{route} HTTP {resp.status}")
+            import re
+            info = ""
+            try:
+                payload = json.loads(resp.read(16384))
+                error = payload.get("error") or payload["errors"][0]
+                code = str(error.get("code", "unknown"))
+                if re.fullmatch(r"[a-zA-Z0-9_-]{1,32}", code):
+                    info = " code " + code
+                message = str(error.get("message", "")).lower()
+                for phrase in ("unknown endpoint", "unsupported endpoint", "not supported",
+                               "unsupported parameter", "invalid request", "no route", "not found",
+                               "invalid model", "unauthorized", "authentication"):
+                    if phrase in message:
+                        info += " " + phrase
+                        break
+            except (ValueError, AttributeError, TypeError, IndexError, KeyError):
+                pass
+            raise ProviderError(f"{route} HTTP {resp.status}{info}")
         return resp.read()
     finally:
         conn.close()
