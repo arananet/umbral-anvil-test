@@ -118,6 +118,36 @@ class Meter(unittest.TestCase):
                 self.assertEqual(headers["cf-aig-authorization"], "Bearer test-key")
         self.assertEqual(meter.Budget(self.cfg, 9999, 1, 1, self.path).money, 500 * meter.UNIT)
 
+    def test_explicit_counter_isolated_and_settled(self):
+        env = dict(ASTRA_COUNT_ROUTE="openai", ASTRA_COUNT_API_KEY="counter", CF_AI_API_TOKEN="provider")
+        mode, send = meter.transport(env)
+        self.assertEqual(mode, "openai")
+        self.assertFalse(env)
+        with patch.object(meter, "post", side_effect=[
+                b'{"object":"response.input_tokens","input_tokens":10}', event()]) as post:
+            self.meter.request("builder", request(), send)
+            count, generate = [call.args for call in post.call_args_list]
+            self.assertEqual(count[:2], ("api.openai.com", "/v1/responses/input_tokens"))
+            self.assertEqual(count[3]["Authorization"], "Bearer counter")
+            self.assertEqual(generate[0], "api.cloudflare.com")
+            self.assertEqual(generate[3]["Authorization"], "Bearer provider")
+            self.assertEqual(generate[2]["max_output_tokens"], 40)
+            self.assertEqual(self.meter.rows[0]["tokens"], 25)
+
+    def test_no_direct_count_without_opt_in_or_key(self):
+        env = dict(ASTRA_COUNT_API_KEY="counter", CF_AI_API_TOKEN="provider")
+        mode, _ = meter.transport(env)
+        self.assertEqual(mode, "cloudflare")
+        self.assertFalse(env)
+        with self.assertRaises(SystemExit):
+            meter.transport(dict(ASTRA_COUNT_ROUTE="openai", CF_AI_API_TOKEN="provider"))
+        with patch.object(meter, "post", return_value=b'{"input_tokens":10}') as post:
+            with self.assertRaises(ValueError):
+                self.meter.request("builder", request(),
+                                   lambda r, b: meter.split_route("counter", "provider", r, b))
+            self.assertEqual(post.call_count, 1)
+            self.assertFalse(self.meter.rows)
+
     def test_parallel_calls_share_one_partition(self):
         def call(_):
             try:

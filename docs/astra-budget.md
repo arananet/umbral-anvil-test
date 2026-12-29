@@ -14,10 +14,38 @@ and any rounding. Count cached input at the full rate. Do not enable this
 route if the provider charges unmodeled fees. The ceiling applies to Astra
 inference. GitHub Actions compute and unrelated account traffic are separate.
 
-Confirm the gateway supports a free, authoritative POST /responses/input_tokens
-for the exact model, tools and input, enforces max_output_tokens including
+## Counting routes
+
+The broker clamps the approved ceiling to at most 500 cents per run. A lower
+configured cap wins. The initial intake partition is 2.5% of that amount.
+At $5 and $16 per million input tokens that allows at most 7,812 input
+tokens before allowing for output. An overlarge packet still stops.
+
+* Default `ASTRA_COUNT_ROUTE=cloudflare` uses Cloudflare's provider-native
+  OpenAI route for counting and generation with the gateway credential
+  CF_AIG_TOKEN (or CF_AI_API_TOKEN when absent). The unified REST endpoint
+  rejected counting with code 7000. The native route returned HTTP 403 in
+  the initial test. Do not assume every gateway supports counting.
+* To opt into sending the full model input, instructions and tool definitions
+  directly to OpenAI for counting, set the repository **secret**
+  `ASTRA_COUNT_API_KEY` to a key with permission to count input for the
+  exact Astra model. Then set the Actions **variable** `ASTRA_COUNT_ROUTE`
+  to `openai`. The secret alone does not enable this. Generation continues
+  through Cloudflare's unified Responses API using CF_AI_API_TOKEN. Disable
+  prompt transformations, model substitution and retries on that gateway.
+  This option requires equivalent model tokenization on both endpoints.
+  A rejected native request never automatically sends anything to OpenAI.
+
+Confirm that counting is unbilled and authoritative for the exact model,
+tools and input, that the provider enforces max_output_tokens including
 reasoning, and returns final usage in the Responses stream. No local estimate
 or unmetered fallback is allowed. A missing count stops before generation.
+The issue report and artifact distinguish a metering refusal from actual
+spend. The factory may classify both as budget_exceeded.
+
+See [OpenAI input count](https://developers.openai.com/api/reference/resources/responses/subresources/input_tokens/methods/count)
+and [Cloudflare Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/).
+
 Use a provider-side hard cap for independent protection against billing errors,
 provider retries or a compromised runner. This broker shares the runner with
 full-access project tools. It cannot isolate hostile code or guarantee the
