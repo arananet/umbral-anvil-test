@@ -18,6 +18,25 @@ from anvil.metering import Ledger, positive, verified_bound
 ROUTE = UNIFIED_BASE_URL + "/responses#" + GATEWAY_ID
 
 
+def station_bound(profile, station, rates, size):
+    if "stations" in profile:
+        if profile.get("verified") is not True:
+            raise ValueError("Station contracts require owner verification")
+        profile = profile["stations"][station]
+    return verified_bound(profile, ROUTE, MODEL, rates, size)
+
+
+def validate_profile(profile, budget):
+    if "stations" not in profile:
+        station_bound(profile, None, budget.rates, 1)
+        return
+    entries = profile["stations"]
+    if not isinstance(entries, dict) or not entries or entries.keys() - budget.parts.keys():
+        raise ValueError("Invalid station map")
+    for station in entries:
+        station_bound(profile, station, budget.rates, 1)
+
+
 def local_tool(tool):
     if tool.get("type") == "namespace":
         return all(local_tool(child) for child in tool["tools"])
@@ -74,7 +93,7 @@ class Budget(Ledger):
         body["store"] = False
         requested = min(positive(body.get("max_output_tokens", 16384)), 16384)
         body["max_output_tokens"] = requested
-        bound = verified_bound(self.profile, ROUTE, MODEL, self.rates,
+        bound = station_bound(self.profile, station, self.rates,
                                len(json.dumps(body).encode()))
 
         def generate(limit):
@@ -213,7 +232,7 @@ def main():
         if rates[1] < 1600 or rates[2] < 6000:
             raise ValueError("Unsafe rates")
         profile = json.loads(raw_profile)
-        bound = verified_bound(profile, ROUTE, MODEL, budget.rates, 1)
+        validate_profile(profile, budget)
     except (ValueError, KeyError, TypeError, AttributeError):
         budget.stop = "Missing or invalid Astra contract, rates or historical receipts"
         budget.save()
@@ -235,7 +254,8 @@ def main():
                 raise ValueError("Require an isolated broker launcher and funded operator policy")
             rates[0] = policy.cap
             budget.money = policy.cap * 1_000_000
-            estimates = {s: (policy.limit if s == "builder" else 1, bound, 16)
+            estimates = {s: (policy.limit if s == "builder" else 1,
+                             station_bound(profile, s, budget.rates, 1), 16)
                          for s in policy.fees if s not in ("visual_judge", "explorer", "preference")
                          and (not resume or s not in ("intake", "spec-writer", "test-writer"))}
             if not resume:

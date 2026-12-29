@@ -116,6 +116,37 @@ class Meter(unittest.TestCase):
         self.assertEqual(result["calls"], [])
         self.assertEqual(result["exposure_usd"], "0.00000000")
 
+    def test_offline_funding(self):
+        from check_meter import check
+        cfg = json.loads((Path(__file__).resolve().parents[1] / "anvil.yaml").read_text())
+        policy = dict(cap_cents=500, builder_attempts=2, fixed_fee_cents={"intake":12,"builder":125})
+        large = dict(self.profile, max_input_tokens=44683)
+        with self.assertRaises(ValueError):
+            check(large, policy, cfg)
+        check(dict(verified=True, stations={"builder":large, "intake":self.profile}), policy, cfg)
+        with self.assertRaises(KeyError):
+            check(dict(verified=True, stations={"builder":large}), policy, cfg)
+
+    def test_station_contracts(self):
+        self.meter.profile = dict(verified=True, stations={
+            "builder": dict(self.profile, max_input_tokens=20), "review": self.profile})
+        for name in ("builder", "review"):
+            self.meter.request(name, request(), self.send)
+        self.assertEqual(self.calls, [30, 40])
+
+    def test_station_contract_refusals(self):
+        for change in (dict(verified=False), dict(max_request_bytes=151),
+                       dict(receipts=[dict(self.profile["receipts"][0], request_bytes=None, route="/run")])):
+            budget = self.budget(100, 100)
+            budget.profile = dict(verified=True, stations={"builder": dict(self.profile, **change)})
+            with self.assertRaises((ValueError, KeyError)):
+                budget.request("builder", dict(request(), input="x"*200), self.send)
+        for profile in (dict(verified=False, stations={"builder":self.profile}),
+                        dict(verified=True, stations={"review":self.profile})):
+            with self.assertRaises((ValueError, KeyError)):
+                meter.station_bound(profile, "builder", (100,100), 1)
+        self.assertFalse(self.calls)
+
     def test_missing_profile(self):
         self.meter.profile = {}
         with self.assertRaises(ValueError):
