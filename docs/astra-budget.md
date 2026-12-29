@@ -18,8 +18,8 @@ inference. GitHub Actions compute and unrelated account traffic are separate.
 
 Use CF_AI_API_TOKEN for the unified Responses endpoint. No separate provider
 key or remote input count is used. The broker refuses rates below 1600/6000.
-At $5, intake gets $0.125. With the minimum 16 output tokens at these rates,
-the verified input ceiling must fit within 7,752 tokens for the first call.
+At $10, intake gets $0.25. With the minimum 16 output tokens at these rates,
+the verified input ceiling must fit within 15,565 tokens for the first call.
 
 Keep ASTRA_METER_PROFILE unset until a trusted operator verifies a provider
 guarantee and authenticates paired historical request and billing records.
@@ -145,17 +145,18 @@ Export the same PYTHONPATH when running configure_operator.sh. Use a trusted
 checkout of the factory. Setup checks the protected environment, token
 metadata, exact rates and funded profile before writing either pin.
 
-At the current rates a two-attempt builder can reserve 63690 input tokens
-per attempt with 16 output tokens, while intake can reserve only 7752.
+At the current rates a two-attempt builder can reserve 111815 input tokens
+per attempt with 16 output tokens, while intake can reserve only 15565.
 These funding limits are not provider guarantees. Never infer byte counts
 from tokens, relabel gateway routes or attest a profile from sample maxima.
 
 ## Opt-in independent visual review
 
-The 2M token split reserves 400,000 for visual_judge, 816,000 for builder
-and 244,000 for test-writer. Other partitions stay unchanged. This transfers
-$0.60 to visual assessment while preserving the $5 total. The operator
-proposal budgets 25 cents per complete replay, up to four replays.
+The $10 order keeps 2M tokens. Allocate 200,000 to visual_judge for four
+25-cent replays, 716,000 to builder, 244,000 to test-writer, 120,000 per
+image reviewer and 100,000 per text reviewer. Require 1536 output tokens
+for design, UX and tests and 384 for architecture, security and spec.
+Set ASTRA_CAP_CENTS to 1000. A lower daily gateway policy can still block a run.
 
 Each replay requires one high-detail JPEG anchor plus ten high-detail PNG
 frames in a single Unified Billing request. The station profile must use

@@ -37,6 +37,9 @@ def validate_profile(profile, budget):
         station_bound(profile, station, budget.rates, 1)
 
 
+MAX_CENTS = 1000
+PANEL_OUTPUT = {"reviewer-" + role: (1536 if role in ("design", "tests", "ux") else 384)
+                for role in ("design", "tests", "ux", "security", "architecture", "spec")}
 VISUAL_OUTPUT = 1536
 VISUAL_CENTS = 25
 VISUAL_INPUT = 9600
@@ -58,9 +61,12 @@ def visual_contract(profile):
 def funded_plan(profile, policy, cfg, rates, resume=False):
     fees = policy["fixed_fee_cents"]
     plans = {s: (policy["builder_attempts"] if s == "builder" else 1,
-                 station_bound(profile, s, rates, 1), 16)
+                 station_bound(profile, s, rates, 1), PANEL_OUTPUT.get(s, 16))
              for s in fees if s not in ("visual_judge", "explorer", "preference")
              and (not resume or s not in ("intake", "spec-writer", "test-writer"))}
+    for station in PANEL_OUTPUT.keys() & fees.keys():
+        if profile["stations"][station]["planned_output_tokens"] != PANEL_OUTPUT[station]:
+            raise ValueError("Reviewer output budget mismatch")
     if policy.get("visual", {}).get("engine") == "astra-broker" and "visual_judge" not in fees:
         raise ValueError("Paid visual review requires a dedicated partition")
     if "visual_judge" in fees:
@@ -118,7 +124,7 @@ class Budget(Ledger):
         self.visual_limit = 0
         limits = cfg["efficiency"]
         super().__init__(min(2_000_000, positive(limits["max_run_tokens"])),
-                         min(500, positive(cents)), (input_rate, output_rate),
+                         min(MAX_CENTS, positive(cents)), (input_rate, output_rate),
                          limits["station_budgets"], path, "cloudflare-unified", **recovery)
         self.profile = profile or {}
         self.control = secrets.token_urlsafe()
@@ -166,7 +172,9 @@ class Budget(Ledger):
             raw = send(station, body)
             return raw, receipt(raw)
 
-        minimum = VISUAL_OUTPUT if station == "visual_judge" else 16
+        minimum = VISUAL_OUTPUT if station == "visual_judge" else PANEL_OUTPUT.get(station, 16)
+        if station in PANEL_OUTPUT and requested != minimum:
+            raise ValueError("Reviewer must request its full planned output")
         if station == "visual_judge" and bound * self.rates[0] + minimum * self.rates[1] > VISUAL_CENTS * 1_000_000:
             raise ValueError("Visual reservation exceeds visual fee")
         return self.reserve_call(station, bound, requested, generate, minimum=minimum)
@@ -318,7 +326,7 @@ def main():
                 from hosted_policy import provision
                 remote = provision(order)
             policy = OutcomePolicy.load(Path.cwd(), order)
-            if not policy.isolated or not policy.isolated.get("launcher") or policy.cap > min(500, rates[0]):
+            if not policy.isolated or not policy.isolated.get("launcher") or policy.cap > min(MAX_CENTS, rates[0]):
                 raise ValueError("Require an isolated broker launcher and funded operator policy")
             rates[0] = policy.cap
             budget.money = policy.cap * 1_000_000
