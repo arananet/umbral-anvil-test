@@ -14,42 +14,38 @@ and any rounding. Count cached input at the full rate. Do not enable this
 route if the provider charges unmodeled fees. The ceiling applies to Astra
 inference. GitHub Actions compute and unrelated account traffic are separate.
 
-## Counting routes
+## Cloudflare Unified Billing only
 
-The broker clamps the approved ceiling to at most 500 cents per run. A lower
-configured cap wins. The initial intake partition is 2.5% of that amount.
-At $5 and $16 per million input tokens that allows at most 7,812 input
-tokens before allowing for output. An overlarge packet still stops.
+Use CF_AI_API_TOKEN for the unified Responses endpoint. No separate provider
+key or remote input count is used. The broker refuses rates below 1600/6000.
+At $5, intake gets $0.125. With the minimum 16 output tokens at these rates,
+the verified input ceiling must fit within 7,752 tokens for the first call.
 
-* Default `ASTRA_COUNT_ROUTE=cloudflare` uses Cloudflare's provider-native
-  OpenAI route for counting and generation with the gateway credential
-  CF_AIG_TOKEN (or CF_AI_API_TOKEN when absent). The unified REST endpoint
-  rejected counting with code 7000. The native route returned HTTP 403 in
-  the initial test. Do not assume every gateway supports counting.
-* To opt into sending the full model input, instructions and tool definitions
-  directly to OpenAI for counting, set the repository **secret**
-  `ASTRA_COUNT_API_KEY` to a key with permission to count input for the
-  exact Astra model. Then set the Actions **variable** `ASTRA_COUNT_ROUTE`
-  to `openai`. The secret alone does not enable this. Generation continues
-  through Cloudflare's unified Responses API using CF_AI_API_TOKEN. Disable
-  prompt transformations, model substitution and retries on that gateway.
-  This option requires equivalent model tokenization on both endpoints.
-  A rejected native request never automatically sends anything to OpenAI.
+Keep ASTRA_METER_PROFILE unset until a trusted operator verifies a provider
+guarantee and authenticates paired historical request and billing records.
+This additional Actions variable is a JSON object with these fields.
 
-Confirm that counting is unbilled and authoritative for the exact model,
-tools and input, that the provider enforces max_output_tokens including
-reasoning, and returns final usage in the Responses stream. No local estimate
-or unmetered fallback is allowed. A missing count stops before generation.
-The issue report and artifact distinguish a metering refusal from actual
-spend. The factory may classify both as budget_exceeded.
+- route equals tools.astra_budget.ROUTE (unified URL plus /responses# and gateway ID).
+- model equals openai/gpt-6.3-astra. contract_url references the applicable
+  HTTPS guarantee. verified is the operator's boolean attestation.
+- max_request_bytes bounds Python json.dumps(body).encode() including the
+  requested output limit. max_input_tokens must be a guaranteed upper bound
+  across every permitted body of this size, including tools, media and framing.
+  The broker reserves that full amount. A typical context limit may be too high.
+- receipts is a nonempty array of provider records with distinct id, route,
+  model, request_bytes, input_tokens, output_tokens, total_tokens and
+  cost_microcents (integer USD times 100,000,000 rounded up). Supply no prompts
+  or secrets. Samples can disprove the contract. They cannot establish it.
+  The broker checks consistency locally and trusts operator provenance.
 
-See [OpenAI input count](https://developers.openai.com/api/reference/resources/responses/subresources/input_tokens/methods/count)
-and [Cloudflare Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/).
+## Gateway policy
 
-Use a provider-side hard cap for independent protection against billing errors,
-provider retries or a compromised runner. This broker shares the runner with
-full-access project tools. It cannot isolate hostile code or guarantee the
-provider's invoice. Only execute trusted branches.
+Stage [the policy](astra-policy.json) in arananet-ai-gateway Policies with
+an administrator. It pools ANVIL Astra traffic across runs at $5 per UTC day.
+Test the tagged model, unrelated traffic and untagged requests before applying.
+Check other policies for conflicting allowances. Enabling policies can deny
+unmatched traffic. Confirm metadata reaches the gateway on the unified route.
+Keep edit permissions out of CI. Policy propagation and spend tracking can lag.
 
 The broker snapshots station limits before the line starts. The effective
 token ceiling is the lower of the filed limit and 2,000,000 raw tokens.
@@ -68,5 +64,5 @@ the conservative exposure in dollars, including unsettled calls. The ledger
 is local until upload. A destroyed runner can lose it. Reconcile with the
 provider before starting another execution after an interrupted run.
 
-Run offline tests with `python3 tests/astra_budget_test.py`. The local HTTP
+Run offline tests with `PYTHONPATH=.anvil-factory python3 tests/astra_budget_test.py`. The local HTTP
 fixture checks the wrapper, session credentials and ANVIL usage file.

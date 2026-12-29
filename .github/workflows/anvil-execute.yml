@@ -82,7 +82,7 @@ jobs:
         run: PYTHONPATH=.anvil-factory python3 tests/interaction_runtime.py
 
       - name: Check budget enforcement offline
-        run: python3 tests/astra_budget_test.py
+        run: PYTHONPATH=.anvil-factory python3 tests/astra_budget_test.py
 
       - name: Validate billing settings without exposing values
         env:
@@ -102,9 +102,7 @@ jobs:
       - name: Run the metered ANVIL line
         id: line
         env:
-          ASTRA_COUNT_ROUTE: ${{ vars.ASTRA_COUNT_ROUTE }}
-          ASTRA_COUNT_API_KEY: ${{ secrets.ASTRA_COUNT_API_KEY }}
-          CF_AIG_TOKEN: ${{ secrets.CF_AIG_TOKEN }}
+          ASTRA_METER_PROFILE: ${{ vars.ASTRA_METER_PROFILE }}
           CF_AI_API_TOKEN: ${{ secrets.CF_AI_API_TOKEN }}
           ASTRA_CAP_CENTS: ${{ vars.ASTRA_CAP_CENTS }}
           ASTRA_INPUT_CENTS_PER_MILLION: ${{ vars.ASTRA_INPUT_CENTS_PER_MILLION }}
