@@ -37,11 +37,20 @@ def validate_profile(profile, budget):
         station_bound(profile, station, budget.rates, 1)
 
 
+VISUAL_OUTPUT = 1536
+VISUAL_CENTS = 25
+VISUAL_INPUT = 9600
+
+
 def visual_contract(profile):
     entry = profile["stations"]["visual_judge"]
-    if (entry.get("scope") != "umbral-replay-high-v1"
+    if (entry.get("max_input_tokens") != VISUAL_INPUT
+            or entry.get("planned_output_tokens") != VISUAL_OUTPUT
+            or entry.get("max_request_bytes") != 32 * 1024**2
+            or entry.get("scope") != "umbral-replay-high-v1"
             or entry.get("verified") is not True or profile.get("verified") is not True
-            or not any(row.get("high_detail_images") == 11 for row in entry["receipts"])):
+            or len(entry["receipts"]) < 3
+            or not all(row.get("high_detail_images") == 11 for row in entry["receipts"])):
         raise ValueError("Attested eleven-image visual coverage required")
     return entry
 
@@ -58,7 +67,7 @@ def funded_plan(profile, policy, cfg, rates, resume=False):
         from anvil.journey import PHASES
         visual = policy["visual"]
         if (visual.get("free") is not False or not visual.get("components")
-                or visual.get("engine") != "astra-broker" or fees["visual_judge"] != 10 or visual.get("batch_frames") is not True):
+                or visual.get("engine") != "astra-broker" or fees["visual_judge"] != VISUAL_CENTS or visual.get("batch_frames") is not True):
             raise ValueError("Require independent funded visual criteria")
         visual_contract(profile)
         if len(PHASES) * len(cfg["servable"]["breakpoints"]) != 10:
@@ -67,9 +76,9 @@ def funded_plan(profile, policy, cfg, rates, resume=False):
         if calls * fees["visual_judge"] > policy["station_cents"]["visual_judge"]:
             raise ValueError("Visual fee partition exhausted")
         bound = station_bound(profile, "visual_judge", rates, 1)
-        if bound * rates[0] + 768 * rates[1] > 10_000_000:
-            raise ValueError("Visual reservation exceeds ten cents")
-        plans["visual_judge"] = (calls, bound, 768)
+        if bound * rates[0] + VISUAL_OUTPUT * rates[1] > VISUAL_CENTS * 1_000_000:
+            raise ValueError("Visual reservation exceeds visual fee")
+        plans["visual_judge"] = (calls, bound, VISUAL_OUTPUT)
     return plans
 
 
@@ -77,7 +86,7 @@ def check_visual_request(profile, body):
     visual_contract(profile)
     messages = body["input"]
     if (not isinstance(messages, list) or len(messages) != 1 or messages[0]["role"] != "user"
-            or body.get("tools") or body.get("max_output_tokens") != 768):
+            or body.get("tools") or body.get("max_output_tokens") != VISUAL_OUTPUT):
         raise ValueError("Unexpected judge request")
     items = messages[0]["content"]
     if len(items) != 12 or items[0]["type"] != "input_text":
@@ -157,9 +166,9 @@ class Budget(Ledger):
             raw = send(station, body)
             return raw, receipt(raw)
 
-        minimum = 768 if station == "visual_judge" else 16
-        if station == "visual_judge" and bound * self.rates[0] + minimum * self.rates[1] > 10_000_000:
-            raise ValueError("Visual reservation exceeds ten cents")
+        minimum = VISUAL_OUTPUT if station == "visual_judge" else 16
+        if station == "visual_judge" and bound * self.rates[0] + minimum * self.rates[1] > VISUAL_CENTS * 1_000_000:
+            raise ValueError("Visual reservation exceeds visual fee")
         return self.reserve_call(station, bound, requested, generate, minimum=minimum)
 
     def dispatch(self, path, token, body, send):

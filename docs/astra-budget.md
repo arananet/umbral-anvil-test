@@ -145,30 +145,29 @@ Export the same PYTHONPATH when running configure_operator.sh. Use a trusted
 checkout of the factory. Setup checks the protected environment, token
 metadata, exact rates and funded profile before writing either pin.
 
-At the current rates a two-attempt builder can reserve 78065 input tokens
+At the current rates a two-attempt builder can reserve 63690 input tokens
 per attempt with 16 output tokens, while intake can reserve only 7752.
 These funding limits are not provider guarantees. Never infer byte counts
 from tokens, relabel gateway routes or attest a profile from sample maxima.
 
 ## Opt-in independent visual review
 
-The candidate allocates 160,000 of the existing two million tokens to
-visual_judge from the deterministic approver, deployer, observer and human
-triage partitions. Each retains 1,250. No builder or panel increase and
-no borrowing. The $5 order ceiling allows $0.40 of judge exposure.
+The 2M token split reserves 400,000 for visual_judge, 816,000 for builder
+and 244,000 for test-writer. Other partitions stay unchanged. This transfers
+$0.60 to visual assessment while preserving the $5 total. The operator
+proposal budgets 25 cents per complete replay, up to four replays.
 
-Only a paid astra-broker policy with batch_frames and named components may
-use this route. Two attempts plus approval and release rechecks fund four
-requests at ten cents each. The exact first image is the JPEG anchor and
-the next ten are high-detail PNG frames covering both viewports and five
-states. The broker reserves 768 output tokens including reasoning and at
-most 3,370 input tokens at 1600/6000. This is a financial limit, not a
-provider guarantee. The evidence can easily exceed it.
+Each replay requires one high-detail JPEG anchor plus ten high-detail PNG
+frames in a single Unified Billing request. The station profile must use
+scope umbral-replay-high-v1, max_request_bytes 33554432, max_input_tokens
+9600 and planned_output_tokens 1536. Supply at least three distinct genuine
+receipts marked high_detail_images 11. The original trials reached their
+768 output limit, so they measure input exposure but do not prove that
+a 1536-token response will be complete.
 
-The owner must verify a separate stations.visual_judge profile scoped to
-umbral-replay-high-v1, including a matched receipt with high_detail_images
-equal to 11. The provider guarantee must bound the entire serialized batch
-including framing and image processing. Never reuse text receipts or
-synthetic fixtures to authorize real calls. If the actual bound does not
-fit, keep the profile disabled. Reconcile open ledgers before changing
-partitions. Existing reservation identities prevent incompatible recovery.
+At 1600/6000 cents per million, the broker reserves 24,576,000 microcents
+per call ($0.24576) with no cache discount. Four calls reserve $0.98304.
+Any rates or scope outside the approved budget must fail before dispatch.
+The owner must verify billing coverage including any cache writes and the
+input bound for allowed frames. A measured sample is not a guarantee.
+Never change the partition map of an in-flight order.
