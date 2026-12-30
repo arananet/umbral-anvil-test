@@ -190,34 +190,47 @@ Imagine a browser game with the aesthetic of a minimalist ink painting: a tiny l
 
 ## Diff summary
 
-- .anvil-factory: +1, -1
-- index.html: +35, -35
+- index.html: +35, -36
 - runs/wo-gh-1/builder.inspection.json: +1, -1
 - runs/wo-gh-1/builder.output.md: +1, -1
 - runs/wo-gh-1/builder.output.md.usage.json: +1, -1
-- runs/wo-gh-1/builder.packet.md: +8, -8
-- runs/wo-gh-1/craft.json: +87, -1
+- runs/wo-gh-1/builder.packet.md: +18, -10
+- runs/wo-gh-1/checks-gate.pre-review.output.md: +4, -4
+- runs/wo-gh-1/craft.json: +37, -37
 - runs/wo-gh-1/envelopes/builder.envelope.json: +8, -8
+- runs/wo-gh-1/envelopes/checks-gate.envelope.json: +2, -2
 - runs/wo-gh-1/envelopes/intake.envelope.json: +2, -2
+- runs/wo-gh-1/envelopes/reviewer-architecture.envelope.json: +1, -1
+- runs/wo-gh-1/envelopes/reviewer-security.envelope.json: +1, -1
+- runs/wo-gh-1/envelopes/reviewer-spec.envelope.json: +11, -11
+- runs/wo-gh-1/envelopes/reviewer-tests.envelope.json: +3, -3
 - runs/wo-gh-1/envelopes/spec-writer.envelope.json: +6, -6
 - runs/wo-gh-1/envelopes/test-writer.envelope.json: +8, -8
-- runs/wo-gh-1/events.jsonl: +11, -0
-- runs/wo-gh-1/intake.output.md: +7, -1
+- runs/wo-gh-1/events.jsonl: +13, -0
 - runs/wo-gh-1/intake.output.md.usage.json: +1, -1
-- runs/wo-gh-1/report.json: +1554, -2722
+- runs/wo-gh-1/intake.packet.md: +4, -0
+- runs/wo-gh-1/report.json: +3014, -1704
+- runs/wo-gh-1/reviewer-architecture.packet.md: +5, -1
+- runs/wo-gh-1/reviewer-security.packet.md: +4, -0
+- runs/wo-gh-1/reviewer-spec.output.md: +3, -3
+- runs/wo-gh-1/reviewer-spec.output.md.usage.json: +1, -1
+- runs/wo-gh-1/reviewer-spec.packet.md: +4, -0
+- runs/wo-gh-1/reviewer-spec.review.json: +3, -3
+- runs/wo-gh-1/reviewer-tests.packet.md: +19, -15
 - runs/wo-gh-1/routing.json: +1, -1
-- runs/wo-gh-1/spec-writer.output.md: +87, -1
+- runs/wo-gh-1/spec-writer.output.md: +37, -37
 - runs/wo-gh-1/spec-writer.output.md.usage.json: +1, -1
-- runs/wo-gh-1/state.json: +16, -49
-- runs/wo-gh-1/test-writer.output.md: +39, -52
+- runs/wo-gh-1/spec-writer.packet.md: +4, -0
+- runs/wo-gh-1/state.json: +18, -51
+- runs/wo-gh-1/test-writer.output.md: +60, -49
 - runs/wo-gh-1/test-writer.output.md.usage.json: +1, -1
-- runs/wo-gh-1/test-writer.packet.md: +1, -1
+- runs/wo-gh-1/test-writer.packet.md: +5, -1
 - tests/wo-gh-1.journey.json: +1, -1
-- tests/wo-gh-1.spec.js: +182, -214
+- tests/wo-gh-1.spec.js: +167, -159
 
 ## Evidence
 
-Contact sheet: runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/overview.png
+Contact sheet: runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/overview.png
 
 ## File access allowlist
 
@@ -225,24 +238,37 @@ This packet may only embed content from:
 - design/DESIGN.md
 - design/tokens.json
 - .openspec/specs/umbral/spec.md
-- .anvil-factory
 - index.html
 - runs/wo-gh-1/builder.inspection.json
 - runs/wo-gh-1/builder.output.md
 - runs/wo-gh-1/builder.output.md.usage.json
 - runs/wo-gh-1/builder.packet.md
+- runs/wo-gh-1/checks-gate.pre-review.output.md
 - runs/wo-gh-1/craft.json
 - runs/wo-gh-1/envelopes/builder.envelope.json
+- runs/wo-gh-1/envelopes/checks-gate.envelope.json
 - runs/wo-gh-1/envelopes/intake.envelope.json
+- runs/wo-gh-1/envelopes/reviewer-architecture.envelope.json
+- runs/wo-gh-1/envelopes/reviewer-security.envelope.json
+- runs/wo-gh-1/envelopes/reviewer-spec.envelope.json
+- runs/wo-gh-1/envelopes/reviewer-tests.envelope.json
 - runs/wo-gh-1/envelopes/spec-writer.envelope.json
 - runs/wo-gh-1/envelopes/test-writer.envelope.json
 - runs/wo-gh-1/events.jsonl
-- runs/wo-gh-1/intake.output.md
 - runs/wo-gh-1/intake.output.md.usage.json
+- runs/wo-gh-1/intake.packet.md
 - runs/wo-gh-1/report.json
+- runs/wo-gh-1/reviewer-architecture.packet.md
+- runs/wo-gh-1/reviewer-security.packet.md
+- runs/wo-gh-1/reviewer-spec.output.md
+- runs/wo-gh-1/reviewer-spec.output.md.usage.json
+- runs/wo-gh-1/reviewer-spec.packet.md
+- runs/wo-gh-1/reviewer-spec.review.json
+- runs/wo-gh-1/reviewer-tests.packet.md
 - runs/wo-gh-1/routing.json
 - runs/wo-gh-1/spec-writer.output.md
 - runs/wo-gh-1/spec-writer.output.md.usage.json
+- runs/wo-gh-1/spec-writer.packet.md
 - runs/wo-gh-1/state.json
 - runs/wo-gh-1/test-writer.output.md
 - runs/wo-gh-1/test-writer.output.md.usage.json
@@ -349,10 +375,10 @@ panel, gates.
 
 
 Return one review JSON object without duplicate fields. station must equal reviewer-design. verdict (least to most severe): {"pass": "acceptable", "changes_requested": "needs revision", "fail": "blocking defect"}. findings is an array of nonblank strings. If split, include both quality and compliance objects, each with verdict and findings. Only split reviews may omit top-level findings. Overall verdict cannot be more favorable than either section. Use real observations, never copy example judgments.
-Valid skeleton: {"station":"reviewer-design","verdict":"pass","findings":["Observed the transition"],"quality":{"verdict":"pass","findings":[]},"compliance":{"verdict":"pass","findings":[]},"evidence":[{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/trace.json","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-changed-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-failure-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-recovery-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-complete-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-changed-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-failure-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-recovery-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-complete-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/anchor-0-390x844-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/before-390x844-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/anchor-0-1280x800-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/before-1280x800-changed.png","observation":"Visible change"}]}
+Valid skeleton: {"station":"reviewer-design","verdict":"pass","findings":["Observed the transition"],"quality":{"verdict":"pass","findings":[]},"compliance":{"verdict":"pass","findings":[]},"evidence":[{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/trace.json","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-changed-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-failure-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-recovery-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-complete-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-changed-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-failure-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-recovery-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-complete-pair.png","observation":"Visible change","scores":{"composition and hierarchy":8,"palette and contrast":8,"texture":8,"detail":8,"lighting":8,"visual consistency":8,"responsive layout":8}},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-390x844-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-390x844-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-1280x800-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-1280x800-changed.png","observation":"Visible change"}]}
 
 Design and UX reviewers must include both quality and compliance objects, each with verdict and findings. Overall verdict must reflect the stricter judgment. Tests reviewers use top-level findings. Inspect the current trace and each paired image. Include nonempty findings and an evidence array in your review JSON. For each listed path include {"path":"exact relative path","observation":"what you observed in this artifact"}. For every -pair.png evidence item, design and UX must add a scores object. Grade both frames against the anchors and give the lower score per dimension as an integer 0 to 10. Below 8 requires a nonpassing quality verdict. Design keys ["composition and hierarchy", "palette and contrast", "texture", "detail", "lighting", "visual consistency", "responsive layout"]. UX keys controls, pacing, usability. Report defects with the affected action and expected behavior.
-Required interaction artifacts: ["runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/trace.json", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-changed-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-failure-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-recovery-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-complete-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-changed-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-failure-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-recovery-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-complete-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/anchor-0-390x844-changed.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/before-390x844-changed.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/anchor-0-1280x800-changed.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/before-1280x800-changed.png"]
+Required interaction artifacts: ["runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/trace.json", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-changed-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-failure-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-recovery-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-complete-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-changed-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-failure-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-recovery-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-complete-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-390x844-changed.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-390x844-changed.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-1280x800-changed.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-1280x800-changed.png"]
 
 
 

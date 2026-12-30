@@ -5,12 +5,12 @@
   "work_order_id": "wo-gh-1",
   "artifact_path": "runs/wo-gh-1/reviewer-tests.packet.md",
   "status": "failed",
-  "created_at": "2026-12-30T19:46:33.771413+00:00",
-  "error": "command executor exited 1: Traceback (most recent call last):\n  File \"/home/runner/work/_temp/operator-2hbybje_/launcher\", line 806, in <module>\n    main()\n  File \"/home/runner/work/_temp/operator-2hbybje_/launcher\", line 781, in main\n    require_completion(station, result, receipt)\n  File \"/home/runner/work/_temp/operator-2hbybje_/launcher\", line 735, in require_completion\n    raise ValueError(f\"Incomplete station {station}: \" + \", \".join(reasons))\nValueError: Incomplete station reviewer-tests: client exit 1, broker stop",
+  "created_at": "2026-12-30T22:22:16.171145+00:00",
+  "error": "command executor exited 1: Traceback (most recent call last):\n  File \"/home/runner/work/_temp/operator-c2rr5wr2/launcher\", line 806, in <module>\n    main()\n  File \"/home/runner/work/_temp/operator-c2rr5wr2/launcher\", line 781, in main\n    require_completion(station, result, receipt)\n  File \"/home/runner/work/_temp/operator-c2rr5wr2/launcher\", line 735, in require_completion\n    raise ValueError(f\"Incomplete station {station}: \" + \", \".join(reasons))\nValueError: Incomplete station reviewer-tests: client exit 1, broker stop",
   "configured_model": "gpt-6.3-astra",
   "executor": {
     "kind": "command",
-    "detail": "/home/runner/work/_temp/operator-2hbybje_/launcher"
+    "detail": "/home/runner/work/_temp/operator-c2rr5wr2/launcher"
   },
   "executed_model": null
 }

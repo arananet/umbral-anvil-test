@@ -39,10 +39,10 @@ The station field must equal "reviewer-tests", the verdict must be one of pass, 
 Fill the optional field owner_ruling, a string with the question and the options you see, only when a finding cannot be resolved by the builder inside the order's guardrails (a requirement contradicts a protected path or an existing protected test, two requirements conflict, or the fix needs an authorization the order does not give); a finding the builder can fix is never an owner ruling, and the verdict stays pass, fail or changes_requested.
 
 Return one review JSON object without duplicate fields. station must equal reviewer-tests. verdict (least to most severe): {"pass": "acceptable", "changes_requested": "needs revision", "fail": "blocking defect"}. findings is an array of nonblank strings. If split, include both quality and compliance objects, each with verdict and findings. Only split reviews may omit top-level findings. Overall verdict cannot be more favorable than either section. Use real observations, never copy example judgments.
-Valid skeleton: {"station":"reviewer-tests","verdict":"pass","findings":["Observed the transition"],"evidence":[{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/trace.json","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-changed-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-failure-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-recovery-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-complete-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-changed-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-failure-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-recovery-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-complete-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/anchor-0-390x844-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/before-390x844-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/anchor-0-1280x800-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/before-1280x800-changed.png","observation":"Visible change"}]}
+Valid skeleton: {"station":"reviewer-tests","verdict":"pass","findings":["Observed the transition"],"evidence":[{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/trace.json","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-changed-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-failure-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-recovery-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-complete-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-changed-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-failure-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-recovery-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-complete-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-390x844-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-390x844-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-1280x800-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-1280x800-changed.png","observation":"Visible change"}]}
 
 Design and UX reviewers must include both quality and compliance objects, each with verdict and findings. Overall verdict must reflect the stricter judgment. Tests reviewers use top-level findings. Inspect the current trace and each paired image. Include nonempty findings and an evidence array in your review JSON. For each listed path include {"path":"exact relative path","observation":"what you observed in this artifact"}. For every -pair.png evidence item, design and UX must add a scores object. Grade both frames against the anchors and give the lower score per dimension as an integer 0 to 10. Below 8 requires a nonpassing quality verdict. Design keys ["composition and hierarchy", "palette and contrast", "texture", "detail", "lighting", "visual consistency", "responsive layout"]. UX keys controls, pacing, usability. Report defects with the affected action and expected behavior.
-Required interaction artifacts: ["runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/trace.json", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-changed-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-failure-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-recovery-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-complete-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-changed-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-failure-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-recovery-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-complete-pair.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/anchor-0-390x844-changed.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/before-390x844-changed.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/anchor-0-1280x800-changed.png", "runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/before-1280x800-changed.png"]
+Required interaction artifacts: ["runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/trace.json", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-changed-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-failure-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-recovery-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-complete-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-changed-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-failure-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-recovery-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-complete-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-390x844-changed.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-390x844-changed.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-1280x800-changed.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-1280x800-changed.png"]
 
 ## Executable acceptance criteria
 Reference: Umbral forest, 390 × 844
@@ -121,19 +121,19 @@ A test is evidence only if it would fail when the behaviour is wrong. A suite th
 
 ## Interaction evidence
 Inspect the input trace and paired frames. Report discontinuities and recovery failures.
-runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/trace.json
-runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-changed-pair.png
-runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-failure-pair.png
-runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-recovery-pair.png
-runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/390x844-complete-pair.png
-runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-changed-pair.png
-runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-failure-pair.png
-runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-recovery-pair.png
-runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/1280x800-complete-pair.png
-runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/anchor-0-390x844-changed.png
-runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/before-390x844-changed.png
-runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/anchor-0-1280x800-changed.png
-runs/wo-gh-1/journey-1d606e756411410fb0421df900de64db/before-1280x800-changed.png
+runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/trace.json
+runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-changed-pair.png
+runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-failure-pair.png
+runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-recovery-pair.png
+runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-complete-pair.png
+runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-changed-pair.png
+runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-failure-pair.png
+runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-recovery-pair.png
+runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-complete-pair.png
+runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-390x844-changed.png
+runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-390x844-changed.png
+runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-1280x800-changed.png
+runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-1280x800-changed.png
 
 ## Work order
 
@@ -239,6 +239,8 @@ panel, gates.
 - test-writer: executed
 - builder: executed
 - builder: executed
+- builder: executed
+- builder: executed
 - checks-gate: passed
 - reviewer-spec: executed
 - reviewer-security: routed_out
@@ -252,6 +254,8 @@ The checks gate runs the project checks listed here; run them yourself before yo
 - Output of intake: runs/wo-gh-1/intake.output.md
 - Output of spec-writer: runs/wo-gh-1/spec-writer.output.md
 - Output of test-writer: runs/wo-gh-1/test-writer.output.md
+- Output of builder: runs/wo-gh-1/builder.output.md
+- Output of builder: runs/wo-gh-1/builder.output.md
 - Output of builder: runs/wo-gh-1/builder.output.md
 - Output of builder: runs/wo-gh-1/builder.output.md
 - Output of reviewer-spec: runs/wo-gh-1/reviewer-spec.output.md

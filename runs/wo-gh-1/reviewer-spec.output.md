@@ -2,8 +2,8 @@
   "station": "reviewer-spec",
   "verdict": "changes_requested",
   "findings": [
-    "R2: The supplied implementation contains monochrome bamboo segments, node rings, canopy leaves, washes and paper grain, but no rendered frame at the required 390 × 844 viewport is available to verify the opening composition, forest density and ink texture. The builder explicitly reports that no new frames were verified.",
-    "R5–R6, S1–S6: Static inspection identifies the telemetry surface, four parallax layers and five collectible objectives, but no executed browser checks were supplied. Clean load, sampled monochrome pixels, movement distance, jump and landing, and initial telemetry remain unverified. Run the deterministic gate against the submitted index.html and provide the results.",
-    "R3: The implementation includes keyboard and touch handlers, traversal, collection and completion logic, but the builder reports no gameplay replay. Verify that a player can collect all five pods and reach the completion state using the supported controls."
+    "R2: The revised opening composition remains unverified at the required 390 × 844 reference size. The builder reports that the prior visual comparison failed, and no rendered frame or comparison evidence for the revised implementation was supplied. The drawing code alone cannot establish that the revised forest achieves the required dense, dark bamboo wall against vast white negative space.",
+    "R5–R6, S1–S6: The implementation declares the telemetry surface, four parallax layers and five collectible cranes, but no execution results for the revised index.html were supplied. The builder explicitly reports that no verification commands ran. Provide current gate results covering clean load, monochrome canvas sampling, movement, jump and return, layer count and initial objective values.",
+    "R3: The code contains keyboard and touch controls, platform traversal, recovery, collection, completion and replay logic, but the revised playable journey has not been verified. Provide execution evidence that the five-crane objective can be completed and that recovery and replay remain functional. The prior start → playable result does not verify the revised implementation."
   ]
 }

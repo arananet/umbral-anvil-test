@@ -5,12 +5,12 @@
   "work_order_id": "wo-gh-1",
   "artifact_path": "runs/wo-gh-1/reviewer-ux.packet.md",
   "status": "failed",
-  "created_at": "2026-12-30T19:46:34.797540+00:00",
-  "error": "command executor exited 1: Traceback (most recent call last):\n  File \"/home/runner/work/_temp/operator-2hbybje_/launcher\", line 806, in <module>\n    main()\n  File \"/home/runner/work/_temp/operator-2hbybje_/launcher\", line 767, in main\n    key = json.loads(broker(\"/start\", request, controller))[\"key\"]\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/_temp/operator-2hbybje_/launcher\", line 173, in broker\n    raise ValueError(\"Broker refused request\")\nValueError: Broker refused request",
+  "created_at": "2026-12-30T22:22:17.129593+00:00",
+  "error": "command executor exited 1: Traceback (most recent call last):\n  File \"/home/runner/work/_temp/operator-c2rr5wr2/launcher\", line 806, in <module>\n    main()\n  File \"/home/runner/work/_temp/operator-c2rr5wr2/launcher\", line 767, in main\n    key = json.loads(broker(\"/start\", request, controller))[\"key\"]\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/_temp/operator-c2rr5wr2/launcher\", line 173, in broker\n    raise ValueError(\"Broker refused request\")\nValueError: Broker refused request",
   "configured_model": "gpt-6.3-astra",
   "executor": {
     "kind": "command",
-    "detail": "/home/runner/work/_temp/operator-2hbybje_/launcher"
+    "detail": "/home/runner/work/_temp/operator-c2rr5wr2/launcher"
   },
   "executed_model": null
 }

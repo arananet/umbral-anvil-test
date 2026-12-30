@@ -195,6 +195,8 @@ panel, gates.
 - test-writer: executed
 - builder: executed
 - builder: executed
+- builder: executed
+- builder: executed
 - checks-gate: passed
 - reviewer-spec: executed
 
@@ -206,6 +208,8 @@ Read the upstream work before you start; it is the input your station builds on.
 - Output of intake: runs/wo-gh-1/intake.output.md
 - Output of spec-writer: runs/wo-gh-1/spec-writer.output.md
 - Output of test-writer: runs/wo-gh-1/test-writer.output.md
+- Output of builder: runs/wo-gh-1/builder.output.md
+- Output of builder: runs/wo-gh-1/builder.output.md
 - Output of builder: runs/wo-gh-1/builder.output.md
 - Output of builder: runs/wo-gh-1/builder.output.md
 - Output of reviewer-spec: runs/wo-gh-1/reviewer-spec.output.md
