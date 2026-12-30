@@ -1,0 +1,124 @@
+{
+  "schema": "anvil/run-state@1",
+  "run_id": "29568fe929f64448b99ef400a3eaaab5",
+  "work_order_id": "wo-gh-1",
+  "project": "umbral-anvil-test",
+  "pipeline": "sdlc-default",
+  "state": "finished",
+  "current_station": null,
+  "verdict": "budget_exceeded",
+  "loopbacks": 0,
+  "started_at": "2026-12-30T13:20:37.881576+00:00",
+  "updated_at": "2026-12-30T13:25:46.628070+00:00",
+  "stations": [
+    "intake",
+    "spec-writer",
+    "test-writer",
+    "builder",
+    "checks-gate",
+    "reviewer-spec",
+    "reviewer-security",
+    "reviewer-tests",
+    "reviewer-architecture",
+    "reviewer-design",
+    "reviewer-ux",
+    "approver",
+    "triage-human",
+    "deployer",
+    "observer"
+  ],
+  "steps": [
+    {
+      "station": "intake",
+      "status": "executed",
+      "total_tokens": null
+    },
+    {
+      "station": "spec-writer",
+      "status": "executed",
+      "total_tokens": null
+    },
+    {
+      "station": "test-writer",
+      "status": "executed",
+      "total_tokens": null
+    },
+    {
+      "station": "builder",
+      "status": "executed",
+      "total_tokens": null
+    },
+    {
+      "station": "builder",
+      "status": "budget_exceeded",
+      "total_tokens": 0
+    },
+    {
+      "station": "checks-gate",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-spec",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-security",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-tests",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-architecture",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-design",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-ux",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "approver",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "triage-human",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "deployer",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "observer",
+      "status": "not_run",
+      "total_tokens": 0
+    }
+  ],
+  "token_usage": {
+    "calls": 4,
+    "total_tokens": null,
+    "measured_calls": 0,
+    "unmeasured_calls": 4
+  },
+  "cost": 2.37,
+  "export_errors": [],
+  "human_required": false,
+  "deployment_status": null,
+  "exit_status": "budget_exceeded",
+  "sinks": []
+}
