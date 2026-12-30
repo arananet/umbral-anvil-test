@@ -1,0 +1,749 @@
+{
+  "work_order_id": "wo-gh-1",
+  "pipeline": "sdlc-default",
+  "title": "[Umbral] The brief through the full ANVIL line on Astra",
+  "kind": "feature",
+  "repair_counts": {
+    "intake": 2
+  },
+  "steps": [
+    {
+      "station": "intake",
+      "status": "contract_rejected",
+      "detail": "Closed output contract rejected",
+      "duration_ms": 16947.81,
+      "cost": 0.08,
+      "artifacts": [],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "/home/runner/work/_temp/operator-whyp7cf6/launcher"
+      },
+      "measured_tokens": 2239,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 332,
+        "output_tokens": 264,
+        "cached_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 596,
+        "input_tokens_includes_cache": true
+      },
+      "fixed_fee_cents": 8,
+      "attempts": [
+        {
+          "status": "completed",
+          "reason": null
+        }
+      ],
+      "usage_complete": false,
+      "contract_output": "{\n  \"intake_outcome\": {\n    \"outcome\": \"accepted\"\n  },\n  \"risk\": \"low\",\n  \"surfaces\": [\n    \"Root index.html static entry point\",\n    \"Vanilla JavaScript canvas rendering\",\n    \"390x844 monochrome ink forest presentation\",\n    \"Procedural bamboo, paper grain and ink textures\",\n    \"Three-or-more-layer parallax and atmospheric depth\",\n    \"Keyboard and touch controls\",\n    \"Player movement, jumping and terrain collision\",\n    \"Countable objective and visible progress\",\n    \"Start, genuine failure, recovery and completion states\",\n    \"Live window.__umbral telemetry\"\n  ],\n  \"scope\": {\n    \"work_order\": \"wo-gh-1\",\n    \"feature_count\": 1,\n    \"specification\": \"frozen\",\n    \"comparison\": \"controlled_only\",\n    \"external_assets\": false,\n    \"build_step\": false,\n    \"runtime_dependencies\": false,\n    \"runtime_network_resources\": false,\n    \"publishing\": false\n  },\n  \"human_gate\": {\n    \"status\": \"awaiting_approval\",\n    \"approval_assumed\": false,\n    \"implementation_started\": false\n  }\n}\n",
+      "validator_error": "Invalid surface values: ['390x844 monochrome ink forest presentation', 'Countable objective and visible progress', 'Keyboard and touch controls', 'Live window.__umbral telemetry', 'Player movement, jumping and terrain collision', 'Procedural bamboo, paper grain and ink textures', 'Root index.html static entry point', 'Start, genuine failure, recovery and completion states', 'Three-or-more-layer parallax and atmospheric depth', 'Vanilla JavaScript canvas rendering']. Must be from ['api', 'content', 'data', 'deploy', 'payments', 'security', 'ui']"
+    },
+    {
+      "station": "intake",
+      "status": "contract_rejected",
+      "detail": "Closed output contract rejected",
+      "duration_ms": 6846.159,
+      "cost": 0.08,
+      "artifacts": [],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "/home/runner/work/_temp/operator-whyp7cf6/launcher"
+      },
+      "measured_tokens": 2439,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 332,
+        "output_tokens": 143,
+        "cached_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 475,
+        "input_tokens_includes_cache": true
+      },
+      "fixed_fee_cents": 8,
+      "attempts": [
+        {
+          "status": "completed",
+          "reason": null
+        }
+      ],
+      "usage_complete": false,
+      "repair_attempt": 1,
+      "repair_feedback": "Invalid surface values: ['390x844 monochrome ink forest presentation', 'Countable objective and visible progress', 'Keyboard and touch controls', 'Live window.__umbral telemetry', 'Player movement, jumping and terrain collision', 'Procedural bamboo, paper grain and ink textures', 'Root index.html static entry point', 'Start, genuine failure, recovery and completion states', 'Three-or-more-layer parallax and atmospheric depth', 'Vanilla JavaScript canvas rendering']. Must be from ['api', 'content', 'data', 'deploy', 'payments', 'security', 'ui']",
+      "contract_output": "{\n  \"intake_outcome\": {\n    \"outcome\": \"accepted\"\n  },\n  \"risk\": \"low\",\n  \"surfaces\": [\n    \"Root index.html static page\",\n    \"Vanilla JavaScript canvas rendering\",\n    \"390x844 reference viewport\",\n    \"Procedural monochrome ink bamboo forest\",\n    \"Three-layer minimum parallax and atmospheric depth\",\n    \"Keyboard and touch controls\",\n    \"Player movement, jumping and terrain collision\",\n    \"Countable objective and visible progress\",\n    \"Start, genuine failure, recovery and completion states\",\n    \"Live window.__umbral telemetry\"\n  ]\n}\n",
+      "validator_error": "Invalid surface values: ['390x844 reference viewport', 'Countable objective and visible progress', 'Keyboard and touch controls', 'Live window.__umbral telemetry', 'Player movement, jumping and terrain collision', 'Procedural monochrome ink bamboo forest', 'Root index.html static page', 'Start, genuine failure, recovery and completion states', 'Three-layer minimum parallax and atmospheric depth', 'Vanilla JavaScript canvas rendering']. Must be from ['api', 'content', 'data', 'deploy', 'payments', 'security', 'ui']"
+    },
+    {
+      "station": "intake",
+      "status": "failed",
+      "detail": "Closed output contract rejected",
+      "duration_ms": 7229.048,
+      "cost": 0.08,
+      "artifacts": [],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "/home/runner/work/_temp/operator-whyp7cf6/launcher"
+      },
+      "measured_tokens": 2438,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 332,
+        "output_tokens": 148,
+        "cached_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 480,
+        "input_tokens_includes_cache": true
+      },
+      "fixed_fee_cents": 8,
+      "attempts": [
+        {
+          "status": "completed",
+          "reason": null
+        }
+      ],
+      "usage_complete": false,
+      "repair_attempt": 2,
+      "repair_feedback": "Invalid surface values: ['390x844 reference viewport', 'Countable objective and visible progress', 'Keyboard and touch controls', 'Live window.__umbral telemetry', 'Player movement, jumping and terrain collision', 'Procedural monochrome ink bamboo forest', 'Root index.html static page', 'Start, genuine failure, recovery and completion states', 'Three-layer minimum parallax and atmospheric depth', 'Vanilla JavaScript canvas rendering']. Must be from ['api', 'content', 'data', 'deploy', 'payments', 'security', 'ui']",
+      "contract_output": "{\n  \"intake_outcome\": {\n    \"outcome\": \"accepted\"\n  },\n  \"risk\": \"low\",\n  \"surfaces\": [\n    \"Root index.html static entry\",\n    \"Vanilla JavaScript canvas rendering\",\n    \"390x844 monochrome ink forest composition\",\n    \"Procedural bamboo, paper grain and ink washes\",\n    \"Three-layer or greater parallax and atmospheric depth\",\n    \"Keyboard and touch controls\",\n    \"Player movement, jumping and platform collision\",\n    \"Countable objective and visible progress\",\n    \"Start, genuine failure, recovery and completion states\",\n    \"Live window.__umbral telemetry\"\n  ]\n}\n",
+      "validator_error": "Invalid surface values: ['390x844 monochrome ink forest composition', 'Countable objective and visible progress', 'Keyboard and touch controls', 'Live window.__umbral telemetry', 'Player movement, jumping and platform collision', 'Procedural bamboo, paper grain and ink washes', 'Root index.html static entry', 'Start, genuine failure, recovery and completion states', 'Three-layer or greater parallax and atmospheric depth', 'Vanilla JavaScript canvas rendering']. Must be from ['api', 'content', 'data', 'deploy', 'payments', 'security', 'ui']"
+    },
+    {
+      "station": "spec-writer",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "test-writer",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "builder",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "checks-gate",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-spec",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-security",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-tests",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-architecture",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-design",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-ux",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "approver",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "triage-human",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "deployer",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "observer",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    }
+  ],
+  "verdict": "failed",
+  "human_required": false,
+  "max_loopbacks": 2,
+  "loopbacks": 0,
+  "deployment_status": null,
+  "verify_results": [],
+  "risk_hints": [],
+  "decision": {},
+  "warnings": [
+    "Missing design system: This pipeline includes interface-producing stations, but the project has no design/DESIGN.md. Define the design system to enable design review."
+  ],
+  "astra_measured_tokens_total": 0,
+  "base_ref": "34b9fbb97a814dffe4a4c0801432ef888935bd9f",
+  "evidence": [],
+  "cost": {
+    "total": 0.24,
+    "measured_steps": 3,
+    "unmeasured_steps": 0,
+    "stations": {
+      "intake": {
+        "partition": 50000,
+        "consumed": null,
+        "amount": 0.24,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "spec-writer": {
+        "partition": 125000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "test-writer": {
+        "partition": 244000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "builder": {
+        "partition": 676000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-spec": {
+        "partition": 100000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-security": {
+        "partition": 100000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-tests": {
+        "partition": 120000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-architecture": {
+        "partition": 100000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-design": {
+        "partition": 140000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-ux": {
+        "partition": 140000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "approver": {
+        "partition": 1250,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "triage-human": {
+        "partition": 1250,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "deployer": {
+        "partition": 1250,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "observer": {
+        "partition": 1250,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      }
+    }
+  },
+  "practices": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [],
+      "test-writer": [],
+      "builder": [],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [],
+      "reviewer-tests": [],
+      "reviewer-architecture": [],
+      "reviewer-design": [],
+      "reviewer-ux": [],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "excluded_topics": [],
+    "active_count": 0
+  },
+  "skills": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [
+        "architecture-fundamentals",
+        "environment-art",
+        "game-design-feel",
+        "interaction-continuity",
+        "spec-writing"
+      ],
+      "test-writer": [
+        "game-engineering",
+        "interaction-continuity",
+        "motion-timing",
+        "test-design"
+      ],
+      "builder": [
+        "architecture-fundamentals",
+        "environment-art",
+        "game-design-feel",
+        "game-engineering",
+        "image-to-code",
+        "implementation-craft",
+        "interaction-continuity",
+        "motion-timing",
+        "security-baseline"
+      ],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [
+        "security-baseline"
+      ],
+      "reviewer-tests": [
+        "interaction-continuity",
+        "test-design"
+      ],
+      "reviewer-architecture": [
+        "architecture-fundamentals"
+      ],
+      "reviewer-design": [
+        "environment-art",
+        "image-to-code",
+        "interaction-continuity",
+        "motion-timing"
+      ],
+      "reviewer-ux": [
+        "interaction-continuity"
+      ],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "disabled": [],
+    "catalog_count": 24,
+    "signals": {
+      "surfaces": [
+        "ui"
+      ],
+      "product_types": [
+        "game"
+      ],
+      "kinds": [
+        "feature"
+      ]
+    }
+  },
+  "token_usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_input_tokens": null,
+    "cache_creation_input_tokens": null,
+    "reasoning_tokens": null,
+    "total_tokens": null,
+    "measured_calls": 0,
+    "unmeasured_calls": 3,
+    "calls": 3,
+    "retries": 0,
+    "complete": false,
+    "by_station": {
+      "intake": {
+        "calls": 3,
+        "measured_calls": 0,
+        "total_tokens": null
+      }
+    },
+    "by_model": {
+      "unreported": {
+        "calls": 3,
+        "measured_calls": 0,
+        "total_tokens": null
+      }
+    }
+  },
+  "efficiency": {
+    "limits": {
+      "cache_read_weight": 1,
+      "carry_passed_reviews": true,
+      "max_agent_calls": 32,
+      "max_packet_tokens": 48000,
+      "max_run_tokens": 2000000,
+      "max_runtime_turns": 100,
+      "require_usage": false,
+      "station_budgets": {
+        "approver": 1250,
+        "builder": 676000,
+        "deployer": 1250,
+        "intake": 50000,
+        "observer": 1250,
+        "reviewer-architecture": 100000,
+        "reviewer-design": 140000,
+        "reviewer-security": 100000,
+        "reviewer-spec": 100000,
+        "reviewer-tests": 120000,
+        "reviewer-ux": 140000,
+        "spec-writer": 125000,
+        "test-writer": 244000,
+        "triage-human": 1250,
+        "visual_judge": 200000
+      },
+      "tool_output_tokens": 2000
+    },
+    "stopped": false
+  },
+  "run_id": "29c1cb30c81d48969ded1b666dbe53ed",
+  "delivery_state": "unverified",
+  "outcome": {
+    "practice_review": {},
+    "release_controlled": true,
+    "policy_digest": "39fcbe954414d45cbc9795657340f656c0736888f3814e473c187ba245af398f",
+    "metered": false,
+    "domain": "visual",
+    "anchor": "Umbral forest, 390 \u00d7 844",
+    "examples": [
+      {
+        "expected": "playable\n",
+        "input": "start"
+      }
+    ],
+    "attempts": [],
+    "order_spent_cents": {
+      "intake": 24
+    },
+    "station_cents": {
+      "builder": 338,
+      "intake": 25,
+      "reviewer-architecture": 50,
+      "reviewer-design": 70,
+      "reviewer-security": 50,
+      "reviewer-spec": 50,
+      "reviewer-tests": 60,
+      "reviewer-ux": 70,
+      "spec-writer": 62,
+      "test-writer": 122,
+      "visual_judge": 100
+    },
+    "attempt_limit": 2,
+    "cap_cents": 1000,
+    "passed": false
+  },
+  "budgets": {
+    "stations": {
+      "intake": {
+        "partition": 50000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 3,
+        "unmeasured_calls": 3
+      },
+      "spec-writer": {
+        "partition": 125000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "test-writer": {
+        "partition": 244000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "builder": {
+        "partition": 676000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-spec": {
+        "partition": 100000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-security": {
+        "partition": 100000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-tests": {
+        "partition": 120000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-architecture": {
+        "partition": 100000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-design": {
+        "partition": 140000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-ux": {
+        "partition": 140000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "approver": {
+        "partition": 1250,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "triage-human": {
+        "partition": 1250,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "deployer": {
+        "partition": 1250,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "observer": {
+        "partition": 1250,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      }
+    },
+    "outcomes": [
+      {
+        "station": "intake",
+        "outcome": "proceeded_unmeasured",
+        "partition": 50000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "unmeasured_calls": 1,
+        "dispatch": "repair",
+        "checked_at": "2026-12-30T04:41:41.618610+00:00"
+      },
+      {
+        "station": "intake",
+        "outcome": "proceeded_unmeasured",
+        "partition": 50000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "unmeasured_calls": 2,
+        "dispatch": "repair",
+        "checked_at": "2026-12-30T04:41:48.466477+00:00"
+      }
+    ],
+    "source": "per-attempt usage artifacts (token-efficiency), summed per station"
+  },
+  "checkpoint": {
+    "last_completed_station": "intake",
+    "elapsed_ms": 31097.716,
+    "usage_so_far": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "measured_calls": 0,
+      "unmeasured_calls": 3,
+      "calls": 3,
+      "retries": 0,
+      "complete": false,
+      "by_station": {
+        "intake": {
+          "calls": 3,
+          "measured_calls": 0,
+          "total_tokens": null
+        }
+      },
+      "by_model": {
+        "unreported": {
+          "calls": 3,
+          "measured_calls": 0,
+          "total_tokens": null
+        }
+      }
+    }
+  },
+  "exit_status": "error",
+  "termination_reason": "uncaught ValueError: Invalid surface values: ['390x844 monochrome ink forest composition', 'Countable objective and visible progress', 'Keyboard and touch controls', 'Live window.__umbral telemetry', 'Player movement, jumping and platform collision', 'Procedural bamboo, paper grain and ink washes', 'Root index.html static entry', 'Start, genuine failure, recovery and completion states', 'Three-layer or greater parallax and atmospheric depth', 'Vanilla JavaScript canvas rendering']. Must be from ['api', 'content', 'data', 'deploy', 'payments', 'security', 'ui']"
+}

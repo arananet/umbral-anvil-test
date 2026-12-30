@@ -1,15 +1,15 @@
 {
   "schema": "anvil/run-state@1",
-  "run_id": "29c1cb30c81d48969ded1b666dbe53ed",
+  "run_id": "085e9124fdf747b089fb5eff24627201",
   "work_order_id": "wo-gh-1",
   "project": "umbral-anvil-test",
   "pipeline": "sdlc-default",
-  "state": "crashed",
-  "current_station": "intake",
-  "verdict": "failed",
+  "state": "finished",
+  "current_station": null,
+  "verdict": "gate_failed",
   "loopbacks": 0,
-  "started_at": "2026-12-30T04:41:24.668648+00:00",
-  "updated_at": "2026-12-30T04:41:55.698350+00:00",
+  "started_at": "2026-12-30T05:15:12.684393+00:00",
+  "updated_at": "2026-12-30T05:16:18.525172+00:00",
   "stations": [
     "intake",
     "spec-writer",
@@ -30,18 +30,83 @@
   "steps": [
     {
       "station": "intake",
-      "status": "contract_rejected",
+      "status": "executed",
       "total_tokens": null
     },
     {
-      "station": "intake",
-      "status": "contract_rejected",
-      "total_tokens": null
-    },
-    {
-      "station": "intake",
+      "station": "spec-writer",
       "status": "failed",
       "total_tokens": null
+    },
+    {
+      "station": "test-writer",
+      "status": "failed",
+      "total_tokens": null
+    },
+    {
+      "station": "interaction-gate",
+      "status": "failed",
+      "total_tokens": 0
+    },
+    {
+      "station": "builder",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "checks-gate",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-spec",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-security",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-tests",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-architecture",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-design",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-ux",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "approver",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "triage-human",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "deployer",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "observer",
+      "status": "not_run",
+      "total_tokens": 0
     }
   ],
   "token_usage": {
@@ -50,9 +115,10 @@
     "measured_calls": 0,
     "unmeasured_calls": 3
   },
-  "cost": 0.24,
+  "cost": 0.68,
   "export_errors": [],
-  "sinks": [],
-  "error": "ValueError: Invalid surface values: ['390x844 monochrome ink forest composition', 'Countable objective and visible progress', 'Keyboard and touch controls', 'Live window.__umbral telemetry', 'Player movement, jumping and platform collision', 'Procedural bamboo, paper grain and ink washes', 'Root index.html stat",
-  "exit_status": "error"
+  "human_required": false,
+  "deployment_status": null,
+  "exit_status": "checks_stopped",
+  "sinks": []
 }

@@ -3,13 +3,13 @@
   "from_station": "intake",
   "to_station": "spec-writer",
   "work_order_id": "wo-gh-1",
-  "artifact_path": "runs/wo-gh-1/intake.packet.md",
-  "status": "failed",
-  "created_at": "2026-12-30T03:52:50.473336+00:00",
+  "artifact_path": "runs/wo-gh-1/intake.output.md",
+  "status": "executed",
+  "created_at": "2026-12-30T05:15:29.135810+00:00",
   "configured_model": "gpt-6.3-astra",
   "executor": {
     "kind": "command",
-    "detail": "/home/runner/work/_temp/operator-ckub9o29/launcher"
+    "detail": "/home/runner/work/_temp/operator-upcpzncr/launcher"
   },
   "executed_model": null
 }
