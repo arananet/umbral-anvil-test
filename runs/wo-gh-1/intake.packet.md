@@ -129,7 +129,7 @@ Translate intent into domain terms, constraints and measurable criteria tied to 
 Read the spec and the relevant upstream artifacts first. Search before opening files; read only the relevant ranges. Bound command output and summarize long test logs with failures and a path to the full log. Run focused checks while editing and the required project checks at handoff. Reuse valid upstream work. Keep the final handoff concise, with changed files, evidence and unresolved issues. Preserve the required output contract.
 
 ## Operating envelope (plan within these limits)
-builder attempts for this order: 4 total, shared between the first pass and any loopback correction. loopbacks: at most 2. agent calls: at most 32. run tokens: at most 2000000. packet budget: 48000 tokens per packet. runtime turns: at most 100.
+builder attempts for this order: 6 total, shared between the first pass and any loopback correction. loopbacks: at most 2. agent calls: at most 32. run tokens: at most 2000000. packet budget: 48000 tokens per packet. runtime turns: at most 100.
 Size the work to this envelope from the first attempt and hold a reserve for the correction round the review panel is expected to request.
 
 

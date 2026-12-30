@@ -1,15 +1,15 @@
 {
   "schema": "anvil/run-state@1",
-  "run_id": "4436af6cf743450cb9ba7fe524ee9eeb",
+  "run_id": "bc9bb0359ec94801941d01901570f416",
   "work_order_id": "wo-gh-1",
   "project": "umbral-anvil-test",
   "pipeline": "sdlc-default",
   "state": "finished",
   "current_station": null,
   "verdict": "gate_failed",
-  "loopbacks": 1,
-  "started_at": "2026-12-30T22:08:20.206377+00:00",
-  "updated_at": "2026-12-30T22:22:17.170537+00:00",
+  "loopbacks": 0,
+  "started_at": "2026-12-30T22:47:21.224134+00:00",
+  "updated_at": "2026-12-30T22:50:05.760033+00:00",
   "stations": [
     "intake",
     "spec-writer",
@@ -49,68 +49,43 @@
       "total_tokens": null
     },
     {
-      "station": "builder",
-      "status": "executed",
-      "total_tokens": null
-    },
-    {
-      "station": "builder",
-      "status": "executed",
-      "total_tokens": null
-    },
-    {
-      "station": "builder",
-      "status": "executed",
-      "total_tokens": null
-    },
-    {
       "station": "checks-gate",
-      "status": "passed",
+      "status": "not_run",
       "total_tokens": 0
     },
     {
       "station": "reviewer-spec",
-      "status": "executed",
-      "total_tokens": null
+      "status": "not_run",
+      "total_tokens": 0
     },
     {
       "station": "reviewer-security",
-      "status": "routed_out",
+      "status": "not_run",
       "total_tokens": 0
     },
     {
       "station": "reviewer-tests",
-      "status": "failed",
-      "total_tokens": null
+      "status": "not_run",
+      "total_tokens": 0
     },
     {
       "station": "reviewer-architecture",
-      "status": "routed_out",
+      "status": "not_run",
       "total_tokens": 0
     },
     {
       "station": "reviewer-design",
-      "status": "failed",
-      "total_tokens": null
+      "status": "not_run",
+      "total_tokens": 0
     },
     {
       "station": "reviewer-ux",
-      "status": "failed",
-      "total_tokens": null
-    },
-    {
-      "station": "approver",
-      "status": "completed",
+      "status": "not_run",
       "total_tokens": 0
     },
     {
       "station": "approver",
-      "status": "loopback",
-      "total_tokens": 0
-    },
-    {
-      "station": "interaction-gate",
-      "status": "failed",
+      "status": "not_run",
       "total_tokens": 0
     },
     {
@@ -130,12 +105,12 @@
     }
   ],
   "token_usage": {
-    "calls": 11,
+    "calls": 4,
     "total_tokens": null,
     "measured_calls": 0,
-    "unmeasured_calls": 11
+    "unmeasured_calls": 4
   },
-  "cost": 8.26,
+  "cost": 2.37,
   "export_errors": [],
   "human_required": false,
   "deployment_status": null,
