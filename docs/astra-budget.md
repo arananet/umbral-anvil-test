@@ -188,3 +188,20 @@ entry specifies bytes and output_tokens. Funding checks the complete envelope
 against the station profile, fixed fee and total partition for every planned
 call. Dispatch rejects larger bodies or a different output request and cannot
 quietly reduce the funded output. Existing profiles still require attestation.
+
+### Check the exact execution revision before a fresh launch
+
+A workflow dispatch uses the selected branch even after changes merge to main.
+Refresh both remote references and check the committed trees before requesting
+a fresh execution. Run this from a trusted checkout.
+
+```sh
+git fetch origin refs/heads/main:refs/remotes/origin/main refs/heads/anvil/run-wo-gh-1:refs/remotes/origin/anvil/run-wo-gh-1
+tools/check_run_ref.sh
+```
+
+To verify a local candidate before an authorized push, pass its commit as
+the first argument. The comparison includes generated artifacts, the factory
+gitlink and design inputs. It never edits a branch or opens a ledger.
+Recovery uses the original protected checkpoint and has a separate procedure.
+A clean tree still needs the reviewed operator, funding and environment gate.
