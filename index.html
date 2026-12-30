@@ -1,61 +1,60 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Umbral</title>
 <style>
-*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;color:#181818;font:16px Georgia,serif;overflow:hidden;background:white}canvas{position:fixed;width:100%;height:100%;inset:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:12px}button:focus-visible{outline:2px solid #555}button:active{background:#aaa8}#hud,#opening,#message,nav,footer{position:fixed;text-align:center}#hud{top:3%;left:4%;padding:8px 14px;border-radius:24px;background:#ffffffe0;display:flex;gap:10px;align-items:center;font-size:15px}#objective-count{white-space:nowrap;font-variant-numeric:tabular-nums}#opening{left:3%;width:46%;top:27%;font-size:clamp(13px,1.5vw,18px)}h1{font-size:clamp(32px,5vw,76px);font-weight:400;letter-spacing:.06em;margin:0 0 18px;line-height:1.05}#begin-walk,#message button{border-bottom:1px solid;padding:9px 3px;letter-spacing:.12em;font-size:14px}#caption{position:fixed;top:11%;left:4%;padding:6px 12px;background:#fffd;letter-spacing:.07em}#message{top:35%;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:24px 32px;background:#fffffff0;box-shadow:0 0 38px 24px #ffffffbb;font-size:clamp(20px,3vw,34px)}#message button{display:block;margin:12px auto 0}nav{bottom:4%;left:5%;right:5%;text-align:left}nav button{width:59px;height:59px;border:1px solid #7779;background:#fffc;border-radius:50%;font:30px Georgia;margin-right:8px;box-shadow:0 1px 5px #3332}#leap{float:right;margin:0}footer{bottom:5%;width:100%;font-size:14px;letter-spacing:.08em;color:#444} [hidden]{display:none!important}
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;color:#181818;font:16px Georgia,serif;overflow:hidden;background:white}canvas{position:fixed;width:100%;height:100%;inset:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:12px}button:focus-visible{outline:2px solid #555}nav button:active{background:#7776}#hud,#opening,#message,nav,footer{position:fixed;text-align:center}#hud{top:3%;left:4%;display:flex;gap:8px;align-items:center}#objective-count{white-space:nowrap;font-variant-numeric:tabular-nums}#opening{left:3%;width:46%;top:27%;font-size:clamp(13px,1.5vw,18px)}h1{font-size:clamp(32px,5vw,76px);font-weight:400;letter-spacing:.06em;margin:0 0 18px;line-height:1.05}#enter-grove,#message button{border-bottom:1px solid;padding:9px 3px;letter-spacing:.12em;font-size:14px}#caption{position:fixed;top:11%;left:4%;font-size:15px}#message{top:35%;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:18px;background:radial-gradient(ellipse,#fffe 35%,#fff0 73%);font-size:clamp(20px,3vw,34px)}#message button{display:block;margin:12px auto 0}nav{bottom:4%;left:5%;right:5%;text-align:left}nav button{width:58px;height:58px;border:1px solid #5559;background:#fff5;border-radius:50%;margin-right:9px}nav button:before{content:'';display:inline-block;width:10px;height:10px;border:solid;border-width:1px 1px 0 0;transform:rotate(45deg)}#move-left:before{transform:rotate(225deg)}#jump:before{transform:rotate(-45deg);box-shadow:3px -3px 0 -2px #fff}#hud,#caption,#message,footer{text-shadow:0 0 5px white,0 0 3px white}#jump{float:right;margin:0}footer{bottom:5%;width:100%;font-size:14px;letter-spacing:.08em;color:#444} [hidden]{display:none!important}
 </style>
 <canvas></canvas><div id="hud"><svg width="19" height="22" viewBox="0 0 20 24"><path d="M2 22Q-1 7 18 2Q19 18 2 22M2 22L15 6" fill="white" stroke="#111" stroke-width="1.6"/></svg><span id="objective-count">0/5</span></div>
-<div id="opening"><h1>Frozen<br>Umbral</h1>Gather five fallen leaves<p><button id="begin-walk">Begin →</button></p></div>
-<div id="caption" hidden><span id="forest-entered">Into the bamboo</span><span id="safe-landing">Across the ravine</span></div>
-<div id="message" hidden><div id="fallen" hidden>Lost in the mist</div><button id="return-to-ledge" hidden>Return to ledge</button><div id="leaves-gathered" hidden>All five leaves gathered</div><button id="again" hidden>Play again</button></div>
-<nav hidden><button id="walk-left" aria-label="Move left">‹</button><button id="walk-right" aria-label="Move right">›</button><button id="leap" aria-label="Jump">↗</button></nav><footer hidden>← → &nbsp; Walk　 ·　 Space &nbsp; Jump</footer>
+<div id="opening"><h1>Umbral</h1>Gather 5 ink leaves<p><button id="enter-grove">Enter grove →</button></p></div>
+<div id="caption" hidden><span id="gather-instruction">Gather 5 ink leaves</span><span id="first-leaf">First ink leaf gathered</span></div>
+<div id="message" hidden><div id="mist-fall" hidden>Lost in the mist</div><button id="return-to-ledge" hidden>Return to ledge</button><div id="grove-complete" hidden>All 5 ink leaves gathered</div><button id="again" hidden>Play again</button></div>
+<nav hidden><button id="move-left" aria-label="Move left"></button><button id="move-right" aria-label="Move right"></button><button id="jump" aria-label="Jump"></button></nav><footer hidden>← → &nbsp; Walk　 ·　 Space &nbsp; Jump</footer>
 <script>
 const $=s=>document.getElementById(s),show=(s,b)=>$(s).hidden=!b,C=document.querySelector('canvas'),c=C.getContext('2d'),nav=document.querySelector('nav'),foot=document.querySelector('footer');
-let u=window.__umbral={started:false,playerX:0,playerY:616,layers:4,goalTotal:5,goalCollected:0,consoleErrors:0,start},err=console.error;console.error=(...a)=>{u.consoleErrors++;err(...a)};onerror=()=>{u.consoleErrors++};
-let W,P,G,seed,r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),rates=[.16,.38,.70,1.12];
+let u=window.__umbral={started:false,playerX:0,playerY:616,layers:3,goalTotal:5,goalCollected:0,consoleErrors:0,start},err=console.error;console.error=(...a)=>{u.consoleErrors++;err(...a)};onerror=()=>{u.consoleErrors++};
+let W,P,G,seed,r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),rates=[.18,.46,.82];
 function sheet(w){let a=document.createElement('canvas');a.width=w;a.height=800;return a.getContext('2d')}
 function line(a,x,y,X,Y,w,col='#111'){a.strokeStyle=col;a.lineWidth=w;a.beginPath();a.moveTo(x,y);a.lineTo(X,Y);a.stroke()}
 function blade(a,x,y,X,Y,w){let d=X-x,e=Y-y;a.beginPath();a.moveTo(x,y);a.quadraticCurveTo(x+d*.55-e*w,y+e*.35+d*w,X,Y);a.quadraticCurveTo(x+d*.6+e*w*.5,y+e*.55-d*w*.5,x,y);a.fill()}
-function plate(k){let a=sheet(W+Math.ceil(2300*rates[k])+200),s=[.32,.52,.85,1.25][k],end=a.canvas.width;
-let wash=a.createLinearGradient(0,0,0,700);wash.addColorStop(0,'#111');wash.addColorStop(.36,'#111');wash.addColorStop(.7,'#1117');wash.addColorStop(1,'#1110');
-for(let b=W*.54+16*k;b<end+100;b+=s*(38+r()*91)){
-let cloud=a.createRadialGradient(b,75,0,b,75,205*s);cloud.addColorStop(0,'#111b');cloud.addColorStop(1,'#1110');a.fillStyle=cloud;a.fillRect(b-210*s,0,420*s,350);
+function plate(k){let a=sheet(W+Math.ceil(2300*rates[k])+200),s=[.42,.7,1][k],end=a.canvas.width;
+let wash=a.createLinearGradient(0,0,0,700);wash.addColorStop(0,'#111');wash.addColorStop(.27,'#111e');wash.addColorStop(.65,'#1116');wash.addColorStop(1,'#1110');
+if(!k)for(let j=0;j<2;j++){a.fillStyle='#1113';a.beginPath();for(let i=0;i<end;i+=4)a.lineTo(i,300+j*89+55*Math.sin(i/87+j)+21*Math.sin(i/31)+r()*7);a.lineTo(end,550);a.lineTo(0,550);a.fill()}
+for(let b=W*.58+12*k;b<end+100;b+=s*(42+r()*94)){
+let cloud=a.createRadialGradient(b,24,0,b,24,145*s);cloud.addColorStop(0,'#111a');cloud.addColorStop(1,'#1110');a.fillStyle=cloud;a.fillRect(b-145*s,0,290*s,180);
 for(let j=0;j<3+r()*4;j++){
-let x=b+r()*65*s,y=690+r()*90,t=(r()-.55)*.16,w=(3+r()*14)*s;
+let x=b+r()*74*s,y=680+r()*90,t=(r()-.5)*.12,w=(3+r()*10)*s;
 while(y>0){let h=(60+r()*100)*s,X=x+h*t,Y=y-h;
 a.fillStyle=`rgba(12,12,12,${.45+r()*.5})`;a.beginPath();a.moveTo(x,y);a.quadraticCurveTo(x+h*t*.5+2,y-h*.5,X,Y);a.lineTo(X+w*.93,Y-1);a.quadraticCurveTo(x+h*t*.5+w-1,y-h*.55,x+w,y);a.fill();
 line(a,x+w*.25,y-3,X+w*.25,Y+2,w*.12,'#fff3');for(let i=0;i<5;i++){let q=r(),m=x+q*h*t,n=y-q*h;line(a,m-1,n,m+9*t,n-9,r()*2,'#1115')}line(a,X-2*s,Y,X+w+2*s,Y-1,3*s);line(a,X,Y+2,X+w,Y+1,1,'#fff9');
-if(Y<330+r()*170&&r()<.63){let d=(r()-.5)*170*s,l=Y-r()*70*s;line(a,X,Y,X+d,l,1.4*s);for(let f=0;f<13;f++){let q=r(),m=X+d*q,n=Y+(l-Y)*q;a.fillStyle='#111d';blade(a,m,n,m+(r()-.5)*95*s,n+(r()-.32)*68*s,.13)}}
+if(Y<260+r()*170&&r()<.53){let d=(r()-.5)*170*s,l=Y-r()*70*s;line(a,X,Y,X+d,l,1.4*s);for(let f=0;f<10;f++){let q=r(),m=X+d*q,n=Y+(l-Y)*q;a.fillStyle='#111d';blade(a,m,n,m+(r()-.5)*69*s,n+(r()-.32)*47*s,.12)}}
 x=X;y=Y;w*=.97}
 }
-for(let j=0;j<55;j++){let x=b+(r()-.5)*135*s,y=r()*215+35*Math.sin(b/80);a.fillStyle='#1119';blade(a,x,y,x+(r()-.5)*170*s,y+r()*100*s,.25)}
+for(let j=0;j<105;j++){let x=b+(r()-.5)*119*s,y=r()*160+34*Math.sin(b/67);a.fillStyle='#1119';blade(a,x,y,x+(r()-.5)*81*s,y+r()*54*s,.16)}
 }
 a.globalCompositeOperation='destination-in';a.fillStyle=wash;a.fillRect(0,0,end,800);return a.canvas}
 function resize(){W=Math.ceil(innerWidth*800/innerHeight);C.width=W;C.height=800;seed=581;P=rates.map((_,i)=>plate(i));let a=sheet(W),v=a.createImageData(W,800);for(let i=0;i<v.data.length;i+=4)v.data[i+3]=r()*14;a.putImageData(v,0,0);for(let i=0;i<W*1.7;i++){let x=r()*W,y=r()*800;line(a,x,y,x+r()*7,y+r()*2,.5,'#2222')}G=a.canvas}
 onresize=resize;resize();
 let x=0,y=616,v=0,ground=true,dir=1,mode=0,safe=0,keys={},touch=navigator.maxTouchPoints>0,last=performance.now(),buffer=0,grace=0,walk=0,squash=0;
-let land=[[-2000,635,616],[700,985,588],[1050,1335,610],[1400,1685,573],[1750,3000,603]],leaves=[305,850,1200,1550,1900],got=new Set();
-function ui(){show('opening',!mode);show('caption',mode===1&&x>240);show('forest-entered',!safe);show('safe-landing',safe>0);show('message',mode>1);for(let id of ['fallen','return-to-ledge'])show(id,mode===2);for(let id of ['leaves-gathered','again'])show(id,mode===3);nav.hidden=!touch||mode!==1;foot.hidden=touch||mode!==1;$('objective-count').textContent=got.size+'/5';u.goalCollected=got.size}
+let land=[[-2000,650,616],...[594,615,588,605,580].map((z,i)=>[720+i*310,960+i*310,z])],got=new Set();
+function ui(){show('opening',!mode);show('caption',mode===1);show('gather-instruction',got.size!==1);show('first-leaf',got.size===1);show('message',mode>1);for(let id of ['mist-fall','return-to-ledge'])show(id,mode===2);for(let id of ['grove-complete','again'])show(id,mode===3);nav.hidden=!touch||mode!==1;foot.hidden=touch||mode!==1;$('objective-count').textContent=got.size+'/5';u.goalCollected=got.size}
 function start(){if(mode)return;mode=1;u.started=true;last=performance.now();ui()}
-function recover(){x=mode===3?0:580+safe*350;mode=1;y=land[safe][2];v=buffer=grace=walk=0;ground=true;keys={};dir=1;ui()}
+function recover(){x=mode===3?0:600+safe*310;mode=1;y=land[safe][2];v=buffer=grace=walk=0;ground=true;keys={};dir=1;last=performance.now();tick(last);ui()}
 $('return-to-ledge').onclick=recover;$('again').onclick=()=>{got.clear();safe=0;recover()};onclick=start;
-$('begin-walk').textContent=touch?'Tap to begin':'Press any key';
 function input(k,b){tick(performance.now());keys[k]=b;if(k==='Space'&&b&&mode===1)buffer=.14;ui()}
 onkeydown=e=>{if(e.repeat)return;touch=false;if(mode>1&&['Enter','Space'].includes(e.code)){e.preventDefault();$(mode===2?'return-to-ledge':'again').click();return}start();if(['Space','ArrowRight','ArrowLeft'].includes(e.code))e.preventDefault();input(e.code,true)};onkeyup=e=>input(e.code,false);onblur=()=>keys={};
-['walk-left','walk-right','leap'].forEach((id,i)=>{let b=$(id),k=['ArrowLeft','ArrowRight','Space'][i];b.onpointerdown=e=>{touch=true;b.setPointerCapture(e.pointerId);input(k,true)};b.onlostpointercapture=b.onpointerup=()=>input(k,false)});onpointerdown=e=>{if(e.pointerType==='touch'){touch=true;ui()}};
+['move-left','move-right','jump'].forEach((id,i)=>{let b=$(id),k=['ArrowLeft','ArrowRight','Space'][i];b.onpointerdown=e=>{touch=true;b.setPointerCapture(e.pointerId);input(k,true)};b.onlostpointercapture=b.onpointerup=()=>input(k,false)});onpointerdown=e=>{if(e.pointerType==='touch'){touch=true;ui()}};
 function tick(now){let dt=Math.min(.5,Math.max(0,(now-last)/1000));last=now;
-while(dt>0&&mode===1){let h=Math.min(dt,.01);dt-=h;let d=+(!!(keys.ArrowRight||keys.KeyD))-!!(keys.ArrowLeft||keys.KeyA);if(d)dir=d;let prev=x;x=Math.max(-40,Math.min(2150,x+d*200*h));if((prev>240)!=(x>240))ui();if(ground){walk+=d*h*19;grace=.1}
-if(buffer>0&&grace>0){v=-380;ground=false;buffer=grace=0}grace-=h;buffer-=h;squash=Math.max(0,squash-h);
-let old=y;v+=800*h;y+=v*h;ground=false;land.forEach(([a,b,z],i)=>{if(x>=a&&x<=b&&old<=z&&y>=z&&v>=0){if(v>100)squash=.12;ground=true;v=0;y=z;if(safe!==i){safe=i;ui()}}});
-leaves.forEach((l,i)=>{if(!got.has(i)&&Math.abs(x-l)<26&&Math.abs(y-land[i][2])<65){got.add(i);if(got.size===5)mode=3;ui()}});
-if(y>820){mode=2;ui()}}
+while(dt>0&&mode===1){let h=Math.min(dt,.01);dt-=h;let d=+(!!(keys.ArrowRight||keys.KeyD))-!!(keys.ArrowLeft||keys.KeyA);if(d)dir=d;x=Math.max(-40,Math.min(2150,x+d*200*h));if(ground){walk+=d*h*19;grace=.1}
+if(buffer>0&&grace>0){v=-345;ground=false;buffer=grace=0}grace-=h;buffer-=h;squash=Math.max(0,squash-h);
+let old=y;v+=800*h;y+=v*h;ground=false;land.forEach(([a,b,z],i)=>{if(x>=a&&x<=b&&old<=z&&y>=z&&v>=0){if(v>100)squash=.12;ground=true;v=0;y=z;safe=i}});
+land.forEach(([a,b,z],i)=>{if(i&&!got.has(i)&&Math.abs(x-a-47)<40&&Math.abs(y-z)<58){got.add(i);ui()}});
+if(got.size===5&&ground){mode=3;ui()}else if(y>820){mode=2;ui()}}
 u.playerX=x;u.playerY=y}
-function draw(now){tick(now);let F=W*.28;c.fillStyle='#fafafa';c.fillRect(0,0,W,800);P.forEach((p,i)=>{c.globalAlpha=[.22,.39,.73,.88][i];c.drawImage(p,-x*rates[i],0)});c.globalAlpha=1;
-let fog=c.createRadialGradient(F,y-25,10,F,y-25,95);fog.addColorStop(0,'#fffb');fog.addColorStop(1,'#fff0');c.fillStyle=fog;c.fillRect(F-95,y-120,190,190);
-c.save();c.translate(F-x,0);seed=908;
-land.forEach(([a,b,z],i)=>{let wash=c.createLinearGradient(0,z,0,z+46);wash.addColorStop(0,i?'#1119':'#1113');wash.addColorStop(1,'#1110');c.fillStyle=wash;c.fillRect(a,z,b-a,46);
-for(let j=a;j<b;j+=5){let w=Math.min(6,b-j);line(c,j,z+1,j+w,z+r()*2,i?4+r()*3:1+r()*2);let n=z+5+r()*18;line(c,j,n,Math.min(b,j+35*r()),n+r()*3,r()*3,'#1114');if(r()<.18)line(c,j,z+4,j-3,z+16+r()*32,r()*2,'#1114')}
-if(mode&&!got.has(i)){let l=leaves[i],m=z-32+Math.sin(now/500+i)*4;c.fillStyle='white';blade(c,l-8,m+11,l+10,m-13,.32);c.strokeStyle='#111';c.lineWidth=2;c.stroke();line(c,l-10,m+14,l+5,m-6,1.2)}});
-c.translate(x,y);c.scale(dir,1.08-squash);if(ground){c.fillStyle='#1115';c.beginPath();c.ellipse(0,0,14,2,0,0,7);c.fill()}
-let f=ground?Math.sin(walk)*7:5;c.fillStyle='#101010';line(c,-2,-12,-4-f,ground?0:-6,3);line(c,2,-12,4+f,ground?0:-2,3);blade(c,1,-26,-10,-6,.44);blade(c,0,-26,8,-7,.47);line(c,0,-24,0,-11,8);line(c,1,-22,7+f*.4,-14,3);blade(c,1,-25,-24,-21+Math.sin(now/240)*3,.12);c.beginPath();c.arc(3,-29,4.6,0,7);c.fill();blade(c,-6,-29,12,-30,.25);c.restore();c.drawImage(G,0,0);requestAnimationFrame(draw)}
+function draw(now){tick(now);let F=W*.28,D=Math.max(0,y-686),A=Math.min(1,Math.max(0,x/510));c.fillStyle='#fff';c.fillRect(0,0,W,800);let g=c.createLinearGradient(0,0,0,600);g.addColorStop(0,'#333');g.addColorStop(.42,'#bbb');g.addColorStop(1,'#eee');c.globalAlpha=A;c.fillStyle=g;c.fillRect(0,0,W,800);P.forEach((p,i)=>{c.globalAlpha=i?[0,.51,.82][i]:.12+A*.38;c.drawImage(p,-x*rates[i],0)});c.globalAlpha=1;$('hud').style.color=$('caption').style.color=A>.63?'white':'#111';
+c.save();c.translate(0,-D);let fog=c.createRadialGradient(F,y-25,10,F,y-25,95);fog.addColorStop(0,'#fffc');fog.addColorStop(1,'#fff0');c.fillStyle=fog;c.fillRect(F-95,y-120,190,190);c.translate(F-x,0);seed=908;
+land.forEach(([a,b,z],i)=>{c.fillStyle='#aaa';c.fillRect(a,z-9,b-a,15);for(let j=a;j<b;j+=4){let m=Math.min(b,j+5);line(c,j,z+5,m,z+4+r()*3,5+r()*4);line(c,j,z-8,m,z-8+r(),1,'#1118');line(c,j,z,j+2,z+8+r()*16,r()*2,'#1116');if((j-a)%24===0)line(c,j,z-9,j-4,z+4,1,'#1119');if(r()<.08)line(c,j,z-6,j+r()*7,z-r()*18,1,'#1119')}
+for(let j=b-12;j>a;j-=118){line(c,j,z+6,j-2,648,8,'#222c');line(c,j-2,z+7,j-4,648,2,'#fff4');line(c,j-15,649,j+15,648,2,'#1114')}
+if(mode&&i&&!got.has(i)){let l=a+47,m=z-32+Math.sin(now/500+i)*4;c.fillStyle='white';blade(c,l-8,m+11,l+10,m-13,.32);c.strokeStyle='#111';c.lineWidth=2;c.stroke();line(c,l-10,m+14,l+5,m-6,1.2)}});
+c.restore();c.save();c.translate(0,648-D);c.scale(1,-.45);c.globalAlpha=.19;c.drawImage(C,0,D-648);c.restore();seed=67;for(let i=0;i<W/6;i++){let j=r()*W,h=648-D+r()*290;line(c,j,h,j+r()*39,h,1,'#5552')}for(let i=0;i<W/30;i++){let j=(r()*W+now/90)%W,h=(r()*560+now/57)%560;c.fillStyle='#1115';blade(c,j,h,j+6,h+8,.21)}c.save();c.translate(F,y-D);c.scale(dir,1.08-squash);if(ground){c.fillStyle='#1115';c.beginPath();c.ellipse(0,0,14,2,0,0,7);c.fill()}
+let f=ground?Math.sin(walk)*7:6;c.fillStyle='#101010';for(let d of [-1,1]){let k=d*(4+f*.55),q=ground?Math.min(0,d*f*.6):-5+d*3;line(c,d,-13,k+2,-7,3);line(c,k+2,-7,d*(5+f),q,2.5);line(c,d,-23,d*9-f*.4,ground?-15:-31,2.5)}blade(c,1,-26,-13,-8,.34);blade(c,0,-26,7,-10,.36);line(c,0,-24,0,-11,7);blade(c,1,-25,-24,-21+Math.sin(now/240)*3,.12);c.beginPath();c.arc(3,-29,4.6,0,7);c.fill();blade(c,-6,-29,12,-30,.25);c.restore();c.drawImage(G,0,0);requestAnimationFrame(draw)}
 ui();draw(last);
 </script></html>

@@ -1,0 +1,2649 @@
+{
+  "work_order_id": "wo-gh-1",
+  "pipeline": "sdlc-default",
+  "title": "[Umbral] The brief through the full ANVIL line on Astra",
+  "kind": "feature",
+  "repair_counts": {
+    "intake": 0,
+    "spec-writer": 0,
+    "test-writer": 0,
+    "builder": 0
+  },
+  "steps": [
+    {
+      "station": "intake",
+      "status": "executed",
+      "detail": "Executed by command; outcome: accepted",
+      "duration_ms": 11547.728,
+      "cost": 0.08,
+      "artifacts": [
+        "runs/wo-gh-1/intake.output.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "/home/runner/work/_temp/operator-y19e1wvr/launcher"
+      },
+      "measured_tokens": 3068,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 459,
+        "output_tokens": 35,
+        "cached_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 494,
+        "input_tokens_includes_cache": true
+      },
+      "fixed_fee_cents": 8,
+      "attempts": [
+        {
+          "status": "completed",
+          "reason": null
+        }
+      ],
+      "usage_complete": false
+    },
+    {
+      "station": "spec-writer",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/spec-writer.output.md",
+      "duration_ms": 52538.422,
+      "cost": 0.2,
+      "artifacts": [
+        "runs/wo-gh-1/spec-writer.output.md",
+        "runs/wo-gh-1/craft.json"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "/home/runner/work/_temp/operator-y19e1wvr/launcher"
+      },
+      "measured_tokens": 6322,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 1675,
+        "output_tokens": 1738,
+        "cached_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 3413,
+        "input_tokens_includes_cache": true
+      },
+      "fixed_fee_cents": 20,
+      "attempts": [
+        {
+          "status": "completed",
+          "reason": null
+        }
+      ],
+      "usage_complete": false,
+      "craft_plan": {
+        "sources": {
+          "design/reference/umbral.jpg": {
+            "composition": {
+              "component": "atmosphere",
+              "observation": "The dark upper third averages about 100 brightness against roughly 210 below. A tiny figure and narrow landing occupy the lower quarter amid expansive pale fog.",
+              "implementation": "Translate the vertical contrast into a right-weighted bamboo wall for the opening. Place the figure near 28% width and 76% height, leaving the left field predominantly white. Extend the canopy overhead as play advances.",
+              "check": "Reject an opening dominated by evenly distributed trees, a centered oversized figure, or dark scenery filling the white approach."
+            },
+            "geometry": {
+              "component": "forest",
+              "observation": "Long vertical strokes vary in width, spacing and visibility. Overlapping foliage breaks the upper silhouettes, while distant stems dissolve toward the ground.",
+              "implementation": "Generate seeded, slightly leaning bamboo clumps with tapered internodes, irregular raised node rings, branching twigs and clustered lanceolate leaves. Vary density by depth and height.",
+              "check": "Reject parallel uniform poles, smooth uninterrupted trunks, repeated identical clumps or a canopy without individually readable leaf sprays."
+            },
+            "materials": {
+              "component": "ground",
+              "observation": "The landing has a dark broken lip, lighter internal strokes and soft ink bleeding beneath it. Surrounding paper remains visibly mottled rather than flat white.",
+              "implementation": "Build traversable ledges from layered dry-brush strokes over translucent washes. Add sparse broken fibers and a soft underside bloom while keeping the collision surface visually continuous.",
+              "check": "Reject crisp rectangular platforms, uniformly solid black fills, detached feet or texture that obscures landing edges."
+            },
+            "lighting": {
+              "component": "atmosphere",
+              "observation": "Measured contrast is 67.6. Dark canopy ink recedes through intermediate greys into luminous mist without an obvious directional light source. The measured palette has slight channel differences.",
+              "implementation": "Use luminance only, with equal RGB channels throughout. Separate near-black foreground ink, middle grey stems and pale distant washes using depth-dependent opacity and irregular vertical fog gradients.",
+              "check": "Reject any visible hue, uniformly dark depth planes, hard horizontal fog bands or a featureless white background inside the forest."
+            },
+            "technique": {
+              "component": "forest",
+              "observation": "Edge density of 0.1499 accompanies concentrated fine canopy marks, broken vertical ink trails and broad low-detail areas of mist.",
+              "implementation": "Cache seeded canvas brushwork in overlapping world-space tiles. Combine jittered stroke boundaries, translucent offset passes, granular omissions and a subtle full-frame paper grain.",
+              "check": "Reject mechanically sharp outlines, conspicuous tile seams, evenly distributed noise, shimmering regenerated strokes or photographic blur replacing brush detail."
+            }
+          }
+        },
+        "approaches": [
+          {
+            "name": "Layered ink scroll",
+            "tradeoff": "Seeded procedural bamboo and wash tiles require careful cache management but preserve intricate brushwork, stable paper texture and responsive traversal without external assets.",
+            "validation": "Inspect the opening, forest threshold, deepest platform and completion frame at desktop and portrait sizes. Verify tile continuity, monochrome pixels, distinct layer displacement, clean telemetry and a complete keyboard and touch playthrough.",
+            "scores": {
+              "fidelity": 5,
+              "performance": 5,
+              "maintainability": 4,
+              "delivery": 5
+            }
+          },
+          {
+            "name": "Live brush simulation",
+            "tradeoff": "Redrawing individual pressure-sensitive strokes and diffusion particles each frame permits organic variation but increases CPU cost, temporal instability and the risk of obscuring gameplay silhouettes.",
+            "validation": "Compare stationary frame stability, dense-canopy frame cost, jump responsiveness and landing readability against the cached approach on narrow and wide canvases.",
+            "scores": {
+              "fidelity": 4,
+              "performance": 2,
+              "maintainability": 3,
+              "delivery": 3
+            }
+          }
+        ],
+        "selected": "Layered ink scroll",
+        "components": {
+          "atmosphere": {
+            "observation": "The anchor creates distance through dark upper ink, pale suspended mist and vertical forms fading into paper. The right-weighted opening is a brief-driven adaptation.",
+            "implementation": "Render four independently scrolling planes at camera factors 0.16, 0.38, 0.70 and 1.12 around a world-locked gameplay plane. Increase canopy coverage progressively beyond the threshold. Cache irregular fog washes between planes and overlay restrained monochrome paper fibers across the frame.",
+            "check": "Reject scenery that translates as one sheet, foreground ink that persistently hides the player, flat empty forest interiors or fog that erases depth separation. Confirm four visibly moving depth planes.",
+            "criterion": "Ink wash and fog separate foreground, middle distance and background."
+          },
+          "figure": {
+            "observation": "The anchor's small dark traveler remains legible against the pale field through a distinct head, forward-leaning torso and separated legs. Clothing details are inferred from the brief.",
+            "implementation": "Draw an articulated ink silhouette approximately 4\u20135% of viewport height, with a bowed head, short flaring cloak, narrow limbs and trailing cloth. Animate opposing strides, jump tuck and landing compression. Preserve a pale local backdrop and a small contact stain beneath grounded feet.",
+            "check": "Reject a featureless dot, oversized hero, merged legs during the entire walk cycle, sliding feet, floating idle pose or disappearance against dense bamboo. Verify a real jump exceeding 10 world units and returning to standing height.",
+            "criterion": "Readable pose, limbs and clothing silhouette at game scale."
+          },
+          "forest": {
+            "observation": "The anchor's high canopy and descending vertical strokes establish scale. Explicit bamboo joints, clump structure and the immense right-hand wall are brief-driven requirements.",
+            "implementation": "Construct seeded groups of three to nine culms with varied lean, tapered segmented shafts, double node marks, broken dry edges and asymmetric branches. Layer broad canopy washes beneath hundreds of directional leaf strokes. Keep distant clumps pale and irregular, with darkest detail near the threshold and overhead. Cache bounded overlapping tiles in vanilla canvas.",
+            "check": "Reject generic woodland trunks, bare poles, evenly spaced stripes, repeated leaf stamps, visibly clipped crowns or a sparse opening wall. At gameplay scale, near culms must show both nodes and leaf-bearing branches.",
+            "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes."
+          },
+          "ground": {
+            "observation": "A thin high-contrast horizontal structure anchors the traveler above a lighter wash. Its upper edge reads more clearly than its underside.",
+            "implementation": "Use a continuous pale approach with an ink contact line, followed by staggered brush-painted stone shelves and bamboo footbridges inside the forest. Derive rendered lips and collision surfaces from the same geometry. Provide forgiving jump arcs, coyote time, buffered jumps and safe recovery below missed platforms. Place five collectible ink leaves along a reachable route.",
+            "check": "Reject invisible collision boundaries, impossible gaps, ambiguous landing lips or collectibles unreachable by normal movement. Confirm uninterrupted initial rightward travel exceeding 40 units in 2.5 seconds, reliable landing and completion by collecting all five leaves.",
+            "criterion": "Visible contact with traversable terrain and readable landing edges."
+          },
+          "interface": {
+            "observation": "The anchor uses small light marks over dark canopy and discreet circular illustrated controls near the lower edge. Exact objective text and start presentation are inferred from the brief.",
+            "implementation": "Set a restrained ink title, 'Frozen Umbral', in the white opening with 'Gather five fallen leaves' and a device-appropriate start hint. Show a hand-drawn leaf counter initialized to 0/5. Use arrow keys or A/D and Space to jump; on touch, show thumb-sized washed circles with illustrated direction and jump marks. Accept click, tap, key or window.__umbral.start(). Display a quiet completion inscription and replay action. Expose live started, playerX, playerY, layers, goalTotal, goalCollected and consoleErrors values from load.",
+            "check": "Reject oversized panels, illegible hints, touch targets overlapping terrain, keyboard-only instructions on touch devices or a missing objective before movement. Verify clean load with zero console errors, start by every supported method, persistent progress from 0/5 to 5/5 and an unmistakable completion state.",
+            "criterion": "Legible illustrated controls and localized hints appropriate for the input device."
+          }
+        }
+      },
+      "reference_profiles": {
+        "design/reference/umbral.jpg": {
+          "palette": [
+            "#abb2ad",
+            "#e3e4df",
+            "#3a4647",
+            "#d9dcd6",
+            "#e9eae5"
+          ],
+          "light_grid": [
+            99,
+            105,
+            97,
+            212,
+            211,
+            204,
+            209,
+            216,
+            207
+          ],
+          "contrast": 67.6,
+          "edge_density": 0.1499
+        }
+      }
+    },
+    {
+      "station": "test-writer",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/test-writer.output.md",
+      "duration_ms": 51604.627,
+      "cost": 0.4,
+      "artifacts": [
+        "runs/wo-gh-1/test-writer.output.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "/home/runner/work/_temp/operator-y19e1wvr/launcher"
+      },
+      "measured_tokens": 7977,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 3462,
+        "output_tokens": 4257,
+        "cached_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 7719,
+        "input_tokens_includes_cache": true
+      },
+      "fixed_fee_cents": 40,
+      "attempts": [
+        {
+          "status": "completed",
+          "reason": null
+        }
+      ],
+      "usage_complete": false,
+      "red_check": {
+        "commands": [
+          "npm --prefix tools/checks ci",
+          "node tools/checks/umbral_check.mjs"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "red": false
+      }
+    },
+    {
+      "station": "builder",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/builder.output.md",
+      "duration_ms": 60060.598,
+      "cost": 1.69,
+      "artifacts": [
+        "runs/wo-gh-1/builder.output.md",
+        "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/trace.json",
+        "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/overview.png",
+        "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed-pair.png",
+        "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure-pair.png",
+        "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery-pair.png",
+        "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete-pair.png",
+        "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed-pair.png",
+        "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure-pair.png",
+        "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery-pair.png",
+        "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete-pair.png",
+        "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/anchor-0-390x844-changed.png",
+        "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/anchor-0-1280x800-changed.png"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "/home/runner/work/_temp/operator-y19e1wvr/launcher"
+      },
+      "measured_tokens": 12734,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 8174,
+        "output_tokens": 3167,
+        "cached_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 11341,
+        "input_tokens_includes_cache": true
+      },
+      "fixed_fee_cents": 169,
+      "attempts": [
+        {
+          "status": "completed",
+          "reason": null
+        }
+      ],
+      "usage_complete": false,
+      "builder_iteration": {
+        "attempt": 1,
+        "limit": 2,
+        "changed_files": [
+          "index.html"
+        ],
+        "comparisons": [
+          "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/anchor-0-390x844-changed.png",
+          "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/anchor-0-1280x800-changed.png"
+        ],
+        "diagnostics": [
+          {
+            "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+            "anchor": "design/reference/umbral.jpg",
+            "grid_cell": 5,
+            "brightness_delta": -76,
+            "edge_density_delta": 0.0128,
+            "contrast_delta": 20.7
+          },
+          {
+            "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+            "anchor": "design/reference/umbral.jpg",
+            "grid_cell": 2,
+            "brightness_delta": -80,
+            "edge_density_delta": 0.0059,
+            "contrast_delta": 21.9
+          }
+        ],
+        "render": {
+          "trace": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/trace.json",
+          "frames": [
+            "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+            "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png"
+          ],
+          "references": [
+            "design/reference/umbral.jpg"
+          ],
+          "comparisons": [
+            "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/anchor-0-390x844-changed.png",
+            "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/anchor-0-1280x800-changed.png"
+          ],
+          "overview": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/overview.png",
+          "digest": "868292898a946aac3f4e1c724d9ba6feb3cf91da24b57852e732d8935fdee513",
+          "passed": true,
+          "remaining": [],
+          "diagnostics": [
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+              "anchor": "design/reference/umbral.jpg",
+              "grid_cell": 5,
+              "brightness_delta": -76,
+              "edge_density_delta": 0.0128,
+              "contrast_delta": 20.7
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+              "anchor": "design/reference/umbral.jpg",
+              "grid_cell": 2,
+              "brightness_delta": -80,
+              "edge_density_delta": 0.0059,
+              "contrast_delta": 21.9
+            }
+          ],
+          "checks": {
+            "1.composition": {
+              "source": "design/reference/umbral.jpg",
+              "component": "atmosphere",
+              "check": "Reject an opening dominated by evenly distributed trees, a centered oversized figure, or dark scenery filling the white approach."
+            },
+            "1.geometry": {
+              "source": "design/reference/umbral.jpg",
+              "component": "forest",
+              "check": "Reject parallel uniform poles, smooth uninterrupted trunks, repeated identical clumps or a canopy without individually readable leaf sprays."
+            },
+            "1.materials": {
+              "source": "design/reference/umbral.jpg",
+              "component": "ground",
+              "check": "Reject crisp rectangular platforms, uniformly solid black fills, detached feet or texture that obscures landing edges."
+            },
+            "1.lighting": {
+              "source": "design/reference/umbral.jpg",
+              "component": "atmosphere",
+              "check": "Reject any visible hue, uniformly dark depth planes, hard horizontal fog bands or a featureless white background inside the forest."
+            },
+            "1.technique": {
+              "source": "design/reference/umbral.jpg",
+              "component": "forest",
+              "check": "Reject mechanically sharp outlines, conspicuous tile seams, evenly distributed noise, shimmering regenerated strokes or photographic blur replacing brush detail."
+            },
+            "component/atmosphere": {
+              "component": "atmosphere",
+              "check": "Reject scenery that translates as one sheet, foreground ink that persistently hides the player, flat empty forest interiors or fog that erases depth separation. Confirm four visibly moving depth planes.",
+              "criterion": "Ink wash and fog separate foreground, middle distance and background."
+            },
+            "component/figure": {
+              "component": "figure",
+              "check": "Reject a featureless dot, oversized hero, merged legs during the entire walk cycle, sliding feet, floating idle pose or disappearance against dense bamboo. Verify a real jump exceeding 10 world units and returning to standing height.",
+              "criterion": "Readable pose, limbs and clothing silhouette at game scale."
+            },
+            "component/forest": {
+              "component": "forest",
+              "check": "Reject generic woodland trunks, bare poles, evenly spaced stripes, repeated leaf stamps, visibly clipped crowns or a sparse opening wall. At gameplay scale, near culms must show both nodes and leaf-bearing branches.",
+              "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes."
+            },
+            "component/ground": {
+              "component": "ground",
+              "check": "Reject invisible collision boundaries, impossible gaps, ambiguous landing lips or collectibles unreachable by normal movement. Confirm uninterrupted initial rightward travel exceeding 40 units in 2.5 seconds, reliable landing and completion by collecting all five leaves.",
+              "criterion": "Visible contact with traversable terrain and readable landing edges."
+            },
+            "component/interface": {
+              "component": "interface",
+              "check": "Reject oversized panels, illegible hints, touch targets overlapping terrain, keyboard-only instructions on touch devices or a missing objective before movement. Verify clean load with zero console errors, start by every supported method, persistent progress from 0/5 to 5/5 and an unmistakable completion state.",
+              "criterion": "Legible illustrated controls and localized hints appropriate for the input device."
+            }
+          },
+          "repairs": [
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+              "dimension": "composition and hierarchy",
+              "score": 5,
+              "target": 8,
+              "facet": "composition",
+              "feedback": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape.",
+              "fixes": [
+                {
+                  "component": "atmosphere",
+                  "check": "Reject an opening dominated by evenly distributed trees, a centered oversized figure, or dark scenery filling the white approach.",
+                  "implementation": "Translate the vertical contrast into a right-weighted bamboo wall for the opening. Place the figure near 28% width and 76% height, leaving the left field predominantly white. Extend the canopy overhead as play advances."
+                }
+              ],
+              "frames": [
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete.png"
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+              "dimension": "palette and contrast",
+              "score": 6,
+              "target": 8,
+              "facet": "lighting",
+              "feedback": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape.",
+              "fixes": [
+                {
+                  "component": "atmosphere",
+                  "check": "Reject any visible hue, uniformly dark depth planes, hard horizontal fog bands or a featureless white background inside the forest.",
+                  "implementation": "Use luminance only, with equal RGB channels throughout. Separate near-black foreground ink, middle grey stems and pale distant washes using depth-dependent opacity and irregular vertical fog gradients."
+                }
+              ],
+              "frames": [
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-entry.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete.png"
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+              "dimension": "texture",
+              "score": 6,
+              "target": 8,
+              "facet": "materials",
+              "feedback": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape.",
+              "fixes": [
+                {
+                  "component": "ground",
+                  "check": "Reject crisp rectangular platforms, uniformly solid black fills, detached feet or texture that obscures landing edges.",
+                  "implementation": "Build traversable ledges from layered dry-brush strokes over translucent washes. Add sparse broken fibers and a soft underside bloom while keeping the collision surface visually continuous."
+                }
+              ],
+              "frames": [
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-entry.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete.png"
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+              "dimension": "detail",
+              "score": 5,
+              "target": 8,
+              "facet": "geometry",
+              "feedback": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape.",
+              "fixes": [
+                {
+                  "component": "forest",
+                  "check": "Reject parallel uniform poles, smooth uninterrupted trunks, repeated identical clumps or a canopy without individually readable leaf sprays.",
+                  "implementation": "Generate seeded, slightly leaning bamboo clumps with tapered internodes, irregular raised node rings, branching twigs and clustered lanceolate leaves. Vary density by depth and height."
+                }
+              ],
+              "frames": [
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-entry.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete.png"
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+              "dimension": "lighting",
+              "score": 5,
+              "target": 8,
+              "facet": "lighting",
+              "feedback": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape.",
+              "fixes": [
+                {
+                  "component": "atmosphere",
+                  "check": "Reject any visible hue, uniformly dark depth planes, hard horizontal fog bands or a featureless white background inside the forest.",
+                  "implementation": "Use luminance only, with equal RGB channels throughout. Separate near-black foreground ink, middle grey stems and pale distant washes using depth-dependent opacity and irregular vertical fog gradients."
+                }
+              ],
+              "frames": [
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-entry.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete.png"
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+              "dimension": "visual consistency",
+              "score": 6,
+              "target": 8,
+              "facet": "technique",
+              "feedback": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape.",
+              "fixes": [
+                {
+                  "component": "forest",
+                  "check": "Reject mechanically sharp outlines, conspicuous tile seams, evenly distributed noise, shimmering regenerated strokes or photographic blur replacing brush detail.",
+                  "implementation": "Cache seeded canvas brushwork in overlapping world-space tiles. Combine jittered stroke boundaries, translucent offset passes, granular omissions and a subtle full-frame paper grain."
+                }
+              ],
+              "frames": [
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-entry.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete.png"
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+              "dimension": "responsive layout",
+              "score": 5,
+              "target": 8,
+              "facet": "geometry",
+              "feedback": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape.",
+              "fixes": [
+                {
+                  "component": "forest",
+                  "check": "Reject parallel uniform poles, smooth uninterrupted trunks, repeated identical clumps or a canopy without individually readable leaf sprays.",
+                  "implementation": "Generate seeded, slightly leaning bamboo clumps with tapered internodes, irregular raised node rings, branching twigs and clustered lanceolate leaves. Vary density by depth and height."
+                }
+              ],
+              "frames": [
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure.png",
+                "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete.png"
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+              "dimension": "component/atmosphere",
+              "score": 4,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "atmosphere",
+                  "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                  "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                  "observed": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                  "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+              "dimension": "component/figure",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "figure",
+                  "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                  "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                  "observed": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                  "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+              "dimension": "component/forest",
+              "score": 6,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "forest",
+                  "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                  "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                  "observed": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                  "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+              "dimension": "component/ground",
+              "score": 3,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "ground",
+                  "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                  "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                  "observed": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                  "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+              "dimension": "component/interface",
+              "score": 6,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "interface",
+                  "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                  "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                  "observed": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                  "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+              "dimension": "component/atmosphere",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "atmosphere",
+                  "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                  "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                  "observed": "Dense bamboo creates depth, but oversized canopy shadows and the rectangular pressed-button backing distract. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                  "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+              "dimension": "component/figure",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "figure",
+                  "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                  "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                  "observed": "Dense bamboo creates depth, but oversized canopy shadows and the rectangular pressed-button backing distract. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                  "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+              "dimension": "component/forest",
+              "score": 6,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "forest",
+                  "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                  "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                  "observed": "Dense bamboo creates depth, but oversized canopy shadows and the rectangular pressed-button backing distract. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                  "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+              "dimension": "component/ground",
+              "score": 3,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "ground",
+                  "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                  "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                  "observed": "Dense bamboo creates depth, but oversized canopy shadows and the rectangular pressed-button backing distract. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                  "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+              "dimension": "component/interface",
+              "score": 4,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "interface",
+                  "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                  "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                  "observed": "Dense bamboo creates depth, but oversized canopy shadows and the rectangular pressed-button backing distract. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                  "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure.png",
+              "dimension": "component/atmosphere",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "atmosphere",
+                  "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                  "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                  "observed": "Readable failure panel, though the falling figure is clipped and the isolated ledge lacks structural weight. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                  "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure.png",
+              "dimension": "component/figure",
+              "score": 3,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "figure",
+                  "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                  "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                  "observed": "Readable failure panel, though the falling figure is clipped and the isolated ledge lacks structural weight. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                  "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure.png",
+              "dimension": "component/forest",
+              "score": 6,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "forest",
+                  "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                  "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                  "observed": "Readable failure panel, though the falling figure is clipped and the isolated ledge lacks structural weight. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                  "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure.png",
+              "dimension": "component/ground",
+              "score": 4,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "ground",
+                  "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                  "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                  "observed": "Readable failure panel, though the falling figure is clipped and the isolated ledge lacks structural weight. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                  "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure.png",
+              "dimension": "component/interface",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "interface",
+                  "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                  "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                  "observed": "Readable failure panel, though the falling figure is clipped and the isolated ledge lacks structural weight. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                  "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery.png",
+              "dimension": "component/atmosphere",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "atmosphere",
+                  "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                  "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                  "observed": "Clear landing and collectible placement; repeated bamboo and sparse terrain weaken the restored scene. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                  "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery.png",
+              "dimension": "component/figure",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "figure",
+                  "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                  "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                  "observed": "Clear landing and collectible placement; repeated bamboo and sparse terrain weaken the restored scene. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                  "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery.png",
+              "dimension": "component/forest",
+              "score": 6,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "forest",
+                  "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                  "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                  "observed": "Clear landing and collectible placement; repeated bamboo and sparse terrain weaken the restored scene. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                  "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery.png",
+              "dimension": "component/ground",
+              "score": 4,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "ground",
+                  "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                  "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                  "observed": "Clear landing and collectible placement; repeated bamboo and sparse terrain weaken the restored scene. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                  "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery.png",
+              "dimension": "component/interface",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "interface",
+                  "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                  "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                  "observed": "Clear landing and collectible placement; repeated bamboo and sparse terrain weaken the restored scene. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                  "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete.png",
+              "dimension": "component/atmosphere",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "atmosphere",
+                  "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                  "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                  "observed": "Completion message reads clearly, but the glowing panel and featureless lower field flatten the composition. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                  "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete.png",
+              "dimension": "component/figure",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "figure",
+                  "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                  "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                  "observed": "Completion message reads clearly, but the glowing panel and featureless lower field flatten the composition. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                  "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete.png",
+              "dimension": "component/forest",
+              "score": 6,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "forest",
+                  "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                  "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                  "observed": "Completion message reads clearly, but the glowing panel and featureless lower field flatten the composition. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                  "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete.png",
+              "dimension": "component/ground",
+              "score": 3,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "ground",
+                  "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                  "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                  "observed": "Completion message reads clearly, but the glowing panel and featureless lower field flatten the composition. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                  "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete.png",
+              "dimension": "component/interface",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "interface",
+                  "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                  "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                  "observed": "Completion message reads clearly, but the glowing panel and featureless lower field flatten the composition. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                  "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-entry.png",
+              "dimension": "component/atmosphere",
+              "score": 4,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "atmosphere",
+                  "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                  "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                  "observed": "Strong title hierarchy and balanced forest entrance, with excessive empty white space and a threadlike starting platform. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                  "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-entry.png",
+              "dimension": "component/figure",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "figure",
+                  "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                  "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                  "observed": "Strong title hierarchy and balanced forest entrance, with excessive empty white space and a threadlike starting platform. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                  "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-entry.png",
+              "dimension": "component/forest",
+              "score": 7,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "forest",
+                  "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                  "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                  "observed": "Strong title hierarchy and balanced forest entrance, with excessive empty white space and a threadlike starting platform. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                  "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-entry.png",
+              "dimension": "component/ground",
+              "score": 3,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "ground",
+                  "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                  "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                  "observed": "Strong title hierarchy and balanced forest entrance, with excessive empty white space and a threadlike starting platform. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                  "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-entry.png",
+              "dimension": "component/interface",
+              "score": 6,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "interface",
+                  "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                  "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                  "observed": "Strong title hierarchy and balanced forest entrance, with excessive empty white space and a threadlike starting platform. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                  "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+              "dimension": "component/atmosphere",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "atmosphere",
+                  "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                  "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                  "observed": "Wide framing reveals a readable route, but the abrupt forest boundary and uniform platform washes feel unfinished. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                  "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+              "dimension": "component/figure",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "figure",
+                  "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                  "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                  "observed": "Wide framing reveals a readable route, but the abrupt forest boundary and uniform platform washes feel unfinished. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                  "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+              "dimension": "component/forest",
+              "score": 7,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "forest",
+                  "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                  "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                  "observed": "Wide framing reveals a readable route, but the abrupt forest boundary and uniform platform washes feel unfinished. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                  "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+              "dimension": "component/ground",
+              "score": 4,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "ground",
+                  "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                  "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                  "observed": "Wide framing reveals a readable route, but the abrupt forest boundary and uniform platform washes feel unfinished. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                  "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+              "dimension": "component/interface",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "interface",
+                  "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                  "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                  "observed": "Wide framing reveals a readable route, but the abrupt forest boundary and uniform platform washes feel unfinished. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                  "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure.png",
+              "dimension": "component/atmosphere",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "atmosphere",
+                  "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                  "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                  "observed": "Centered failure panel dominates appropriately, but the clipped figure and repetitive forest obscure the fall's context. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                  "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure.png",
+              "dimension": "component/figure",
+              "score": 3,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "figure",
+                  "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                  "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                  "observed": "Centered failure panel dominates appropriately, but the clipped figure and repetitive forest obscure the fall's context. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                  "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure.png",
+              "dimension": "component/forest",
+              "score": 6,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "forest",
+                  "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                  "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                  "observed": "Centered failure panel dominates appropriately, but the clipped figure and repetitive forest obscure the fall's context. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                  "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure.png",
+              "dimension": "component/ground",
+              "score": 4,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "ground",
+                  "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                  "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                  "observed": "Centered failure panel dominates appropriately, but the clipped figure and repetitive forest obscure the fall's context. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                  "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure.png",
+              "dimension": "component/interface",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "interface",
+                  "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                  "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                  "observed": "Centered failure panel dominates appropriately, but the clipped figure and repetitive forest obscure the fall's context. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                  "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery.png",
+              "dimension": "component/atmosphere",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "atmosphere",
+                  "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                  "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                  "observed": "Distinct gaps and visible stride communicate recovery, while identical ledge treatments and dense trunks limit depth. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                  "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery.png",
+              "dimension": "component/figure",
+              "score": 6,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "figure",
+                  "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                  "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                  "observed": "Distinct gaps and visible stride communicate recovery, while identical ledge treatments and dense trunks limit depth. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                  "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery.png",
+              "dimension": "component/forest",
+              "score": 6,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "forest",
+                  "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                  "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                  "observed": "Distinct gaps and visible stride communicate recovery, while identical ledge treatments and dense trunks limit depth. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                  "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery.png",
+              "dimension": "component/ground",
+              "score": 4,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "ground",
+                  "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                  "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                  "observed": "Distinct gaps and visible stride communicate recovery, while identical ledge treatments and dense trunks limit depth. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                  "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery.png",
+              "dimension": "component/interface",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "interface",
+                  "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                  "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                  "observed": "Distinct gaps and visible stride communicate recovery, while identical ledge treatments and dense trunks limit depth. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                  "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete.png",
+              "dimension": "component/atmosphere",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "atmosphere",
+                  "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                  "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                  "observed": "Centered result and full counter communicate success, but the suspended figure and ordinary final ledge lack resolution. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                  "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete.png",
+              "dimension": "component/figure",
+              "score": 4,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "figure",
+                  "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                  "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                  "observed": "Centered result and full counter communicate success, but the suspended figure and ordinary final ledge lack resolution. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                  "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete.png",
+              "dimension": "component/forest",
+              "score": 6,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "forest",
+                  "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                  "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                  "observed": "Centered result and full counter communicate success, but the suspended figure and ordinary final ledge lack resolution. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                  "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete.png",
+              "dimension": "component/ground",
+              "score": 3,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "ground",
+                  "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                  "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                  "observed": "Centered result and full counter communicate success, but the suspended figure and ordinary final ledge lack resolution. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                  "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                }
+              ]
+            },
+            {
+              "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete.png",
+              "dimension": "component/interface",
+              "score": 5,
+              "target": 8,
+              "fixes": [
+                {
+                  "component": "interface",
+                  "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                  "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                  "observed": "Centered result and full counter communicate success, but the suspended figure and ordinary final ledge lack resolution. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                  "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "interaction_gate": {
+        "passed": true,
+        "trace": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/trace.json",
+        "comparisons": [
+          "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed-pair.png",
+          "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure-pair.png",
+          "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery-pair.png",
+          "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete-pair.png",
+          "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed-pair.png",
+          "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure-pair.png",
+          "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery-pair.png",
+          "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete-pair.png"
+        ],
+        "digest": "868292898a946aac3f4e1c724d9ba6feb3cf91da24b57852e732d8935fdee513"
+      }
+    },
+    {
+      "station": "builder",
+      "status": "failed",
+      "detail": "Executor failed: command executor exited 1: Traceback (most recent call last):\n  File \"/home/runner/work/_temp/operator-y19e1wvr/launcher\", line 806, in <module>\n    main()\n  File \"/home/runner/work/_temp/operator-y19e1wvr/launcher\", line 763, in main\n    task, previous, inspection = builder_input(tree, text)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/_temp/operator-y19e1wvr/launcher\", line 590, in builder_input\n    raw = file_builder.request(model=\"openai/gpt-6.3-astra\", target=\"index.html\", task",
+      "duration_ms": 396.044,
+      "cost": 1.69,
+      "artifacts": [
+        "runs/wo-gh-1/builder.packet.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "/home/runner/work/_temp/operator-y19e1wvr/launcher"
+      },
+      "measured_tokens": 40298,
+      "budget": 48000,
+      "budget_action": "sent",
+      "fixed_fee_cents": 169
+    },
+    {
+      "station": "checks-gate",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-spec",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-security",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-tests",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-architecture",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-design",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-ux",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "approver",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "triage-human",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "deployer",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "observer",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    }
+  ],
+  "verdict": "gate_failed",
+  "human_required": false,
+  "max_loopbacks": 2,
+  "loopbacks": 0,
+  "deployment_status": null,
+  "verify_results": [],
+  "risk_hints": [],
+  "decision": {
+    "approver": {
+      "reviews_counted": [],
+      "reviews_expected": [
+        "reviewer-spec",
+        "reviewer-tests",
+        "reviewer-design",
+        "reviewer-ux"
+      ],
+      "rule": "The run ended (checks_stopped) before the approver step, so no reviews were aggregated into a verdict.",
+      "reliability": {
+        "required": 4,
+        "completed": 0,
+        "completion_rate": 0.0,
+        "dispatches": 0,
+        "corrections": 0,
+        "correction_rate": null,
+        "recovered": 0,
+        "recovery_rate": null
+      }
+    },
+    "human_gate": {
+      "required": false,
+      "rule": "No approver verdict was produced by this pipeline and no risk hints matched (scanned: auth, payments, data-deletion, production-deploy, secrets, publishing), so no human is required.",
+      "hints_matched": []
+    }
+  },
+  "warnings": [
+    "TDD red check: the project checks passed before the builder ran, so the new tests did not fail first. reviewer-tests is told to verify that the tests exercise the new behavior."
+  ],
+  "astra_measured_tokens_total": 53032,
+  "base_ref": "0cbf4f505490779a1e98877005b57132cb04aa8e",
+  "evidence": [
+    {
+      "type": "screenshot",
+      "breakpoint": "390x844",
+      "path": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/screenshot-390x844.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "type": "screenshot",
+      "breakpoint": "1280x800",
+      "path": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/screenshot-1280x800.png",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "cost": {
+    "total": 4.06,
+    "measured_steps": 5,
+    "unmeasured_steps": 0,
+    "stations": {
+      "intake": {
+        "partition": 50000,
+        "consumed": null,
+        "amount": 0.08,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "spec-writer": {
+        "partition": 125000,
+        "consumed": null,
+        "amount": 0.2,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "test-writer": {
+        "partition": 244000,
+        "consumed": null,
+        "amount": 0.4,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "builder": {
+        "partition": 676000,
+        "consumed": null,
+        "amount": 3.38,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-spec": {
+        "partition": 100000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-security": {
+        "partition": 100000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-tests": {
+        "partition": 120000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-architecture": {
+        "partition": 100000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-design": {
+        "partition": 140000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-ux": {
+        "partition": 140000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "approver": {
+        "partition": 1250,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "triage-human": {
+        "partition": 1250,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "deployer": {
+        "partition": 1250,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "observer": {
+        "partition": 1250,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      }
+    }
+  },
+  "practices": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [],
+      "test-writer": [],
+      "builder": [],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [],
+      "reviewer-tests": [],
+      "reviewer-architecture": [],
+      "reviewer-design": [],
+      "reviewer-ux": [],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "excluded_topics": [],
+    "active_count": 0
+  },
+  "skills": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [
+        "architecture-fundamentals",
+        "environment-art",
+        "game-design-feel",
+        "interaction-continuity",
+        "spec-writing"
+      ],
+      "test-writer": [
+        "game-engineering",
+        "interaction-continuity",
+        "motion-timing",
+        "test-design"
+      ],
+      "builder": [
+        "architecture-fundamentals",
+        "environment-art",
+        "game-design-feel",
+        "game-engineering",
+        "image-to-code",
+        "implementation-craft",
+        "interaction-continuity",
+        "motion-timing",
+        "security-baseline"
+      ],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [
+        "security-baseline"
+      ],
+      "reviewer-tests": [
+        "interaction-continuity",
+        "test-design"
+      ],
+      "reviewer-architecture": [
+        "architecture-fundamentals"
+      ],
+      "reviewer-design": [
+        "environment-art",
+        "image-to-code",
+        "interaction-continuity",
+        "motion-timing"
+      ],
+      "reviewer-ux": [
+        "interaction-continuity"
+      ],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "disabled": [],
+    "catalog_count": 24,
+    "signals": {
+      "surfaces": [
+        "ui"
+      ],
+      "product_types": [
+        "game"
+      ],
+      "kinds": [
+        "feature"
+      ]
+    }
+  },
+  "token_usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_input_tokens": null,
+    "cache_creation_input_tokens": null,
+    "reasoning_tokens": null,
+    "total_tokens": null,
+    "measured_calls": 0,
+    "unmeasured_calls": 5,
+    "calls": 5,
+    "retries": 0,
+    "complete": false,
+    "by_station": {
+      "intake": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "spec-writer": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "test-writer": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "builder": {
+        "calls": 2,
+        "measured_calls": 0,
+        "total_tokens": null
+      }
+    },
+    "by_model": {
+      "unreported": {
+        "calls": 5,
+        "measured_calls": 0,
+        "total_tokens": null
+      }
+    }
+  },
+  "efficiency": {
+    "limits": {
+      "cache_read_weight": 1,
+      "carry_passed_reviews": true,
+      "max_agent_calls": 32,
+      "max_packet_tokens": 48000,
+      "max_run_tokens": 2000000,
+      "max_runtime_turns": 100,
+      "require_usage": false,
+      "station_budgets": {
+        "approver": 1250,
+        "builder": 676000,
+        "deployer": 1250,
+        "intake": 50000,
+        "observer": 1250,
+        "reviewer-architecture": 100000,
+        "reviewer-design": 140000,
+        "reviewer-security": 100000,
+        "reviewer-spec": 100000,
+        "reviewer-tests": 120000,
+        "reviewer-ux": 140000,
+        "spec-writer": 125000,
+        "test-writer": 244000,
+        "triage-human": 1250,
+        "visual_judge": 200000
+      },
+      "tool_output_tokens": 2000
+    },
+    "stopped": false
+  },
+  "run_id": "6794f69e84664db99487fa96721394d2",
+  "built_at": "2026-12-30T14:56:44.679520+00:00",
+  "delivery_state": "unverified",
+  "outcome": {
+    "practice_review": {},
+    "release_controlled": true,
+    "policy_digest": "ff9a94d4faed81418d113e9c92b8b4f2cbfd0f18ba817f6399a44e9743356cd8",
+    "metered": false,
+    "domain": "visual",
+    "anchor": "Umbral forest, 390 \u00d7 844",
+    "examples": [
+      {
+        "expected": "playable\n",
+        "input": "start"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "observations": [
+          {
+            "actual": "playable\n",
+            "match": true
+          },
+          {
+            "visual": {
+              "states": [
+                {
+                  "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-entry.png",
+                  "mean_channel_error": [
+                    54.54,
+                    54.57,
+                    55.73
+                  ],
+                  "scores": {
+                    "composition and hierarchy": 7,
+                    "palette and contrast": 6,
+                    "texture": 6,
+                    "detail": 5,
+                    "lighting": 5,
+                    "visual consistency": 7,
+                    "responsive layout": 7,
+                    "component/atmosphere": 4,
+                    "component/figure": 5,
+                    "component/forest": 6,
+                    "component/ground": 3,
+                    "component/interface": 6
+                  },
+                  "feedback": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape.",
+                  "passed": false,
+                  "components": {
+                    "atmosphere": {
+                      "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                      "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                      "observed": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                      "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                    },
+                    "figure": {
+                      "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                      "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                      "observed": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                      "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                    },
+                    "forest": {
+                      "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                      "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                      "observed": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                      "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                    },
+                    "ground": {
+                      "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                      "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                      "observed": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                      "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                    },
+                    "interface": {
+                      "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                      "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                      "observed": "Elegant title space, but the forest forms a heavy right-hand mass above a nearly blank landscape. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                      "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                    }
+                  },
+                  "id": "390x844/entry",
+                  "regressions": {}
+                },
+                {
+                  "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed.png",
+                  "mean_channel_error": [
+                    59.53,
+                    62.68,
+                    61.67
+                  ],
+                  "scores": {
+                    "composition and hierarchy": 6,
+                    "palette and contrast": 6,
+                    "texture": 6,
+                    "detail": 5,
+                    "lighting": 5,
+                    "visual consistency": 6,
+                    "responsive layout": 6,
+                    "component/atmosphere": 5,
+                    "component/figure": 5,
+                    "component/forest": 6,
+                    "component/ground": 3,
+                    "component/interface": 4
+                  },
+                  "feedback": "Dense bamboo creates depth, but oversized canopy shadows and the rectangular pressed-button backing distract.",
+                  "passed": false,
+                  "components": {
+                    "atmosphere": {
+                      "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                      "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                      "observed": "Dense bamboo creates depth, but oversized canopy shadows and the rectangular pressed-button backing distract. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                      "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                    },
+                    "figure": {
+                      "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                      "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                      "observed": "Dense bamboo creates depth, but oversized canopy shadows and the rectangular pressed-button backing distract. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                      "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                    },
+                    "forest": {
+                      "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                      "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                      "observed": "Dense bamboo creates depth, but oversized canopy shadows and the rectangular pressed-button backing distract. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                      "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                    },
+                    "ground": {
+                      "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                      "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                      "observed": "Dense bamboo creates depth, but oversized canopy shadows and the rectangular pressed-button backing distract. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                      "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                    },
+                    "interface": {
+                      "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                      "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                      "observed": "Dense bamboo creates depth, but oversized canopy shadows and the rectangular pressed-button backing distract. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                      "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                    }
+                  },
+                  "id": "390x844/changed",
+                  "regressions": {}
+                },
+                {
+                  "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure.png",
+                  "mean_channel_error": [
+                    51.64,
+                    54.77,
+                    54.31
+                  ],
+                  "scores": {
+                    "composition and hierarchy": 5,
+                    "palette and contrast": 6,
+                    "texture": 6,
+                    "detail": 5,
+                    "lighting": 5,
+                    "visual consistency": 6,
+                    "responsive layout": 5,
+                    "component/atmosphere": 5,
+                    "component/figure": 3,
+                    "component/forest": 6,
+                    "component/ground": 4,
+                    "component/interface": 5
+                  },
+                  "feedback": "Readable failure panel, though the falling figure is clipped and the isolated ledge lacks structural weight.",
+                  "passed": false,
+                  "components": {
+                    "atmosphere": {
+                      "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                      "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                      "observed": "Readable failure panel, though the falling figure is clipped and the isolated ledge lacks structural weight. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                      "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                    },
+                    "figure": {
+                      "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                      "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                      "observed": "Readable failure panel, though the falling figure is clipped and the isolated ledge lacks structural weight. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                      "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                    },
+                    "forest": {
+                      "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                      "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                      "observed": "Readable failure panel, though the falling figure is clipped and the isolated ledge lacks structural weight. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                      "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                    },
+                    "ground": {
+                      "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                      "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                      "observed": "Readable failure panel, though the falling figure is clipped and the isolated ledge lacks structural weight. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                      "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                    },
+                    "interface": {
+                      "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                      "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                      "observed": "Readable failure panel, though the falling figure is clipped and the isolated ledge lacks structural weight. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                      "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                    }
+                  },
+                  "id": "390x844/failure",
+                  "regressions": {}
+                },
+                {
+                  "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery.png",
+                  "mean_channel_error": [
+                    61.96,
+                    65.34,
+                    64.29
+                  ],
+                  "scores": {
+                    "composition and hierarchy": 6,
+                    "palette and contrast": 6,
+                    "texture": 6,
+                    "detail": 5,
+                    "lighting": 5,
+                    "visual consistency": 7,
+                    "responsive layout": 7,
+                    "component/atmosphere": 5,
+                    "component/figure": 5,
+                    "component/forest": 6,
+                    "component/ground": 4,
+                    "component/interface": 5
+                  },
+                  "feedback": "Clear landing and collectible placement; repeated bamboo and sparse terrain weaken the restored scene.",
+                  "passed": false,
+                  "components": {
+                    "atmosphere": {
+                      "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                      "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                      "observed": "Clear landing and collectible placement; repeated bamboo and sparse terrain weaken the restored scene. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                      "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                    },
+                    "figure": {
+                      "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                      "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                      "observed": "Clear landing and collectible placement; repeated bamboo and sparse terrain weaken the restored scene. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                      "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                    },
+                    "forest": {
+                      "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                      "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                      "observed": "Clear landing and collectible placement; repeated bamboo and sparse terrain weaken the restored scene. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                      "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                    },
+                    "ground": {
+                      "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                      "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                      "observed": "Clear landing and collectible placement; repeated bamboo and sparse terrain weaken the restored scene. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                      "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                    },
+                    "interface": {
+                      "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                      "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                      "observed": "Clear landing and collectible placement; repeated bamboo and sparse terrain weaken the restored scene. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                      "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                    }
+                  },
+                  "id": "390x844/recovery",
+                  "regressions": {}
+                },
+                {
+                  "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete.png",
+                  "mean_channel_error": [
+                    50.78,
+                    53.81,
+                    53.62
+                  ],
+                  "scores": {
+                    "composition and hierarchy": 6,
+                    "palette and contrast": 6,
+                    "texture": 6,
+                    "detail": 5,
+                    "lighting": 5,
+                    "visual consistency": 7,
+                    "responsive layout": 7,
+                    "component/atmosphere": 5,
+                    "component/figure": 5,
+                    "component/forest": 6,
+                    "component/ground": 3,
+                    "component/interface": 5
+                  },
+                  "feedback": "Completion message reads clearly, but the glowing panel and featureless lower field flatten the composition.",
+                  "passed": false,
+                  "components": {
+                    "atmosphere": {
+                      "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                      "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                      "observed": "Completion message reads clearly, but the glowing panel and featureless lower field flatten the composition. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                      "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                    },
+                    "figure": {
+                      "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                      "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                      "observed": "Completion message reads clearly, but the glowing panel and featureless lower field flatten the composition. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                      "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                    },
+                    "forest": {
+                      "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                      "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                      "observed": "Completion message reads clearly, but the glowing panel and featureless lower field flatten the composition. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                      "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                    },
+                    "ground": {
+                      "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                      "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                      "observed": "Completion message reads clearly, but the glowing panel and featureless lower field flatten the composition. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                      "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                    },
+                    "interface": {
+                      "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                      "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                      "observed": "Completion message reads clearly, but the glowing panel and featureless lower field flatten the composition. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                      "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                    }
+                  },
+                  "id": "390x844/complete",
+                  "regressions": {}
+                },
+                {
+                  "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-entry.png",
+                  "mean_channel_error": [
+                    63.17,
+                    62.44,
+                    63.88
+                  ],
+                  "scores": {
+                    "composition and hierarchy": 8,
+                    "palette and contrast": 6,
+                    "texture": 6,
+                    "detail": 6,
+                    "lighting": 5,
+                    "visual consistency": 7,
+                    "responsive layout": 8,
+                    "component/atmosphere": 4,
+                    "component/figure": 5,
+                    "component/forest": 7,
+                    "component/ground": 3,
+                    "component/interface": 6
+                  },
+                  "feedback": "Strong title hierarchy and balanced forest entrance, with excessive empty white space and a threadlike starting platform.",
+                  "passed": false,
+                  "components": {
+                    "atmosphere": {
+                      "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                      "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                      "observed": "Strong title hierarchy and balanced forest entrance, with excessive empty white space and a threadlike starting platform. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                      "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                    },
+                    "figure": {
+                      "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                      "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                      "observed": "Strong title hierarchy and balanced forest entrance, with excessive empty white space and a threadlike starting platform. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                      "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                    },
+                    "forest": {
+                      "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                      "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                      "observed": "Strong title hierarchy and balanced forest entrance, with excessive empty white space and a threadlike starting platform. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                      "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                    },
+                    "ground": {
+                      "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                      "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                      "observed": "Strong title hierarchy and balanced forest entrance, with excessive empty white space and a threadlike starting platform. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                      "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                    },
+                    "interface": {
+                      "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                      "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                      "observed": "Strong title hierarchy and balanced forest entrance, with excessive empty white space and a threadlike starting platform. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                      "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                    }
+                  },
+                  "id": "1280x800/entry",
+                  "regressions": {}
+                },
+                {
+                  "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed.png",
+                  "mean_channel_error": [
+                    58.36,
+                    60.07,
+                    60.16
+                  ],
+                  "scores": {
+                    "composition and hierarchy": 7,
+                    "palette and contrast": 6,
+                    "texture": 6,
+                    "detail": 6,
+                    "lighting": 5,
+                    "visual consistency": 7,
+                    "responsive layout": 7,
+                    "component/atmosphere": 5,
+                    "component/figure": 5,
+                    "component/forest": 7,
+                    "component/ground": 4,
+                    "component/interface": 5
+                  },
+                  "feedback": "Wide framing reveals a readable route, but the abrupt forest boundary and uniform platform washes feel unfinished.",
+                  "passed": false,
+                  "components": {
+                    "atmosphere": {
+                      "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                      "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                      "observed": "Wide framing reveals a readable route, but the abrupt forest boundary and uniform platform washes feel unfinished. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                      "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                    },
+                    "figure": {
+                      "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                      "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                      "observed": "Wide framing reveals a readable route, but the abrupt forest boundary and uniform platform washes feel unfinished. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                      "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                    },
+                    "forest": {
+                      "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                      "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                      "observed": "Wide framing reveals a readable route, but the abrupt forest boundary and uniform platform washes feel unfinished. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                      "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                    },
+                    "ground": {
+                      "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                      "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                      "observed": "Wide framing reveals a readable route, but the abrupt forest boundary and uniform platform washes feel unfinished. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                      "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                    },
+                    "interface": {
+                      "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                      "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                      "observed": "Wide framing reveals a readable route, but the abrupt forest boundary and uniform platform washes feel unfinished. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                      "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                    }
+                  },
+                  "id": "1280x800/changed",
+                  "regressions": {}
+                },
+                {
+                  "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure.png",
+                  "mean_channel_error": [
+                    55.06,
+                    58.23,
+                    57.73
+                  ],
+                  "scores": {
+                    "composition and hierarchy": 6,
+                    "palette and contrast": 6,
+                    "texture": 6,
+                    "detail": 5,
+                    "lighting": 5,
+                    "visual consistency": 6,
+                    "responsive layout": 6,
+                    "component/atmosphere": 5,
+                    "component/figure": 3,
+                    "component/forest": 6,
+                    "component/ground": 4,
+                    "component/interface": 5
+                  },
+                  "feedback": "Centered failure panel dominates appropriately, but the clipped figure and repetitive forest obscure the fall's context.",
+                  "passed": false,
+                  "components": {
+                    "atmosphere": {
+                      "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                      "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                      "observed": "Centered failure panel dominates appropriately, but the clipped figure and repetitive forest obscure the fall's context. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                      "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                    },
+                    "figure": {
+                      "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                      "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                      "observed": "Centered failure panel dominates appropriately, but the clipped figure and repetitive forest obscure the fall's context. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                      "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                    },
+                    "forest": {
+                      "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                      "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                      "observed": "Centered failure panel dominates appropriately, but the clipped figure and repetitive forest obscure the fall's context. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                      "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                    },
+                    "ground": {
+                      "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                      "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                      "observed": "Centered failure panel dominates appropriately, but the clipped figure and repetitive forest obscure the fall's context. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                      "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                    },
+                    "interface": {
+                      "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                      "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                      "observed": "Centered failure panel dominates appropriately, but the clipped figure and repetitive forest obscure the fall's context. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                      "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                    }
+                  },
+                  "id": "1280x800/failure",
+                  "regressions": {}
+                },
+                {
+                  "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery.png",
+                  "mean_channel_error": [
+                    59.61,
+                    63.0,
+                    62.07
+                  ],
+                  "scores": {
+                    "composition and hierarchy": 7,
+                    "palette and contrast": 6,
+                    "texture": 6,
+                    "detail": 6,
+                    "lighting": 5,
+                    "visual consistency": 7,
+                    "responsive layout": 8,
+                    "component/atmosphere": 5,
+                    "component/figure": 6,
+                    "component/forest": 6,
+                    "component/ground": 4,
+                    "component/interface": 5
+                  },
+                  "feedback": "Distinct gaps and visible stride communicate recovery, while identical ledge treatments and dense trunks limit depth.",
+                  "passed": false,
+                  "components": {
+                    "atmosphere": {
+                      "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                      "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                      "observed": "Distinct gaps and visible stride communicate recovery, while identical ledge treatments and dense trunks limit depth. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                      "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                    },
+                    "figure": {
+                      "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                      "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                      "observed": "Distinct gaps and visible stride communicate recovery, while identical ledge treatments and dense trunks limit depth. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                      "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                    },
+                    "forest": {
+                      "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                      "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                      "observed": "Distinct gaps and visible stride communicate recovery, while identical ledge treatments and dense trunks limit depth. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                      "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                    },
+                    "ground": {
+                      "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                      "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                      "observed": "Distinct gaps and visible stride communicate recovery, while identical ledge treatments and dense trunks limit depth. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                      "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                    },
+                    "interface": {
+                      "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                      "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                      "observed": "Distinct gaps and visible stride communicate recovery, while identical ledge treatments and dense trunks limit depth. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                      "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                    }
+                  },
+                  "id": "1280x800/recovery",
+                  "regressions": {}
+                },
+                {
+                  "frame": "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete.png",
+                  "mean_channel_error": [
+                    54.69,
+                    58.15,
+                    57.56
+                  ],
+                  "scores": {
+                    "composition and hierarchy": 6,
+                    "palette and contrast": 6,
+                    "texture": 6,
+                    "detail": 5,
+                    "lighting": 5,
+                    "visual consistency": 6,
+                    "responsive layout": 7,
+                    "component/atmosphere": 5,
+                    "component/figure": 4,
+                    "component/forest": 6,
+                    "component/ground": 3,
+                    "component/interface": 5
+                  },
+                  "feedback": "Centered result and full counter communicate success, but the suspended figure and ordinary final ledge lack resolution.",
+                  "passed": false,
+                  "components": {
+                    "atmosphere": {
+                      "criterion": "Ink wash and fog separate foreground, middle distance and background.",
+                      "anchor": "Muted blue-black ink, luminous layered fog, distant mountain silhouettes and drifting flecks.",
+                      "observed": "Centered result and full counter communicate success, but the suspended figure and ordinary final ledge lack resolution. / Paper grain and fading trunks partially match, but neutral grayscale, opaque canopy and blank lower fields persist across phases.",
+                      "correction": "Introduce cool ink washes, overlapping mountain and mist bands, scattered airborne leaves and subtle reflected light below terrain."
+                    },
+                    "figure": {
+                      "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
+                      "anchor": "Small crouched traveler with articulated limbs, swept clothing and a distinctive trailing silhouette.",
+                      "observed": "Centered result and full counter communicate success, but the suspended figure and ordinary final ledge lack resolution. / Hat and scarf establish identity, but solid simplified limbs lose articulation; failure clips the body and desktop completion freezes it airborne.",
+                      "correction": "Separate limbs through negative space, articulate clothing folds and motion, and frame the full fall or settled completion pose."
+                    },
+                    "forest": {
+                      "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
+                      "anchor": "Irregular segmented bamboo clumps, fine hanging foliage and clearly separated depth planes.",
+                      "observed": "Centered result and full counter communicate success, but the suspended figure and ordinary final ledge lack resolution. / Segmented stalks and overlapping leaves are convincing, especially at desktop entry, but repeated spacing and oversized dark foliage merge into a ceiling.",
+                      "correction": "Preserve stalk joints while varying clump density, branch scale, canopy openings and atmospheric opacity by distance."
+                    },
+                    "ground": {
+                      "criterion": "Visible contact with traversable terrain and readable landing edges.",
+                      "anchor": "Detailed plank bridge with perspective seams, ragged undersides, supports and broken water reflections.",
+                      "observed": "Centered result and full counter communicate success, but the suspended figure and ordinary final ledge lack resolution. / Gaps remain readable during traversal and recovery, but flat black strips and repeated fading hatch marks replace constructed terrain.",
+                      "correction": "Build individual weathered planks, uneven landing lips, exposed supports and rippled reflections; reinforce foot contact."
+                    },
+                    "interface": {
+                      "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
+                      "anchor": "Fine illustrated HUD symbols, restrained outlined touch controls and a localized device-specific jump hint.",
+                      "observed": "Centered result and full counter communicate success, but the suspended figure and ordinary final ledge lack resolution. / Leaf counter and phase messages are legible, but generic white panels, plain glyphs, English-only hints and the pressed-state rectangle depart from the illustrated treatment.",
+                      "correction": "Use consistent hand-drawn icon strokes, transparent circular controls with clipped pressed states, localized action hints and keyboard-specific desktop prompts."
+                    }
+                  },
+                  "id": "1280x800/complete",
+                  "regressions": {}
+                }
+              ],
+              "passed": false
+            },
+            "match": false
+          }
+        ],
+        "builder_report": "Updated index.html for S1\u2013S6: monochrome layered bamboo, keyboard and touch traversal, jumping, a five-leaf HUD, ravine failure, checkpoint recovery and replay. The page exposes window.__umbral. I reviewed the supplied source and traced the journey timing against the proposed terrain. No browser, repository shell or project check command was available here, so I did not run checks, measure the final byte count, inspect rendered frames or verify the desktop and touch journeys. No runtime results or visual comparison are claimed.",
+        "excellence": "pending",
+        "holdouts": "pending"
+      }
+    ],
+    "order_spent_cents": {
+      "builder": 338,
+      "intake": 8,
+      "spec-writer": 20,
+      "test-writer": 40,
+      "visual_judge": 25
+    },
+    "station_cents": {
+      "builder": 338,
+      "intake": 25,
+      "reviewer-architecture": 50,
+      "reviewer-design": 70,
+      "reviewer-security": 50,
+      "reviewer-spec": 50,
+      "reviewer-tests": 60,
+      "reviewer-ux": 70,
+      "spec-writer": 62,
+      "test-writer": 122,
+      "visual_judge": 100
+    },
+    "attempt_limit": 2,
+    "cap_cents": 1000,
+    "passed": false
+  },
+  "checkpoint": {
+    "last_completed_station": "builder",
+    "elapsed_ms": 264012.262,
+    "usage_so_far": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "measured_calls": 0,
+      "unmeasured_calls": 5,
+      "calls": 5,
+      "retries": 0,
+      "complete": false,
+      "by_station": {
+        "intake": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        },
+        "spec-writer": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        },
+        "test-writer": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        },
+        "builder": {
+          "calls": 2,
+          "measured_calls": 0,
+          "total_tokens": null
+        }
+      },
+      "by_model": {
+        "unreported": {
+          "calls": 5,
+          "measured_calls": 0,
+          "total_tokens": null
+        }
+      }
+    }
+  },
+  "exit_status": "checks_stopped",
+  "termination_reason": "No successful build to replay",
+  "budgets": {
+    "stations": {
+      "intake": {
+        "partition": 50000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 1,
+        "unmeasured_calls": 1
+      },
+      "spec-writer": {
+        "partition": 125000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 1,
+        "unmeasured_calls": 1
+      },
+      "test-writer": {
+        "partition": 244000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 1,
+        "unmeasured_calls": 1
+      },
+      "builder": {
+        "partition": 676000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "calls": 2,
+        "unmeasured_calls": 2
+      },
+      "reviewer-spec": {
+        "partition": 100000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-security": {
+        "partition": 100000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-tests": {
+        "partition": 120000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-architecture": {
+        "partition": 100000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-design": {
+        "partition": 140000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-ux": {
+        "partition": 140000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "approver": {
+        "partition": 1250,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "triage-human": {
+        "partition": 1250,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "deployer": {
+        "partition": 1250,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "observer": {
+        "partition": 1250,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      }
+    },
+    "outcomes": [
+      {
+        "station": "builder",
+        "outcome": "proceeded_unmeasured",
+        "partition": 676000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "unmeasured_calls": 1,
+        "dispatch": "loopback",
+        "checked_at": "2026-12-30T14:58:02.451685+00:00"
+      }
+    ],
+    "source": "per-attempt usage artifacts (token-efficiency), summed per station"
+  }
+}

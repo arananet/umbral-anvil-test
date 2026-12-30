@@ -3,14 +3,31 @@
   "from_station": "builder",
   "to_station": "checks-gate",
   "work_order_id": "wo-gh-1",
-  "artifact_path": "runs/wo-gh-1/builder.packet.md",
-  "status": "failed",
-  "created_at": "2026-12-30T14:58:02.847715+00:00",
-  "error": "command executor exited 1: Traceback (most recent call last):\n  File \"/home/runner/work/_temp/operator-y19e1wvr/launcher\", line 806, in <module>\n    main()\n  File \"/home/runner/work/_temp/operator-y19e1wvr/launcher\", line 763, in main\n    task, previous, inspection = builder_input(tree, text)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/_temp/operator-y19e1wvr/launcher\", line 590, in builder_input\n    raw = file_builder.request(model=\"openai/gpt-6.3-astra\", target=\"index.html\", task",
+  "artifact_path": "runs/wo-gh-1/builder.output.md",
+  "status": "executed",
+  "created_at": "2026-12-30T15:39:39.952023+00:00",
+  "usage": {
+    "input_tokens": 30304,
+    "output_tokens": 4204,
+    "cached_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "reasoning_tokens": 0,
+    "total_tokens": 34508,
+    "input_tokens_includes_cache": true
+  },
+  "tokens": {
+    "input_tokens": 30304,
+    "output_tokens": 4204,
+    "cached_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "reasoning_tokens": 0,
+    "total_tokens": 34508,
+    "input_tokens_includes_cache": true
+  },
   "configured_model": "gpt-6.3-astra",
   "executor": {
     "kind": "command",
-    "detail": "/home/runner/work/_temp/operator-y19e1wvr/launcher"
+    "detail": "/home/runner/work/_temp/operator-vdyllixr/launcher"
   },
   "executed_model": null
 }

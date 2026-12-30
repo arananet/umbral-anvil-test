@@ -5,11 +5,11 @@
   "work_order_id": "wo-gh-1",
   "artifact_path": "runs/wo-gh-1/intake.output.md",
   "status": "executed",
-  "created_at": "2026-12-30T14:53:50.515264+00:00",
+  "created_at": "2026-12-30T15:34:32.724872+00:00",
   "configured_model": "gpt-6.3-astra",
   "executor": {
     "kind": "command",
-    "detail": "/home/runner/work/_temp/operator-y19e1wvr/launcher"
+    "detail": "/home/runner/work/_temp/operator-vdyllixr/launcher"
   },
   "executed_model": null
 }

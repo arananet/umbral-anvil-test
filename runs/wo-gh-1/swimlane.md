@@ -2,17 +2,17 @@
 
 Routing: 4 reviewers (reduced panel, 2 routed out)
 
-**Exit status**: checks_stopped (No successful build to replay)
+**Exit status**: checks_stopped (Independent outcome checks did not pass)
 
 **Cost**: $4.0600 (5 of 5 steps measured)
 
 | Station | Status | Duration ms | Artifacts | Cost |
 |---|---|---|---|---|
-| intake | executed | 11547.728 | runs/wo-gh-1/intake.output.md | 0.08 |
-| spec-writer | executed | 52538.422 | runs/wo-gh-1/spec-writer.output.md, runs/wo-gh-1/craft.json | 0.2 |
-| test-writer | executed | 51604.627 | runs/wo-gh-1/test-writer.output.md | 0.4 |
-| builder | executed | 60060.598 | runs/wo-gh-1/builder.output.md, runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/trace.json, runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/overview.png, runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-changed-pair.png, runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-failure-pair.png, runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-recovery-pair.png, runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/390x844-complete-pair.png, runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-changed-pair.png, runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-failure-pair.png, runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-recovery-pair.png, runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/1280x800-complete-pair.png, runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/anchor-0-390x844-changed.png, runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/anchor-0-1280x800-changed.png | 1.69 |
-| builder | failed | 396.044 | runs/wo-gh-1/builder.packet.md | 1.69 |
+| intake | executed | 14103.505 | runs/wo-gh-1/intake.output.md | 0.08 |
+| spec-writer | executed | 44552.906 | runs/wo-gh-1/spec-writer.output.md, runs/wo-gh-1/craft.json | 0.2 |
+| test-writer | executed | 63260.067 | runs/wo-gh-1/test-writer.output.md | 0.4 |
+| builder | executed | 38812.242 | runs/wo-gh-1/builder.output.md, runs/wo-gh-1/journey-914eaa68154a4f3e910b4c1da115b4bf/trace.json, runs/wo-gh-1/journey-914eaa68154a4f3e910b4c1da115b4bf/overview.png, runs/wo-gh-1/journey-914eaa68154a4f3e910b4c1da115b4bf/390x844-changed-pair.png, runs/wo-gh-1/journey-914eaa68154a4f3e910b4c1da115b4bf/390x844-failure-pair.png, runs/wo-gh-1/journey-914eaa68154a4f3e910b4c1da115b4bf/390x844-recovery-pair.png, runs/wo-gh-1/journey-914eaa68154a4f3e910b4c1da115b4bf/390x844-complete-pair.png, runs/wo-gh-1/journey-914eaa68154a4f3e910b4c1da115b4bf/1280x800-changed-pair.png, runs/wo-gh-1/journey-914eaa68154a4f3e910b4c1da115b4bf/1280x800-failure-pair.png, runs/wo-gh-1/journey-914eaa68154a4f3e910b4c1da115b4bf/1280x800-recovery-pair.png, runs/wo-gh-1/journey-914eaa68154a4f3e910b4c1da115b4bf/1280x800-complete-pair.png, runs/wo-gh-1/journey-914eaa68154a4f3e910b4c1da115b4bf/anchor-0-390x844-changed.png, runs/wo-gh-1/journey-914eaa68154a4f3e910b4c1da115b4bf/anchor-0-1280x800-changed.png | 1.69 |
+| builder | executed | 80072.839 | runs/wo-gh-1/builder.output.md, runs/wo-gh-1/journey-32fb2e9ca0d64ff88b780034a784cc39/trace.json, runs/wo-gh-1/journey-32fb2e9ca0d64ff88b780034a784cc39/overview.png, runs/wo-gh-1/journey-32fb2e9ca0d64ff88b780034a784cc39/390x844-changed-pair.png, runs/wo-gh-1/journey-32fb2e9ca0d64ff88b780034a784cc39/390x844-failure-pair.png, runs/wo-gh-1/journey-32fb2e9ca0d64ff88b780034a784cc39/390x844-recovery-pair.png, runs/wo-gh-1/journey-32fb2e9ca0d64ff88b780034a784cc39/390x844-complete-pair.png, runs/wo-gh-1/journey-32fb2e9ca0d64ff88b780034a784cc39/1280x800-changed-pair.png, runs/wo-gh-1/journey-32fb2e9ca0d64ff88b780034a784cc39/1280x800-failure-pair.png, runs/wo-gh-1/journey-32fb2e9ca0d64ff88b780034a784cc39/1280x800-recovery-pair.png, runs/wo-gh-1/journey-32fb2e9ca0d64ff88b780034a784cc39/1280x800-complete-pair.png, runs/wo-gh-1/journey-32fb2e9ca0d64ff88b780034a784cc39/anchor-0-390x844-changed.png, runs/wo-gh-1/journey-32fb2e9ca0d64ff88b780034a784cc39/before-390x844-changed.png, runs/wo-gh-1/journey-32fb2e9ca0d64ff88b780034a784cc39/anchor-0-1280x800-changed.png, runs/wo-gh-1/journey-32fb2e9ca0d64ff88b780034a784cc39/before-1280x800-changed.png | 1.69 |
 | checks-gate | not_run | 0 | - | null |
 | reviewer-spec | not_run | 0 | - | null |
 | reviewer-security | not_run | 0 | - | null |

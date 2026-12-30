@@ -1,26 +1,37 @@
 const { test, expect } = require('@playwright/test');
-const fs = require('node:fs');
-const path = require('node:path');
-const journey = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tests', 'wo-gh-1.journey.json'), 'utf8'));
+const journey = require('./wo-gh-1.journey.json');
 
-const errors = new WeakMap();
-const external = new WeakMap();
+const observed = new WeakMap();
 
 async function state(page) {
   return page.evaluate(() => {
     const u = window.__umbral;
-    return { started: u.started, playerX: u.playerX, playerY: u.playerY, layers: u.layers, goalTotal: u.goalTotal, goalCollected: u.goalCollected, consoleErrors: u.consoleErrors };
+    return {
+      started: u.started,
+      playerX: u.playerX,
+      playerY: u.playerY,
+      layers: u.layers,
+      goalTotal: u.goalTotal,
+      goalCollected: u.goalCollected,
+      consoleErrors: u.consoleErrors
+    };
   });
 }
 
-async function settle(page) {
-  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+async function frames(page, count = 3) {
+  await page.evaluate(n => new Promise(resolve => {
+    function tick() {
+      if (--n <= 0) resolve();
+      else requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }), count);
 }
 
-async function begin(page) {
-  await page.evaluate(() => window.__umbral.start());
+async function start(page) {
+  await page.evaluate(() => { window.__umbral.start(); });
   await expect.poll(async () => (await state(page)).started).toBe(true);
-  await settle(page);
+  await frames(page);
 }
 
 async function hold(page, keys, ms) {
@@ -36,223 +47,266 @@ async function hold(page, keys, ms) {
   }
 }
 
-async function checkHud(page) {
-  const s = await state(page);
-  expect(Number.isInteger(s.goalTotal)).toBe(true);
-  expect(Number.isInteger(s.goalCollected)).toBe(true);
-  expect(s.goalCollected).toBeGreaterThanOrEqual(0);
-  expect(s.goalCollected).toBeLessThanOrEqual(s.goalTotal);
-  const hud = page.locator(journey.progress.visible);
-  await expect(hud).toBeVisible();
-  await expect(hud).toHaveText(new RegExp('^\\s*' + s.goalCollected + '\\s*/\\s*' + s.goalTotal + '\\s*$'));
-  return s;
+async function hud(page) {
+  const u = await state(page);
+  const counter = page.locator(journey.progress.visible);
+  await expect(counter).toBeVisible();
+  await expect(counter).toHaveText(new RegExp('^\\s*' + u.goalCollected + '\\s*/\\s*' + u.goalTotal + '\\s*$'));
+  expect(Number.isInteger(u.goalCollected)).toBe(true);
+  expect(u.goalCollected).toBeGreaterThanOrEqual(0);
+  expect(u.goalCollected).toBeLessThanOrEqual(u.goalTotal);
+  return u;
 }
 
-async function frameStats(page) {
+async function runActions(page, actions, onStep) {
+  for (const action of actions) {
+    if ('click' in action) await page.locator(action.click).click();
+    else if ('tap' in action) await page.locator(action.tap).tap();
+    else if ('press' in action) await page.keyboard.press(action.press);
+    else if ('wait_ms' in action) await page.waitForTimeout(action.wait_ms);
+    else if ('hold' in action) await hold(page, action.hold.keys, action.hold.ms);
+    else throw new Error('Unknown journey action');
+    await frames(page, 2);
+    if (onStep) await onStep();
+  }
+}
+
+async function inspectCanvas(page) {
   return page.evaluate(() => {
     const canvases = Array.from(document.querySelectorAll('canvas')).filter(c => {
       const r = c.getBoundingClientRect();
-      const style = getComputedStyle(c);
-      return c.width > 0 && c.height > 0 && r.width > 0 && r.height > 0 && style.visibility !== 'hidden' && style.display !== 'none' && Number(style.opacity) > 0;
+      const s = getComputedStyle(c);
+      return c.width > 0 && c.height > 0 && r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0;
     });
     if (!canvases.length) throw new Error('No visible rendered canvas');
-    let samples = 0, colored = 0, worst = 0, dark = 0, light = 0, grey = 0;
-    for (const c of canvases) {
-      const copy = document.createElement('canvas');
-      copy.width = c.width;
-      copy.height = c.height;
-      const ctx = copy.getContext('2d', { willReadFrequently: true });
+    canvases.sort((a, b) => {
+      const x = a.getBoundingClientRect(), y = b.getBoundingClientRect();
+      return y.width * y.height - x.width * x.height;
+    });
+    const result = { samples: 0, colored: 0, maxChroma: 0, dark: 0, light: 0, tones: 0, left: 0, right: 0 };
+    const tones = new Set();
+    for (const [index, src] of canvases.entries()) {
+      const out = document.createElement('canvas');
+      out.width = Math.min(640, src.width);
+      out.height = Math.min(400, src.height);
+      const ctx = out.getContext('2d', { willReadFrequently: true });
       ctx.fillStyle = '#fff';
-      ctx.fillRect(0, 0, copy.width, copy.height);
-      ctx.drawImage(c, 0, 0);
-      const data = ctx.getImageData(0, 0, copy.width, copy.height).data;
-      const step = Math.max(1, Math.floor(Math.sqrt(c.width * c.height / 180000)));
-      for (let y = 0; y < c.height; y += step) {
-        for (let x = 0; x < c.width; x += step) {
-          const i = 4 * (y * c.width + x);
-          const r = data[i], g = data[i + 1], b = data[i + 2];
-          const spread = Math.max(r, g, b) - Math.min(r, g, b);
-          worst = Math.max(worst, spread);
-          if (spread > 4) colored++;
-          const v = (r + g + b) / 3;
-          if (v < 85) dark++;
-          if (v > 215) light++;
-          if (v >= 85 && v <= 215) grey++;
-          samples++;
-        }
+      ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(src, 0, 0, out.width, out.height);
+      const pixels = ctx.getImageData(0, 0, out.width, out.height).data;
+      let leftN = 0, rightN = 0;
+      for (let i = 0; i < pixels.length; i += 4) {
+        const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+        const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+        result.samples++;
+        result.maxChroma = Math.max(result.maxChroma, chroma);
+        if (chroma > 3) result.colored++;
+        if (index !== 0) continue;
+        const value = Math.round((r + g + b) / 3);
+        tones.add(value);
+        if (value < 105) result.dark++;
+        if (value > 220) result.light++;
+        const x = (i / 4) % out.width;
+        if (x < out.width * 0.4) { result.left += value; leftN++; }
+        if (x >= out.width * 0.6) { result.right += value; rightN++; }
+      }
+      if (index === 0) {
+        result.left /= leftN;
+        result.right /= rightN;
       }
     }
-    return { samples, colored, worst, dark, light, grey };
+    result.tones = tones.size;
+    return result;
   });
 }
 
-async function checkInk(page) {
-  await settle(page);
-  const f = await frameStats(page);
-  expect(f.samples).toBeGreaterThan(1000);
-  expect(f.colored, 'Canvas contains chromatic pixels; maximum channel spread: ' + f.worst).toBe(0);
-  expect(f.dark, 'Missing dark ink').toBeGreaterThan(0);
-  expect(f.light, 'Missing pale paper').toBeGreaterThan(0);
-  expect(f.grey, 'Missing intermediate ink washes').toBeGreaterThan(0);
-}
-
-async function replayPhase(page, phase) {
-  const target = page.locator(phase.visible);
-  await expect(target).toBeHidden();
-  for (const action of phase.actions) {
-    if (action.click) await page.locator(action.click).click();
-    else if (action.tap) await page.locator(action.tap).tap();
-    else if (action.press) await page.keyboard.press(action.press);
-    else if (action.hold) await hold(page, action.hold.keys, action.hold.ms);
-    else if (action.wait_ms) await page.waitForTimeout(action.wait_ms);
-    else throw new Error('Unknown journey action');
-  }
-  await expect(target).toBeVisible({ timeout: 4000 });
-  await expect(target).toHaveText(phase.text);
-  return checkHud(page);
+function monochrome(pixels) {
+  expect(pixels.samples).toBeGreaterThan(1000);
+  expect(pixels.colored, 'Canvas contains non-neutral pixels; maximum RGB channel spread: ' + pixels.maxChroma).toBe(0);
 }
 
 test.beforeEach(async ({ page, baseURL }) => {
-  errors.set(page, []);
-  external.set(page, []);
-  page.on('pageerror', e => errors.get(page).push(e.message));
-  page.on('console', msg => { if (msg.type() === 'error') errors.get(page).push(msg.text()); });
+  const problems = [];
+  observed.set(page, problems);
   const root = baseURL || process.env.BASE_URL || 'http://127.0.0.1:4173/';
-  const url = new URL('/index.html', root);
+  const entry = new URL('/index.html', root);
+  page.on('pageerror', error => problems.push('Uncaught: ' + error.message));
+  page.on('console', message => {
+    if (message.type() === 'error') problems.push('Console: ' + message.text());
+  });
   await page.route('**/*', async route => {
-    const requestUrl = new URL(route.request().url());
-    if (['http:', 'https:'].includes(requestUrl.protocol) && requestUrl.origin !== url.origin) {
-      external.get(page).push(requestUrl.href);
+    const url = new URL(route.request().url());
+    if (['http:', 'https:'].includes(url.protocol) && url.origin !== entry.origin) {
+      problems.push('External resource: ' + url.href);
       await route.abort();
     } else await route.continue();
   });
-  const response = await page.goto(url.href, { waitUntil: 'load' });
+  const response = await page.goto(entry.href, { waitUntil: 'load' });
   expect(response && response.ok()).toBeTruthy();
-  await page.waitForFunction(() => typeof window.__umbral === 'object' && window.__umbral !== null);
-  await settle(page);
+  await page.waitForFunction(() => window.__umbral != null && typeof window.__umbral.start === 'function');
+  await frames(page, 5);
 });
 
 test.afterEach(async ({ page }) => {
-  expect(external.get(page), 'External runtime resources').toEqual([]);
-  expect(errors.get(page), 'Uncaught exceptions or console errors').toEqual([]);
-  if (!page.isClosed()) expect((await state(page)).consoleErrors).toBe(0);
+  if (!page.isClosed()) {
+    expect(await page.evaluate(() => window.__umbral?.consoleErrors)).toBe(0);
+  }
+  expect(observed.get(page)).toEqual([]);
 });
 
-test('S1: clean HTTP load, visible opening and live telemetry', async ({ page }) => {
-  await page.waitForTimeout(400);
-  const s = await state(page);
-  expect(s.consoleErrors).toBe(0);
-  expect(s.started).toBe(false);
-  expect(Number.isFinite(s.playerX)).toBe(true);
-  expect(Number.isFinite(s.playerY)).toBe(true);
-  expect(await page.evaluate(() => typeof window.__umbral.start)).toBe('function');
+test('S1: clean HTTP load, rendered canvas and live public telemetry', async ({ page }) => {
+  await page.waitForTimeout(350);
+  const u = await state(page);
+  expect(u.consoleErrors).toBe(0);
+  expect(u.started).toBe(false);
+  expect(Number.isFinite(u.playerX)).toBe(true);
+  expect(Number.isFinite(u.playerY)).toBe(true);
+  await expect(page.locator('canvas:visible').first()).toBeVisible();
   await expect(page.locator(journey.entry)).toBeVisible();
-  await expect(page.locator('#begin-walk')).toBeVisible();
-  for (const name of ['changed', 'failure', 'recovery', 'complete']) await expect(page.locator(journey[name].visible)).toBeHidden();
 });
 
-test('S2: opening and moving gameplay canvases contain only monochrome ink', async ({ page }) => {
-  await checkInk(page);
-  await begin(page);
-  await hold(page, ['ArrowRight'], 1400);
-  await checkInk(page);
+test('S2: neutral ink pixels, tonal range and right-weighted opening', async ({ page }) => {
+  const opening = await inspectCanvas(page);
+  monochrome(opening);
+  expect(opening.dark).toBeGreaterThan(50);
+  expect(opening.light).toBeGreaterThan(100);
+  expect(opening.tones).toBeGreaterThan(12);
+  expect(opening.left).toBeGreaterThan(opening.right);
+  await start(page);
+  await hold(page, ['ArrowRight'], 900);
+  await frames(page);
+  monochrome(await inspectCanvas(page));
 });
 
-test('S3: ArrowRight advances more than 40 units in 2.5 seconds', async ({ page }) => {
-  await begin(page);
+test('S3: holding ArrowRight for 2.5 seconds advances more than 40 units', async ({ page }) => {
+  await start(page);
   const before = await state(page);
   await hold(page, ['ArrowRight'], 2500);
   const after = await state(page);
   expect(after.playerX - before.playerX).toBeGreaterThan(40);
 });
 
-test('Keyboard traversal also permits walking back to the left', async ({ page }) => {
-  await begin(page);
-  await hold(page, ['ArrowRight'], 1100);
-  const right = await state(page);
-  await hold(page, ['ArrowLeft'], 700);
-  expect((await state(page)).playerX).toBeLessThan(right.playerX);
-});
-
-test('S4: Space produces a genuine jump and returns to standing height', async ({ page }) => {
-  await begin(page);
+test('S4: Space produces a real standing jump and returns to the same ground', async ({ page }) => {
+  await start(page);
   await page.waitForTimeout(300);
   const standing = (await state(page)).playerY;
   await page.keyboard.press('Space');
-  await expect.poll(async () => Math.abs((await state(page)).playerY - standing), { timeout: 2500, intervals: [16, 20, 25, 30] }).toBeGreaterThan(10);
-  await expect.poll(async () => Math.abs((await state(page)).playerY - standing), { timeout: 4000, intervals: [30, 50, 80] }).toBeLessThanOrEqual(2);
-  await page.waitForTimeout(150);
-  expect(Math.abs((await state(page)).playerY - standing)).toBeLessThanOrEqual(2);
+  const jump = await page.evaluate(async y0 => {
+    const deadline = performance.now() + 4500;
+    let maxDeparture = 0, airborne = false, settled = 0;
+    const positions = new Set();
+    while (performance.now() < deadline) {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      const y = window.__umbral.playerY;
+      if (!Number.isFinite(y)) throw new Error('Invalid playerY');
+      positions.add(Math.round(y * 10));
+      const departure = Math.abs(y - y0);
+      maxDeparture = Math.max(maxDeparture, departure);
+      if (departure > 10) airborne = true;
+      if (airborne && departure <= 1) settled++;
+      else settled = 0;
+      if (settled >= 3) break;
+    }
+    return { maxDeparture, settled, positions: positions.size };
+  }, standing);
+  expect(jump.maxDeparture).toBeGreaterThan(10);
+  expect(jump.positions).toBeGreaterThan(2);
+  expect(jump.settled).toBeGreaterThanOrEqual(3);
 });
 
-test('S5: telemetry reports at least three parallax depth layers', async ({ page }) => {
-  await begin(page);
-  const s = await state(page);
-  expect(Number.isInteger(s.layers)).toBe(true);
-  expect(s.layers).toBeGreaterThanOrEqual(3);
-  await hold(page, ['ArrowRight'], 900);
+test('S5: at least three parallax depth layers are reported during play', async ({ page }) => {
+  await start(page);
+  const u = await state(page);
+  expect(Number.isInteger(u.layers)).toBe(true);
+  expect(u.layers).toBeGreaterThanOrEqual(3);
+  await hold(page, ['ArrowRight'], 600);
   expect((await state(page)).layers).toBeGreaterThanOrEqual(3);
 });
 
-test('S6: the five-leaf objective begins at zero and is communicated visibly', async ({ page }) => {
-  const initial = await checkHud(page);
-  expect(initial.goalTotal).toBeGreaterThanOrEqual(1);
-  expect(initial.goalTotal).toBe(5);
-  expect(initial.goalCollected).toBe(0);
-  await expect(page.getByText('Gather five fallen leaves', { exact: true })).toBeVisible();
-  await begin(page);
-  const started = await checkHud(page);
-  expect(started.goalCollected).toBe(0);
-  expect(started.goalTotal).toBe(initial.goalTotal);
-});
-
-test('A normal keyboard gesture starts play without the programmatic start method', async ({ page }) => {
-  await page.keyboard.press('Space');
+test('S6: countable objective begins at zero and is communicated on screen', async ({ page }) => {
+  const entry = await hud(page);
+  expect(Number.isInteger(entry.goalTotal)).toBe(true);
+  expect(entry.goalTotal).toBeGreaterThanOrEqual(1);
+  expect(entry.goalCollected).toBe(0);
+  await page.locator(journey.entry).click();
   await expect.poll(async () => (await state(page)).started).toBe(true);
-  await expect(page.locator(journey.entry)).toBeHidden();
+  const playing = await hud(page);
+  expect(playing.goalTotal).toBe(entry.goalTotal);
+  expect(playing.goalCollected).toBe(0);
+  await expect(page.locator(journey.changed.visible)).toHaveText(journey.changed.text);
 });
 
-test('Visible-input journey: enter, fall, recover with progress, gather every leaf', async ({ page }) => {
+test('Keyboard start and reversible horizontal travel', async ({ page }) => {
+  await page.keyboard.press('Enter');
+  await expect.poll(async () => (await state(page)).started).toBe(true);
+  const origin = (await state(page)).playerX;
+  await hold(page, ['ArrowRight'], 650);
+  const right = (await state(page)).playerX;
+  expect(right).toBeGreaterThan(origin);
+  await hold(page, ['ArrowLeft'], 400);
+  expect((await state(page)).playerX).toBeLessThan(right);
+});
+
+test('Visible journey: enter, fall into mist, recover a leaf and finish the grove', async ({ page }) => {
   test.setTimeout(60000);
   await expect(page.locator(journey.entry)).toBeVisible();
-  const initial = await checkHud(page);
+  const initial = await hud(page);
   expect(initial.goalCollected).toBe(0);
   expect(initial.goalTotal).toBe(5);
-  const changed = await replayPhase(page, journey.changed);
-  expect(changed.started).toBe(true);
-  expect(changed.playerX).toBeGreaterThan(initial.playerX);
-  expect(changed.goalCollected).toBeLessThan(initial.goalTotal);
-  await expect(page.locator(journey.entry)).toBeHidden();
-  await expect(page.locator(journey.failure.visible)).toBeHidden();
-  await expect(page.locator(journey.recovery.visible)).toBeHidden();
-  await expect(page.locator(journey.complete.visible)).toBeHidden();
-  const failed = await replayPhase(page, journey.failure);
-  expect(failed.goalTotal).toBe(initial.goalTotal);
-  expect(failed.goalCollected).toBeGreaterThanOrEqual(changed.goalCollected);
-  expect(failed.goalCollected).toBeLessThan(initial.goalTotal);
-  await expect(page.locator('#return-to-ledge')).toBeVisible();
-  await expect(page.locator(journey.complete.visible)).toBeHidden();
-  const recovered = await replayPhase(page, journey.recovery);
-  expect(recovered.goalCollected).toBeGreaterThan(0);
-  expect(recovered.goalCollected).toBeGreaterThanOrEqual(failed.goalCollected);
-  expect(recovered.goalCollected).toBeLessThan(initial.goalTotal);
-  await expect(page.locator(journey.failure.visible)).toBeHidden();
-  await expect(page.locator(journey.complete.visible)).toBeHidden();
-  const finished = await replayPhase(page, journey.complete);
-  expect(finished.goalTotal).toBe(initial.goalTotal);
-  expect(finished.goalCollected).toBe(finished.goalTotal);
-  await expect(page.locator(journey.failure.visible)).toBeHidden();
-  await checkInk(page);
+  const phases = ['changed', 'failure', 'recovery', 'complete'];
+  for (const name of phases) await expect(page.locator(journey[name].visible)).toBeHidden();
+  let previous = 0;
+  for (const [index, name] of phases.entries()) {
+    const phase = journey[name];
+    await test.step(name, async () => {
+      await expect(page.locator(phase.visible)).toBeHidden();
+      await runActions(page, phase.actions, async () => {
+        const u = await hud(page);
+        expect(u.goalTotal).toBe(initial.goalTotal);
+        expect(u.goalCollected).toBeGreaterThanOrEqual(previous);
+        previous = u.goalCollected;
+      });
+      const status = page.locator(phase.visible);
+      await expect(status).toBeVisible();
+      await expect(status).toHaveText(phase.text);
+      for (const future of phases.slice(index + 1)) {
+        await expect(page.locator(journey[future].visible)).toBeHidden();
+      }
+      const u = await hud(page);
+      if (name === 'changed') {
+        expect(u.started).toBe(true);
+        expect(u.playerX).toBeGreaterThan(initial.playerX);
+      }
+      if (name === 'failure') {
+        expect(u.goalCollected).toBeLessThan(u.goalTotal);
+        await expect(page.locator('#return-to-ledge')).toBeVisible();
+      }
+      if (name === 'recovery') {
+        await expect(page.locator(journey.failure.visible)).toBeHidden();
+        expect(u.goalCollected).toBeGreaterThan(0);
+        expect(u.goalCollected).toBeLessThan(u.goalTotal);
+      }
+      if (name === 'complete') {
+        expect(u.goalCollected).toBe(u.goalTotal);
+        await expect(page.locator(journey.failure.visible)).toBeHidden();
+        await page.waitForTimeout(400);
+        expect((await hud(page)).goalCollected).toBe(initial.goalTotal);
+        await expect(status).toBeVisible();
+        monochrome(await inspectCanvas(page));
+      }
+    });
+  }
 });
 
-test.describe('Portrait touch controls', () => {
+test.describe('Narrow touch viewport', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, deviceScaleFactor: 1 });
-  test('Tap starts play and the illustrated touch controls are usable', async ({ page }) => {
-    await expect(page.locator(journey.entry)).toBeVisible();
-    await page.locator('#begin-walk').tap();
+  test('Tap starts play and exposes usable movement and jump controls', async ({ page }) => {
+    const entry = await hud(page);
+    expect(entry.goalCollected).toBe(0);
+    await page.locator(journey.entry).tap();
     await expect.poll(async () => (await state(page)).started).toBe(true);
-    await expect(page.locator(journey.entry)).toBeHidden();
-    for (const selector of ['#walk-left', '#walk-right', '#leap']) {
+    await expect(page.locator(journey.changed.visible)).toHaveText(journey.changed.text);
+    for (const selector of ['#move-left', '#move-right', '#jump']) {
       const control = page.locator(selector);
       await expect(control).toBeVisible();
       await expect(control).toBeInViewport();
@@ -260,12 +314,12 @@ test.describe('Portrait touch controls', () => {
       expect(box.width).toBeGreaterThanOrEqual(32);
       expect(box.height).toBeGreaterThanOrEqual(32);
     }
-    await checkHud(page);
-    await page.waitForTimeout(300);
-    const standing = (await state(page)).playerY;
-    await page.locator('#leap').tap();
-    await expect.poll(async () => Math.abs((await state(page)).playerY - standing), { timeout: 2500, intervals: [16, 25, 40] }).toBeGreaterThan(10);
-    await expect.poll(async () => Math.abs((await state(page)).playerY - standing), { timeout: 4000, intervals: [40, 60] }).toBeLessThanOrEqual(2);
-    await checkInk(page);
+    await page.waitForTimeout(250);
+    const y = (await state(page)).playerY;
+    await page.locator('#jump').tap();
+    await expect.poll(async () => Math.abs((await state(page)).playerY - y), { timeout: 2000, intervals: [16, 25, 40] }).toBeGreaterThan(10);
+    await expect.poll(async () => Math.abs((await state(page)).playerY - y), { timeout: 4500, intervals: [40, 80] }).toBeLessThanOrEqual(1);
+    await hud(page);
+    monochrome(await inspectCanvas(page));
   });
 });

@@ -1,6 +1,6 @@
 {
   "schema": "anvil/run-state@1",
-  "run_id": "6794f69e84664db99487fa96721394d2",
+  "run_id": "e315e3a02b8c4e8982c466aa6559af47",
   "work_order_id": "wo-gh-1",
   "project": "umbral-anvil-test",
   "pipeline": "sdlc-default",
@@ -8,8 +8,8 @@
   "current_station": null,
   "verdict": "gate_failed",
   "loopbacks": 0,
-  "started_at": "2026-12-30T14:53:38.966584+00:00",
-  "updated_at": "2026-12-30T14:58:02.859057+00:00",
+  "started_at": "2026-12-30T15:34:18.565140+00:00",
+  "updated_at": "2026-12-30T15:41:20.308644+00:00",
   "stations": [
     "intake",
     "spec-writer",
@@ -50,7 +50,7 @@
     },
     {
       "station": "builder",
-      "status": "failed",
+      "status": "executed",
       "total_tokens": null
     },
     {
