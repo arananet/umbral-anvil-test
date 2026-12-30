@@ -173,3 +173,18 @@ Any rates or scope outside the approved budget must fail before dispatch.
 The owner must verify billing coverage including any cache writes and the
 input bound for allowed frames. A measured sample is not a guarantee.
 Never change the partition map of an in-flight order.
+
+## Request admission and spend
+
+Admission measures the serialized Responses body after runtime defaults are
+applied. The provider transport uses the same serializer. A request outside
+the attested byte limit is refused before reservation. The ledger and finish
+receipt carry a safe reason with actual and allowed bytes. Only a depleted
+dollar or token partition produces a budget stop. An unsettled provider call
+remains reserved until reconciliation. Never retry a stopped ledger as new.
+
+The signed policy can declare request_requirements per model station. Each
+entry specifies bytes and output_tokens. Funding checks the complete envelope
+against the station profile, fixed fee and total partition for every planned
+call. Dispatch rejects larger bodies or a different output request and cannot
+quietly reduce the funded output. Existing profiles still require attestation.

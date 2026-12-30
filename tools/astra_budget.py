@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from astra_station import UNIFIED_BASE_URL, GATEWAY_ID
 
 MODEL = "openai/gpt-6.3-astra"
-from anvil.metering import Ledger, positive, verified_bound
+from anvil.metering import Ledger, RequestRefused, positive, request_body, verified_bound
 
 ROUTE = UNIFIED_BASE_URL + "/responses#" + GATEWAY_ID
 
@@ -64,6 +64,21 @@ def funded_plan(profile, policy, cfg, rates, resume=False):
                  station_bound(profile, s, rates, 1), PANEL_OUTPUT.get(s, 16))
              for s in fees if s not in ("visual_judge", "explorer", "preference")
              and (not resume or s not in ("intake", "spec-writer", "test-writer"))}
+    # An operator may require a larger floor than the provider's minimum.
+    # Verify the entire declared body envelope and every funded dispatch.
+    for station, contract in policy.get("request_requirements", {}).items():
+        if station not in fees:
+            raise ValueError("Unknown request requirement")
+        if station not in plans:
+            if resume and station in ("intake", "spec-writer", "test-writer"):
+                continue
+            raise ValueError("Unsupported request requirement")
+        count, _, floor = plans[station]
+        bound = station_bound(profile, station, rates, positive(contract["bytes"]))
+        out = positive(contract["output_tokens"])
+        if out < floor or out > 16384 or bound * rates[0] + out * rates[1] > fees[station] * 1_000_000:
+            raise ValueError("Unfunded runtime request for " + station)
+        plans[station] = (count, bound, out)
     for station in PANEL_OUTPUT.keys() & fees.keys():
         if profile["stations"][station]["planned_output_tokens"] != PANEL_OUTPUT[station]:
             raise ValueError("Reviewer output budget mismatch")
@@ -122,6 +137,7 @@ class Budget(Ledger):
     def __init__(self, cfg, cents, input_rate, output_rate, path, profile=None, remote=None, **recovery):
         self.remote = remote
         self.visual_limit = 0
+        self.requirements = {}
         limits = cfg["efficiency"]
         super().__init__(min(2_000_000, positive(limits["max_run_tokens"])),
                          min(MAX_CENTS, positive(cents)), (input_rate, output_rate),
@@ -142,7 +158,13 @@ class Budget(Ledger):
                 raise ValueError(self.stop)
             try:
                 return self._responses(station, body, send)
+            except RequestRefused as exc:
+                self.stop_kind = "request_refused"
+                self.stop = f"{station}: {exc}"
+                self.save()
+                raise
             except Exception:
+                self.stop_kind = self.stop_kind or "metering_failed"
                 self.stop = self.stop or "Unverified provider usage or unsupported request"
                 self.save()
                 raise
@@ -159,13 +181,13 @@ class Budget(Ledger):
         if (set(body) - transport - set(count_keys) or body["model"] != MODEL or body.get("stream") is not True
                 or body.get("service_tier") not in (None, "default", "auto")
                 or not all(local_tool(t) for t in body.get("tools", []))):
-            raise ValueError("Unsupported model or hosted tool")
+            raise RequestRefused("Unsupported Responses fields, model, tier or hosted tool")
         body["service_tier"] = "default"
         body["store"] = False
         requested = min(positive(body.get("max_output_tokens", 16384)), 16384)
         body["max_output_tokens"] = requested
         bound = station_bound(self.profile, station, self.rates,
-                               len(json.dumps(body).encode()))
+                               len(request_body(body)))
 
         def generate(limit):
             body["max_output_tokens"] = limit
@@ -173,6 +195,11 @@ class Budget(Ledger):
             return raw, receipt(raw)
 
         minimum = VISUAL_OUTPUT if station == "visual_judge" else PANEL_OUTPUT.get(station, 16)
+        if station in self.requirements:
+            contract = self.requirements[station]
+            minimum = contract["output_tokens"]
+            if requested != minimum or len(request_body(body)) > contract["bytes"]:
+                raise RequestRefused("Request does not match funded runtime contract")
         if station in PANEL_OUTPUT and requested != minimum:
             raise ValueError("Reviewer must request its full planned output")
         if station == "visual_judge" and bound * self.rates[0] + minimum * self.rates[1] > VISUAL_CENTS * 1_000_000:
@@ -205,7 +232,7 @@ class Budget(Ledger):
             usage = None
             if rows and all(r["status"] == "settled" for r in rows):
                 usage = {k: sum(r[k] for r in rows) for k in ("input_tokens", "output_tokens")}
-            return json.dumps(dict(usage=usage, stopped=self.stop)).encode()
+            return json.dumps(dict(usage=usage, stopped=self.stop, stop_kind=self.stop_kind)).encode()
 
 
 class ProviderError(ValueError):
@@ -231,7 +258,7 @@ def transport(env):
 def post(host, route, body, headers):
     conn = http.client.HTTPSConnection(host, timeout=600)
     try:
-        conn.request("POST", route, json.dumps(body).encode(),
+        conn.request("POST", route, request_body(body),
                      {"User-Agent": "ANVIL-Umbral/1.0", "Content-Type": "application/json", **headers})
         resp = conn.getresponse()
         if resp.status != 200:
@@ -338,6 +365,7 @@ def main():
             if remote and resume:
                 remote.restore(ledger)
             budget = Budget(cfg, *rates, ledger, profile, remote=remote, identity=identity, resume=resume)
+            budget.requirements = policy.config.get("request_requirements", {})
             if "visual_judge" in estimates:
                 budget.visual_limit = estimates["visual_judge"][0]
         except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
