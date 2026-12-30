@@ -190,7 +190,7 @@ class Meter(unittest.TestCase):
         self.assertEqual(sum(parts.values()), 2_000_000)
         for cap in (500, 1000, 1001):
             b = meter.Budget(cfg, cap, 1600, 6000, self.path.with_name(str(cap)), self.profile)
-            self.assertEqual(b.money, min(cap, 1000)*1_000_000)
+            self.assertEqual(b.money, min(cap, meter.MAX_CENTS)*1_000_000)
         for role, limit in meter.PANEL_OUTPUT.items():
             if role in ("reviewer-design","reviewer-ux"):
                 self.assertEqual(limit,3072)
