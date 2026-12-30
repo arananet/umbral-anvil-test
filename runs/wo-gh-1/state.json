@@ -1,15 +1,15 @@
 {
   "schema": "anvil/run-state@1",
-  "run_id": "a89516e390e24cfaa6b44cd2d798a843",
+  "run_id": "a68048d8413f452fa786bce830635db2",
   "work_order_id": "wo-gh-1",
   "project": "umbral-anvil-test",
   "pipeline": "sdlc-default",
-  "state": "crashed",
-  "current_station": "intake",
-  "verdict": null,
+  "state": "finished",
+  "current_station": null,
+  "verdict": "budget_exceeded",
   "loopbacks": 0,
-  "started_at": "2026-12-29T22:12:17.581168+00:00",
-  "updated_at": "2026-12-29T22:12:34.589590+00:00",
+  "started_at": "2026-12-30T03:52:34.954490+00:00",
+  "updated_at": "2026-12-30T03:52:50.516385+00:00",
   "stations": [
     "intake",
     "spec-writer",
@@ -27,16 +27,93 @@
     "deployer",
     "observer"
   ],
-  "steps": [],
+  "steps": [
+    {
+      "station": "intake",
+      "status": "failed",
+      "total_tokens": null
+    },
+    {
+      "station": "spec-writer",
+      "status": "budget_exceeded",
+      "total_tokens": 0
+    },
+    {
+      "station": "test-writer",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "builder",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "checks-gate",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-spec",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-security",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-tests",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-architecture",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-design",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-ux",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "approver",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "triage-human",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "deployer",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "observer",
+      "status": "not_run",
+      "total_tokens": 0
+    }
+  ],
   "token_usage": {
-    "calls": 0,
-    "total_tokens": 0,
+    "calls": 1,
+    "total_tokens": null,
     "measured_calls": 0,
-    "unmeasured_calls": 0
+    "unmeasured_calls": 1
   },
-  "cost": null,
+  "cost": 0.25,
   "export_errors": [],
-  "sinks": [],
-  "error": "ValueError: Invalid surface values: ['390x844 reference viewport', 'Countable objective and visible progress', 'Keyboard and touch controls', 'Live window.__umbral telemetry', 'Monochrome ink bamboo forest and layered parallax', 'Player movement, jumping and terrain collision', 'Repository-root index.html', 'St",
-  "exit_status": "error"
+  "human_required": false,
+  "deployment_status": null,
+  "exit_status": "budget_exceeded",
+  "sinks": []
 }

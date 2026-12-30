@@ -1,13 +1,13 @@
 # Swimlane
 
-**Exit status**: error (uncaught ValueError in station intake: Invalid surface values: ['390x844 reference viewport', 'Countable objective and visible progress', 'Keyboard and touch controls', 'Live window.__umbral telemetry', 'Monochrome ink bamboo forest and layered parallax', 'Player movement, jumping and terrain collision', 'Repository-root index.html', 'Start, genuine failure, recovery and completion states', 'Vanilla JavaScript canvas rendering']. Must be from ['api', 'content', 'data', 'deploy', 'payments', 'security', 'ui'])
+**Exit status**: budget_exceeded (Usage required: a previous call did not report token usage before station spec-writer)
 
-**Cost**: No measured steps (0 executed steps)
+**Cost**: $0.2500 (1 of 1 steps measured)
 
 | Station | Status | Duration ms | Artifacts | Cost |
 |---|---|---|---|---|
-| intake | failed | 17006.845 | - | null |
-| spec-writer | not_run | 0 | - | null |
+| intake | failed | 15517.877 | runs/wo-gh-1/intake.packet.md | 0.25 |
+| spec-writer | budget_exceeded | 0 | - | null |
 | test-writer | not_run | 0 | - | null |
 | builder | not_run | 0 | - | null |
 | checks-gate | not_run | 0 | - | null |
@@ -21,3 +21,8 @@
 | triage-human | not_run | 0 | - | null |
 | deployer | not_run | 0 | - | null |
 | observer | not_run | 0 | - | null |
+
+## Decision
+
+- Approver: The run ended (budget_exceeded) before the approver step, so no reviews were aggregated into a verdict.
+- Human gate: No approver verdict was produced by this pipeline and no risk hints matched (scanned: auth, payments, data-deletion, production-deploy, secrets, publishing), so no human is required.
