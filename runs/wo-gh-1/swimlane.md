@@ -1,12 +1,14 @@
 # Swimlane
 
-**Exit status**: budget_exceeded (No funded USD dispatch for intake)
+**Exit status**: error (uncaught ValueError: Invalid surface values: ['390x844 monochrome ink forest composition', 'Countable objective and visible progress', 'Keyboard and touch controls', 'Live window.__umbral telemetry', 'Player movement, jumping and platform collision', 'Procedural bamboo, paper grain and ink washes', 'Root index.html static entry', 'Start, genuine failure, recovery and completion states', 'Three-layer or greater parallax and atmospheric depth', 'Vanilla JavaScript canvas rendering']. Must be from ['api', 'content', 'data', 'deploy', 'payments', 'security', 'ui'])
 
-**Cost**: $0.2500 (1 of 1 steps measured)
+**Cost**: $0.2400 (3 of 3 steps measured)
 
 | Station | Status | Duration ms | Artifacts | Cost |
 |---|---|---|---|---|
-| intake | contract_rejected | 13138.408 | - | 0.25 |
+| intake | contract_rejected | 16947.81 | - | 0.08 |
+| intake | contract_rejected | 6846.159 | - | 0.08 |
+| intake | failed | 7229.048 | - | 0.08 |
 | spec-writer | not_run | 0 | - | null |
 | test-writer | not_run | 0 | - | null |
 | builder | not_run | 0 | - | null |
@@ -21,8 +23,3 @@
 | triage-human | not_run | 0 | - | null |
 | deployer | not_run | 0 | - | null |
 | observer | not_run | 0 | - | null |
-
-## Decision
-
-- Approver: The run ended (budget_exceeded) before the approver step, so no reviews were aggregated into a verdict.
-- Human gate: No approver verdict was produced by this pipeline and no risk hints matched (scanned: auth, payments, data-deletion, production-deploy, secrets, publishing), so no human is required.
