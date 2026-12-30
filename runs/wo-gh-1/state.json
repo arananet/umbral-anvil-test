@@ -1,0 +1,119 @@
+{
+  "schema": "anvil/run-state@1",
+  "run_id": "d0876ecdcb76469aaae4d4a70f08097c",
+  "work_order_id": "wo-gh-1",
+  "project": "umbral-anvil-test",
+  "pipeline": "sdlc-default",
+  "state": "finished",
+  "current_station": null,
+  "verdict": "gate_failed",
+  "loopbacks": 0,
+  "started_at": "2026-12-30T12:42:04.094936+00:00",
+  "updated_at": "2026-12-30T12:45:26.756608+00:00",
+  "stations": [
+    "intake",
+    "spec-writer",
+    "test-writer",
+    "builder",
+    "checks-gate",
+    "reviewer-spec",
+    "reviewer-security",
+    "reviewer-tests",
+    "reviewer-architecture",
+    "reviewer-design",
+    "reviewer-ux",
+    "approver",
+    "triage-human",
+    "deployer",
+    "observer"
+  ],
+  "steps": [
+    {
+      "station": "intake",
+      "status": "executed",
+      "total_tokens": null
+    },
+    {
+      "station": "spec-writer",
+      "status": "executed",
+      "total_tokens": null
+    },
+    {
+      "station": "test-writer",
+      "status": "executed",
+      "total_tokens": null
+    },
+    {
+      "station": "builder",
+      "status": "executed",
+      "total_tokens": null
+    },
+    {
+      "station": "checks-gate",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-spec",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-security",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-tests",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-architecture",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-design",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-ux",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "approver",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "triage-human",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "deployer",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "observer",
+      "status": "not_run",
+      "total_tokens": 0
+    }
+  ],
+  "token_usage": {
+    "calls": 4,
+    "total_tokens": null,
+    "measured_calls": 0,
+    "unmeasured_calls": 4
+  },
+  "cost": 2.37,
+  "export_errors": [],
+  "human_required": false,
+  "deployment_status": null,
+  "exit_status": "checks_stopped",
+  "sinks": []
+}

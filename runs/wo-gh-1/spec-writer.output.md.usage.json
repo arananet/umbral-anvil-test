@@ -1,0 +1,1 @@
+{"schema": "anvil/usage@1", "engine": "responses", "station": "spec-writer", "usage": {"input_tokens": 1675, "output_tokens": 1800}, "attempts": [{"status": "completed", "reason": null}]}

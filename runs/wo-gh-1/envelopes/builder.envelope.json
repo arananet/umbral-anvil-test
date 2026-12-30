@@ -1,0 +1,33 @@
+{
+  "schema": "anvil/envelope@1",
+  "from_station": "builder",
+  "to_station": "checks-gate",
+  "work_order_id": "wo-gh-1",
+  "artifact_path": "runs/wo-gh-1/builder.output.md",
+  "status": "executed",
+  "created_at": "2026-12-30T12:45:23.332059+00:00",
+  "usage": {
+    "input_tokens": 8929,
+    "output_tokens": 3327,
+    "cached_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "reasoning_tokens": 0,
+    "total_tokens": 12256,
+    "input_tokens_includes_cache": true
+  },
+  "tokens": {
+    "input_tokens": 8929,
+    "output_tokens": 3327,
+    "cached_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "reasoning_tokens": 0,
+    "total_tokens": 12256,
+    "input_tokens_includes_cache": true
+  },
+  "configured_model": "gpt-6.3-astra",
+  "executor": {
+    "kind": "command",
+    "detail": "/home/runner/work/_temp/operator-nnn7_jnj/launcher"
+  },
+  "executed_model": null
+}
