@@ -1,6 +1,6 @@
 {
   "schema": "anvil/run-state@1",
-  "run_id": "a68048d8413f452fa786bce830635db2",
+  "run_id": "f4d124542195432a8153f52deacfb840",
   "work_order_id": "wo-gh-1",
   "project": "umbral-anvil-test",
   "pipeline": "sdlc-default",
@@ -8,8 +8,8 @@
   "current_station": null,
   "verdict": "budget_exceeded",
   "loopbacks": 0,
-  "started_at": "2026-12-30T03:52:34.954490+00:00",
-  "updated_at": "2026-12-30T03:52:50.516385+00:00",
+  "started_at": "2026-12-30T04:17:22.944207+00:00",
+  "updated_at": "2026-12-30T04:17:37.958163+00:00",
   "stations": [
     "intake",
     "spec-writer",
@@ -30,12 +30,17 @@
   "steps": [
     {
       "station": "intake",
-      "status": "failed",
+      "status": "contract_rejected",
       "total_tokens": null
     },
     {
-      "station": "spec-writer",
+      "station": "intake",
       "status": "budget_exceeded",
+      "total_tokens": 0
+    },
+    {
+      "station": "spec-writer",
+      "status": "not_run",
       "total_tokens": 0
     },
     {

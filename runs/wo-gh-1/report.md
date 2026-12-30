@@ -19,8 +19,9 @@ The run ended (budget_exceeded) before the approver step, so no reviews were agg
 
 ## Steps
 
-- intake: failed
-- spec-writer: budget_exceeded
+- intake: contract_rejected
+- intake: budget_exceeded
+- spec-writer: not_run
 - test-writer: not_run
 - builder: not_run
 - checks-gate: not_run

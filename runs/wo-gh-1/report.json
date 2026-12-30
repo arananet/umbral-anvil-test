@@ -9,29 +9,27 @@
   "steps": [
     {
       "station": "intake",
-      "status": "failed",
-      "detail": "Executor failed: command executor exited 1: Traceback (most recent call last):\n  File \"/home/runner/work/_temp/operator-ckub9o29/launcher\", line 452, in <module>\n    main()\n  File \"/home/runner/work/_temp/operator-ckub9o29/launcher\", line 430, in main\n    raise ValueError(\"Incomplete station\")\nValueError: Incomplete station",
-      "duration_ms": 15517.877,
+      "status": "contract_rejected",
+      "detail": "Closed output contract rejected",
+      "duration_ms": 15008.766,
       "cost": 0.25,
-      "artifacts": [
-        "runs/wo-gh-1/intake.packet.md"
-      ],
+      "artifacts": [],
       "configured_model": "gpt-6.3-astra",
       "executed_model": null,
       "executor": {
         "kind": "command",
-        "detail": "/home/runner/work/_temp/operator-ckub9o29/launcher"
+        "detail": "/home/runner/work/_temp/operator-sc0jrjed/launcher"
       },
       "measured_tokens": 2239,
       "budget": 48000,
       "budget_action": "sent",
       "usage": {
         "input_tokens": 332,
-        "output_tokens": 256,
+        "output_tokens": 161,
         "cached_input_tokens": 0,
         "cache_creation_input_tokens": 0,
         "reasoning_tokens": 0,
-        "total_tokens": 588,
+        "total_tokens": 493,
         "input_tokens_includes_cache": true
       },
       "fixed_fee_cents": 25,
@@ -41,15 +39,31 @@
           "reason": null
         }
       ],
-      "usage_complete": false
+      "usage_complete": false,
+      "contract_output": "{\n  \"intake_outcome\": {\n    \"outcome\": \"accepted\"\n  },\n  \"risk\": \"medium\",\n  \"surfaces\": [\n    \"Root index.html static page\",\n    \"Vanilla JavaScript canvas rendering\",\n    \"390x844 monochrome ink forest composition\",\n    \"Procedural bamboo, paper grain and atmospheric depth\",\n    \"Three-layer minimum parallax\",\n    \"Keyboard and touch controls\",\n    \"Player movement, jumping and terrain collision\",\n    \"Start, active, failure, recovery and completion states\",\n    \"Countable objective and visible progress\",\n    \"Live window.__umbral telemetry\",\n    \"Offline runtime with no external assets or dependencies\"\n  ]\n}\n",
+      "validator_error": "Invalid surface values: ['390x844 monochrome ink forest composition', 'Countable objective and visible progress', 'Keyboard and touch controls', 'Live window.__umbral telemetry', 'Offline runtime with no external assets or dependencies', 'Player movement, jumping and terrain collision', 'Procedural bamboo, paper grain and atmospheric depth', 'Root index.html static page', 'Start, active, failure, recovery and completion states', 'Three-layer minimum parallax', 'Vanilla JavaScript canvas rendering']. Must be from ['api', 'content', 'data', 'deploy', 'payments', 'security', 'ui']"
     },
     {
-      "station": "spec-writer",
+      "station": "intake",
       "status": "budget_exceeded",
-      "detail": "Usage required: a previous call did not report token usage",
+      "detail": "Dispatch refused by the pre-call check: station intake 1 earlier call(s) unmeasured and require_usage is set, so it counts as exhausted until measured (partition 50000); no model call was made",
       "duration_ms": 0,
       "cost": null,
       "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null,
+      "budget_outcome": "refused"
+    },
+    {
+      "station": "spec-writer",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
       "executor": null
     },
     {
@@ -236,7 +250,7 @@
     "Missing design system: This pipeline includes interface-producing stations, but the project has no design/DESIGN.md. Define the design system to enable design review."
   ],
   "astra_measured_tokens_total": 0,
-  "base_ref": "a8706b8368ee05c7d26aa2e9604dcfa9899498da",
+  "base_ref": "bc3ad2cdefd81bae2c1d24afcacfa0449e2616a7",
   "evidence": [],
   "cost": {
     "total": 0.25,
@@ -502,7 +516,7 @@
     },
     "stopped": true
   },
-  "run_id": "a68048d8413f452fa786bce830635db2",
+  "run_id": "f4d124542195432a8153f52deacfb840",
   "delivery_state": "unverified",
   "outcome": {
     "practice_review": {},
@@ -539,8 +553,8 @@
     "passed": false
   },
   "checkpoint": {
-    "last_completed_station": "spec-writer",
-    "elapsed_ms": 15685.665,
+    "last_completed_station": "intake",
+    "elapsed_ms": 15079.636,
     "usage_so_far": {
       "input_tokens": null,
       "output_tokens": null,
@@ -570,14 +584,21 @@
     }
   },
   "exit_status": "budget_exceeded",
-  "termination_reason": "Usage required: a previous call did not report token usage before station spec-writer",
+  "termination_reason": "station intake partition exhausted: 1 earlier call(s) unmeasured and require_usage is set, so it counts as exhausted until measured (partition 50000) (efficiency.station_budgets intake 50000); its repair dispatch was refused with zero model calls",
   "budget_death": {
-    "limit": "require_usage",
+    "limit": "station_budget",
     "measured_tokens": null,
     "max_run_tokens": 2000000,
-    "station_in_flight": "spec-writer",
-    "station_usage": null,
-    "station_usage_reason": "the runtime exposed no usage for this station"
+    "station_in_flight": "intake",
+    "station_usage": {
+      "input_tokens": 332,
+      "output_tokens": 161,
+      "cached_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "total_tokens": 493,
+      "input_tokens_includes_cache": true
+    }
   },
   "budgets": {
     "stations": {
@@ -680,7 +701,18 @@
         "unmeasured_calls": 0
       }
     },
-    "outcomes": [],
+    "outcomes": [
+      {
+        "station": "intake",
+        "outcome": "refused",
+        "partition": 50000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "refused_at": "2026-12-30T04:17:37.955093+00:00",
+        "dispatch": "repair",
+        "reason": "1 earlier call(s) unmeasured and require_usage is set, so it counts as exhausted until measured (partition 50000)"
+      }
+    ],
     "source": "per-attempt usage artifacts (token-efficiency), summed per station"
   }
 }

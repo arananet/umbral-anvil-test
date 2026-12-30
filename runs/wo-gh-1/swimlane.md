@@ -1,13 +1,14 @@
 # Swimlane
 
-**Exit status**: budget_exceeded (Usage required: a previous call did not report token usage before station spec-writer)
+**Exit status**: budget_exceeded (station intake partition exhausted: 1 earlier call(s) unmeasured and require_usage is set, so it counts as exhausted until measured (partition 50000) (efficiency.station_budgets intake 50000); its repair dispatch was refused with zero model calls)
 
 **Cost**: $0.2500 (1 of 1 steps measured)
 
 | Station | Status | Duration ms | Artifacts | Cost |
 |---|---|---|---|---|
-| intake | failed | 15517.877 | runs/wo-gh-1/intake.packet.md | 0.25 |
-| spec-writer | budget_exceeded | 0 | - | null |
+| intake | contract_rejected | 15008.766 | - | 0.25 |
+| intake | budget_exceeded | 0 | - | null |
+| spec-writer | not_run | 0 | - | null |
 | test-writer | not_run | 0 | - | null |
 | builder | not_run | 0 | - | null |
 | checks-gate | not_run | 0 | - | null |
