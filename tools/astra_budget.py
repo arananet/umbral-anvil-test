@@ -37,7 +37,7 @@ def validate_profile(profile, budget):
         station_bound(profile, station, budget.rates, 1)
 
 
-MAX_CENTS = 1000
+MAX_CENTS = 1400
 PANEL_OUTPUT = {"reviewer-" + role: (3072 if role in ("design", "ux") else 1536 if role == "tests" else 384)
                 for role in ("design", "tests", "ux", "security", "architecture", "spec")}
 VISUAL_OUTPUT = 1536
