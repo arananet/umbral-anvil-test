@@ -314,6 +314,21 @@ def check_plan(budget, estimates):
         raise ValueError(budget.stop)
 
 
+def require_review_inputs(project, estimates):
+    """Check the same baseline the design gate will read, before opening a ledger."""
+    if "reviewer-design" not in estimates:
+        return
+    from anvil.design import load_design_system
+    for name in ("DESIGN.md", "tokens.json"):
+        path = project / "design" / name
+        if not path.is_file() or path.resolve() != path:
+            raise ValueError("Missing or unsafe design baseline")
+    design = load_design_system(project)
+    if (not design or not design["quality_bars"] or not isinstance(design["tokens"], dict)
+            or not design["tokens"]):
+        raise ValueError("Incomplete design baseline")
+
+
 def main():
     resume = "--recover-builder" in sys.argv
     if os.environ.get("GITHUB_RUN_ATTEMPT", "1") != "1" and not resume:
@@ -358,6 +373,11 @@ def main():
             rates[0] = policy.cap
             budget.money = policy.cap * 1_000_000
             estimates = funded_plan(profile, policy.config, cfg, budget.rates, resume)
+            try:
+                require_review_inputs(Path.cwd(), estimates)
+            except (OSError, ValueError):
+                budget.stop = "Design review requires design/DESIGN.md quality bars and design/tokens.json"
+                raise
             if not resume:
                 check_plan(budget, estimates)
             identity = hashlib.sha256(order_file.read_bytes() + policy.digest.encode() + raw_profile.encode()).hexdigest()
