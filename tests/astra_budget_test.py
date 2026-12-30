@@ -24,6 +24,27 @@ def request():
 
 
 class Meter(unittest.TestCase):
+    def test_design_readiness_before_spending(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp).resolve()
+            design = project / "design"
+            design.mkdir()
+            meter.require_review_inputs(project, {"reviewer-tests": ()})
+            plan = {"reviewer-design": ()}
+            with self.assertRaises(ValueError):
+                meter.require_review_inputs(project, plan)
+            (design / "DESIGN.md").write_text("## Quality Bars\nReadable silhouette")
+            for invalid in ("{", "{}", "[]"):
+                (design / "tokens.json").write_text(invalid)
+                with self.assertRaises(ValueError):
+                    meter.require_review_inputs(project, plan)
+            (design / "tokens.json").write_text('{"ink":"#111111"}')
+            meter.require_review_inputs(project, plan)
+            (design / "DESIGN.md").write_text("# Empty")
+            with self.assertRaises(ValueError):
+                meter.require_review_inputs(project, plan)
+            meter.require_review_inputs(Path(__file__).resolve().parents[1], plan)
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
