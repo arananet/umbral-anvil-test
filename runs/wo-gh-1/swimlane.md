@@ -2,17 +2,16 @@
 
 Routing: 4 reviewers (reduced panel, 2 routed out)
 
-**Exit status**: checks_stopped (Interaction preflight: missing fresh test-writer scenario tests/wo-gh-1.journey.json)
+**Exit status**: checks_stopped (No successful build to replay)
 
-**Cost**: $0.6800 (3 of 3 steps measured)
+**Cost**: $2.3700 (4 of 4 steps measured)
 
 | Station | Status | Duration ms | Artifacts | Cost |
 |---|---|---|---|---|
-| intake | executed | 16433.047 | runs/wo-gh-1/intake.output.md | 0.08 |
-| spec-writer | executed | 77545.574 | runs/wo-gh-1/spec-writer.output.md, runs/wo-gh-1/craft.json | 0.2 |
-| test-writer | failed | 36107.399 | runs/wo-gh-1/test-writer.packet.md | 0.4 |
-| interaction-gate | failed | 0 | - | null |
-| builder | not_run | 0 | - | null |
+| intake | executed | 13206.512 | runs/wo-gh-1/intake.output.md | 0.08 |
+| spec-writer | executed | 78726.209 | runs/wo-gh-1/spec-writer.output.md, runs/wo-gh-1/craft.json | 0.2 |
+| test-writer | executed | 62834.329 | runs/wo-gh-1/test-writer.output.md | 0.4 |
+| builder | failed | 59.824 | runs/wo-gh-1/builder.packet.md | 1.69 |
 | checks-gate | not_run | 0 | - | null |
 | reviewer-spec | not_run | 0 | - | null |
 | reviewer-security | not_run | 0 | - | null |

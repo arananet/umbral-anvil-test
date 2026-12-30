@@ -1,7 +1,7 @@
 # Run Report
 
 Independent outcome checks: not passed (0/2 builder attempts)
-USD dispatch charges this run: $0.68
+USD dispatch charges this run: $2.37
 Delivery evidence: unverified
 Work Order: wo-gh-1
 Title: [Umbral] The brief through the full ANVIL line on Astra
@@ -41,9 +41,8 @@ The run ended (checks_stopped) before the approver step, so no reviews were aggr
 
 - intake: executed
 - spec-writer: executed
-- test-writer: failed
-- interaction-gate: failed
-- builder: not_run
+- test-writer: executed
+- builder: failed
 - checks-gate: not_run
 - reviewer-spec: not_run
 - reviewer-security: not_run
