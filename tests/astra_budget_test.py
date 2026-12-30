@@ -127,6 +127,22 @@ class Meter(unittest.TestCase):
         with self.assertRaises(KeyError):
             check(dict(verified=True, stations={"builder":large}), policy, cfg)
 
+    def test_fund_whole_runtime_contract_before_first_station(self):
+        required = dict(bytes=48000, output_tokens=13000)
+        profile = dict(self.profile, max_input_tokens=52096, max_request_bytes=48000)
+        policy = dict(builder_attempts=2, fixed_fee_cents={"builder":169},
+                      request_requirements={"builder":required})
+        def plan():
+            return meter.funded_plan(profile, policy, self.cfg, (1600, 6000))
+        self.assertEqual(plan()["builder"], (2, 52096, 13000))
+        for key, value in (("bytes", 48001), ("output_tokens", 15000)):
+            with patch.dict(required, {key:value}), self.assertRaises(ValueError):
+                plan()
+        self.meter.requirements = {"builder":dict(bytes=500, output_tokens=25)}
+        with self.assertRaises(meter.RequestRefused):
+            self.meter.request("builder", request(), self.send)
+        self.assertFalse(self.calls)
+
     def test_station_contracts(self):
         self.meter.profile = dict(verified=True, stations={
             "builder": dict(self.profile, max_input_tokens=20), "review": self.profile})
@@ -253,6 +269,22 @@ class Meter(unittest.TestCase):
         with ThreadPoolExecutor(4) as workers:
             self.assertEqual(sum(workers.map(call, range(4))), 1)
         self.assertEqual(self.calls, [40])
+
+    def test_oversized_request_is_not_a_spending_stop(self):
+        start = self.meter.dispatch("/start", self.meter.control, {"station": "builder"}, self.send)
+        session = json.loads(start)
+        raw = dict(request(), input="sensitive text" * 100)
+        with self.assertRaises(meter.RequestRefused):
+            self.meter.dispatch("/responses", session["key"], raw, self.send)
+        result = json.loads(self.meter.dispatch("/finish", self.meter.control, session, self.send))
+        stored = json.loads(self.path.read_text())
+        self.assertEqual(result["stop_kind"], "request_refused")
+        self.assertEqual(result["stop_kind"], stored["stop_kind"])
+        self.assertIn(f"{len(meter.request_body(raw))} bytes", result["stopped"])
+        self.assertIn("maximum 500 bytes", result["stopped"])
+        self.assertNotIn("sensitive", str(stored))
+        self.assertEqual(stored["calls"], [])
+        self.assertFalse(self.calls)
 
     def test_guard_invalid_sessions_and_hosted_tools(self):
         with self.assertRaises(ValueError):

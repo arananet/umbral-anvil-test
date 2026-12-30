@@ -5,7 +5,7 @@ type: bugfix
 status: review
 author: Codex
 created_at: '2026-12-29'
-updated_at: '2026-12-29'
+updated_at: '2026-12-30'
 roles:
   implementer:
   reviewer:
@@ -28,7 +28,11 @@ acceptance_criteria:
 - Reserve a separate visual judge partition within the fixed two-million-token budget.
 - Plan all visual calls with an attested eleven-image contract and reject before dispatch if unfunded.
 - Reserve 9600 input and 1536 output without a cache discount for each of four rounds.
+- Classify byte admission failures separately from station budget exhaustion without leaking request content.
+- Use identical JSON serialization for admission and dispatch.
+- Check operator-declared byte and output requirements before intake and enforce them at dispatch.
 test_plan:
+- Verify pre-dispatch refusal carries measured bytes and ceiling through the session and durable ledger with no reservation.
 - Exercise the visual plan, missing image evidence, price overrun and session boundaries.
 - Run offline broker tests for station selection, cost partitions and invalid receipts.
 - Run hosted policy tests and syntax check the operator setup script.
