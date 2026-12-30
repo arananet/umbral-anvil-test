@@ -1,0 +1,1 @@
+{"schema": "anvil/usage@1", "engine": "responses", "station": "reviewer-tests", "usage": null, "attempts": [{"status": "metering_failed", "reason": "Reservation or provider usage unverified"}]}

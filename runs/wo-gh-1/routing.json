@@ -16,8 +16,8 @@
     }
   ],
   "selected_models": {
-    "reviewer-tests": "review-cheap",
     "reviewer-spec": "review-cheap",
+    "reviewer-tests": "review-cheap",
     "reviewer-design": "review-balanced",
     "reviewer-ux": "review-balanced"
   },

@@ -1,15 +1,15 @@
 {
   "schema": "anvil/run-state@1",
-  "run_id": "e315e3a02b8c4e8982c466aa6559af47",
+  "run_id": "556aa496d507431ab52cbe1af8e7c64c",
   "work_order_id": "wo-gh-1",
   "project": "umbral-anvil-test",
   "pipeline": "sdlc-default",
   "state": "finished",
   "current_station": null,
   "verdict": "gate_failed",
-  "loopbacks": 0,
-  "started_at": "2026-12-30T15:34:18.565140+00:00",
-  "updated_at": "2026-12-30T15:41:20.308644+00:00",
+  "loopbacks": 1,
+  "started_at": "2026-12-30T19:38:04.081716+00:00",
+  "updated_at": "2026-12-30T19:46:34.841261+00:00",
   "stations": [
     "intake",
     "spec-writer",
@@ -55,42 +55,52 @@
     },
     {
       "station": "checks-gate",
-      "status": "not_run",
+      "status": "passed",
       "total_tokens": 0
     },
     {
       "station": "reviewer-spec",
-      "status": "not_run",
-      "total_tokens": 0
+      "status": "executed",
+      "total_tokens": null
     },
     {
       "station": "reviewer-security",
-      "status": "not_run",
+      "status": "routed_out",
       "total_tokens": 0
     },
     {
       "station": "reviewer-tests",
-      "status": "not_run",
-      "total_tokens": 0
+      "status": "failed",
+      "total_tokens": null
     },
     {
       "station": "reviewer-architecture",
-      "status": "not_run",
+      "status": "routed_out",
       "total_tokens": 0
     },
     {
       "station": "reviewer-design",
-      "status": "not_run",
-      "total_tokens": 0
+      "status": "failed",
+      "total_tokens": null
     },
     {
       "station": "reviewer-ux",
-      "status": "not_run",
+      "status": "failed",
+      "total_tokens": null
+    },
+    {
+      "station": "approver",
+      "status": "completed",
       "total_tokens": 0
     },
     {
       "station": "approver",
-      "status": "not_run",
+      "status": "loopback",
+      "total_tokens": 0
+    },
+    {
+      "station": "interaction-gate",
+      "status": "failed",
       "total_tokens": 0
     },
     {
@@ -110,12 +120,12 @@
     }
   ],
   "token_usage": {
-    "calls": 5,
+    "calls": 9,
     "total_tokens": null,
     "measured_calls": 0,
-    "unmeasured_calls": 5
+    "unmeasured_calls": 9
   },
-  "cost": 4.06,
+  "cost": 4.88,
   "export_errors": [],
   "human_required": false,
   "deployment_status": null,

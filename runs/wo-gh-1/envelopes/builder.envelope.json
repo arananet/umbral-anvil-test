@@ -5,29 +5,29 @@
   "work_order_id": "wo-gh-1",
   "artifact_path": "runs/wo-gh-1/builder.output.md",
   "status": "executed",
-  "created_at": "2026-12-30T15:39:39.952023+00:00",
+  "created_at": "2026-12-30T19:43:39.158785+00:00",
   "usage": {
-    "input_tokens": 30304,
-    "output_tokens": 4204,
+    "input_tokens": 23381,
+    "output_tokens": 3414,
     "cached_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "reasoning_tokens": 0,
-    "total_tokens": 34508,
+    "total_tokens": 26795,
     "input_tokens_includes_cache": true
   },
   "tokens": {
-    "input_tokens": 30304,
-    "output_tokens": 4204,
+    "input_tokens": 23381,
+    "output_tokens": 3414,
     "cached_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "reasoning_tokens": 0,
-    "total_tokens": 34508,
+    "total_tokens": 26795,
     "input_tokens_includes_cache": true
   },
   "configured_model": "gpt-6.3-astra",
   "executor": {
     "kind": "command",
-    "detail": "/home/runner/work/_temp/operator-vdyllixr/launcher"
+    "detail": "/home/runner/work/_temp/operator-2hbybje_/launcher"
   },
   "executed_model": null
 }
