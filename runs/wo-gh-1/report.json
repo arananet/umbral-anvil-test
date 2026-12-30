@@ -6,15 +6,14 @@
   "repair_counts": {
     "intake": 0,
     "spec-writer": 0,
-    "test-writer": 0,
-    "builder": 0
+    "test-writer": 2
   },
   "steps": [
     {
       "station": "intake",
       "status": "executed",
       "detail": "Executed by command; outcome: accepted",
-      "duration_ms": 13206.512,
+      "duration_ms": 16583.606,
       "cost": 0.08,
       "artifacts": [
         "runs/wo-gh-1/intake.output.md"
@@ -23,7 +22,7 @@
       "executed_model": null,
       "executor": {
         "kind": "command",
-        "detail": "/home/runner/work/_temp/operator-m9xhft37/launcher"
+        "detail": "/home/runner/work/_temp/operator-ekr68zl_/launcher"
       },
       "measured_tokens": 2239,
       "budget": 48000,
@@ -50,7 +49,7 @@
       "station": "spec-writer",
       "status": "executed",
       "detail": "Executed by command; output written to runs/wo-gh-1/spec-writer.output.md",
-      "duration_ms": 78726.209,
+      "duration_ms": 74931.998,
       "cost": 0.2,
       "artifacts": [
         "runs/wo-gh-1/spec-writer.output.md",
@@ -60,18 +59,18 @@
       "executed_model": null,
       "executor": {
         "kind": "command",
-        "detail": "/home/runner/work/_temp/operator-m9xhft37/launcher"
+        "detail": "/home/runner/work/_temp/operator-ekr68zl_/launcher"
       },
       "measured_tokens": 6275,
       "budget": 48000,
       "budget_action": "sent",
       "usage": {
         "input_tokens": 1602,
-        "output_tokens": 2569,
+        "output_tokens": 2437,
         "cached_input_tokens": 0,
         "cache_creation_input_tokens": 0,
         "reasoning_tokens": 0,
-        "total_tokens": 4171,
+        "total_tokens": 4039,
         "input_tokens_includes_cache": true
       },
       "fixed_fee_cents": 20,
@@ -87,91 +86,91 @@
           "design/reference/umbral.jpg": {
             "composition": {
               "component": "atmosphere",
-              "observation": "The portrait thumbnail concentrates darkness in the upper third. A small figure occupies a narrow horizontal crossing low in a large pale field. The measured top row is 99,105,97 versus 209,216,207 below.",
-              "implementation": "Use the reference's scale contrast and empty paper, adapting the forest to the right as required by the brief. Place the opening figure near 28% width and 76% height, with an irregular forest boundary near 58% width and dark canopy overhead on the right.",
-              "check": "Reject if the opening fills the sky uniformly, centers a large avatar, or leaves no uninterrupted pale expanse between figure and forest."
+              "observation": "A dark upper band gives way to a broad pale field. A very small dark figure occupies the lower portion, with substantial empty space separating it from the canopy.",
+              "implementation": "Use the thumbnail's scale contrast and vertical value distribution, adapting the opening to the brief's right-heavy forest and empty white left. Preserve the tiny figure and generous breathing room through responsive camera framing.",
+              "check": "Reject a uniformly filled opening, a centered hero dominating the frame, or a canopy without a substantial pale field beneath it."
             },
             "geometry": {
               "component": "forest",
-              "observation": "Numerous slender vertical marks descend from an irregular dark upper mass. Their widths, spacing and visible lengths vary. A thin, strongly horizontal crossing contrasts with them. Individual node details are not resolved in the thumbnail.",
-              "implementation": "Generate seeded clumps of slightly inclined segmented bamboo with tapered internodes, uneven node collars, branch forks and pointed leaf sprays. Draw horizontal terrain with broken brush edges and sparse supports.",
-              "check": "Reject evenly spaced straight poles, uninterrupted smooth trunks, a rectangular canopy or terrain indistinguishable from background strokes."
+              "observation": "Numerous narrow, near-vertical stems descend from the canopy at irregular intervals. Their apparent widths and visibility vary. A long, thin horizontal landing surface crosses the lower frame.",
+              "implementation": "Generate seeded clumps of tapered, jointed bamboo with irregular lean, spacing and widths. Build walkable surfaces from narrow brush-painted ledges with visible supporting strokes.",
+              "check": "Reject evenly spaced straight lines, smooth featureless poles, or landing surfaces indistinguishable from background strokes."
             },
             "materials": {
               "component": "atmosphere",
-              "observation": "The pale field is mottled rather than flat. Vertical strokes vary in opacity and dissolve into soft grey patches. The supplied palette has slight channel differences.",
-              "implementation": "Translate the measured values into equal-channel greys only. Generate a seeded paper-fibre tile, stippled dry-brush stamps and translucent wash masks locally on offscreen canvases; composite grain across the entire visible canvas.",
-              "check": "Reject clean solid vector fills, uniform white voids, repeated obvious texture tiles or any visibly tinted pixel."
+              "observation": "The pale field is mottled rather than flat. Dark marks have uneven density, and distant forms dissolve into soft grey.",
+              "implementation": "Generate local grayscale paper grain, translucent wash masks and dry-brush stamps in offscreen canvases. Composite a subtle grain pass across the entire finished frame.",
+              "check": "Reject pristine white fills, mechanically sharp outlines, repeated obvious texture tiles or noise strong enough to obscure the figure."
             },
             "lighting": {
               "component": "atmosphere",
-              "observation": "Dark overhead foliage gives way to increasingly pale verticals and luminous mist toward the middle and bottom. Distant silhouettes are much less distinct than the crossing.",
-              "implementation": "Separate four ink planes with feathered white fog bands and layer-specific value ranges. Fade lower distant culms into paper while retaining dark near silhouettes and playable edges.",
-              "check": "Reject equally black distant and near stalks, a hard horizontal fog cutoff or a figure lost against a dark wall."
+              "observation": "The measured upper row is dark at 99, 105, 97, while the middle and lower rows range from 204 to 216. The thumbnail shows stronger darks above and luminous mist below.",
+              "implementation": "Build a dark layered crown over a bright paper ground. Fade distant stems into vertically graded white fog. Convert all tonal references to neutral luminance, overriding the measured palette's slight chroma.",
+              "check": "Reject a dark floor competing with the canopy, equally dark stems at every depth, or any visibly tinted canvas pixels."
             },
             "technique": {
               "component": "interface",
-              "observation": "Small light marks sit against the dark top area, a short light hint appears below them, and pale circular controls sit near the bottom corners. Exact text and symbols are not reliably legible.",
-              "implementation": "Draw original monochrome brush-ring buttons and directional glyphs on canvas, with compact system-font labels backed by a contrasting paper or ink wash. Localize hints to the active input mode and available screen space.",
-              "check": "Reject illegible low-contrast text, oversized opaque HUD panels, clipped touch buttons or desktop key prompts remaining as the only guidance on touch."
+              "observation": "Small symbols occupy the upper edge, a short line of text sits against the dark upper field, and faint circular control marks appear along the bottom. The central view remains largely unobstructed.",
+              "implementation": "Draw original brush-ring control icons and restrained grayscale lettering using local system fonts. Place concise input-specific hints in clear margins with contrasting ink or paper backing.",
+              "check": "Reject large opaque HUD panels, illegible pale-on-pale hints, clipped touch rings or controls covering the figure's landing route."
             }
           }
         },
         "approaches": [
           {
-            "name": "Seeded brush atlas and cached world chunks",
-            "tradeoff": "Generate original brush stamps and reusable bamboo parts at load, then paint deterministic offscreen chunks per depth plane. Bounded caching keeps scrolling latency low and preserves layered wash detail. Chunk seams, resize invalidation and memory budgeting add maintenance work, but no asset pipeline or dependencies are required.",
-            "validation": "Inspect opening and forest frames at portrait and landscape sizes for visible repetition, seams and loss of ink detail. Traverse the entire route twice, checking camera smoothness, bounded cache size, all five pickups and deterministic telemetry.",
+            "name": "Seeded Canvas 2D ink atlas and streamed depth strips",
+            "tradeoff": "Generate original brush stamps and short reusable forest strips locally, then composite cached planes with moving fog and a fixed paper overlay. Staged generation limits startup latency; bounded strip recycling keeps frame cost low. Carefully seeded variation avoids visible repetition. One renderer and shared world geometry simplify maintenance and delivery without dependencies.",
+            "validation": "Inspect opening balance, close bamboo joints, canopy density, grain and fog at multiple aspect ratios. Traverse the full route while checking strip seams, frame pacing, distinct plane displacement, readable silhouettes and all telemetry gates.",
             "scores": {
               "fidelity": 5,
               "performance": 5,
               "maintainability": 4,
-              "delivery": 4
+              "delivery": 5
             }
           },
           {
-            "name": "Immediate-mode procedural ink scene",
-            "tradeoff": "Render visible culms, brush paths, leaves and terrain directly from a seeded scene graph each frame, using only a cached paper texture and small stamp masks. Simpler resizing and fewer cache states reduce maintenance and delivery risk. Dense leaf overdraw raises frame latency on touch devices, forcing lower detail or fewer translucent passes.",
-            "validation": "Profile the densest scrolling section on a small viewport, compare silhouette and wash richness against the opening, and reject visible frame stalls, input lag, texture shimmer or reduced canopy density. Run the same traversal and telemetry checks.",
+            "name": "Canvas 2D retained brush scene with adaptive redraw",
+            "tradeoff": "Store individual procedural culms, leaf sprays, washes and terrain as seeded world objects. Cull by viewport and redraw visible groups with cached brush primitives. Offers precise local composition and flexible depth transitions with little initial baking, but dense crowns increase per-frame latency and require more tuning, culling logic and device testing.",
+            "validation": "Compare the densest interior against the opening for ink quality and depth. Stress simultaneous touch input and jumping while crossing clump boundaries. Check that adaptive detail never removes node rings, canopy mass or landing edges; repeat telemetry and completion tests.",
             "scores": {
-              "fidelity": 4,
+              "fidelity": 5,
               "performance": 3,
-              "maintainability": 5,
-              "delivery": 5
+              "maintainability": 4,
+              "delivery": 4
             }
           }
         ],
-        "selected": "Seeded brush atlas and cached world chunks",
+        "selected": "Seeded Canvas 2D ink atlas and streamed depth strips",
         "components": {
           "atmosphere": {
             "criterion": "Ink wash and fog separate foreground, middle distance and background.",
-            "observation": "Soft pale middle and lower fields separate fading vertical marks from a dense dark upper mass. The opening's right-weighted forest is a brief-driven adaptation.",
-            "implementation": "Use generated grayscale paper, pooled-ink stamps and irregular mist masks. Cache four depth planes moving at 0.14, 0.38, 0.72 and 1.16 times camera displacement. Increase surrounding bamboo density and overhead cover as the player enters, retaining luminous gaps.",
-            "check": "Reject flat scrolling wallpaper, motionless depth planes, hard gradient bands, grain absent from the white field or fog obscuring the route."
+            "observation": "The thumbnail's dark crown, progressively paler stems and diffuse lower field create depth without strong outlines. Its measured contrast is 67.6.",
+            "implementation": "Use seeded procedural canvas assets: paper fibers, irregular wash clouds and four independently scrolling forest planes at 0.16, 0.38, 0.68 and 1.12 camera speed. Interleave translucent white fog, increasing density behind distant planes. Gradually surround the player with forest as the camera advances.",
+            "check": "Reject a flat wallpaper moving as one sheet, abrupt rectangular fog boundaries, a blank untextured white field or foreground ink that hides the player. Compare the opening and interior at portrait and landscape sizes."
           },
           "figure": {
             "criterion": "Readable pose, limbs and clothing silhouette at game scale.",
-            "observation": "A tiny dark humanlike silhouette interrupts the pale lower crossing. Its detailed clothing and limbs are unresolved; the following costume is an original interpretation.",
-            "implementation": "Draw an original articulated ink figure with a small head, flared coat, trailing scarf, separate bent arms and alternating legs. Use tapered brush polygons, dark feet and a sparse contact shadow. Keep visual height near 4% of viewport height with a legibility floor on small displays. Animate idle, stride, rise and landing.",
-            "check": "Reject a dot, stick placeholder, fused legs throughout walking, floating feet, unchanged airborne pose or an avatar enlarged enough to dominate the opening."
+            "observation": "The thumbnail shows a small dark, leaning figure against pale space on a narrow horizontal support. Fine costume details cannot be established at this resolution.",
+            "implementation": "Create an original procedural ink sprite with a distinct head, bent torso, flared coat hem, alternating legs and reaching arms. Animate grounded stride, idle weight shift, ascent and landing. Keep the silhouette small relative to the forest but enforce a readable minimum screen size and a pale local backdrop.",
+            "check": "Reject a dot, stick placeholder, merged rectangular body, sliding static pose, feet detached from the ledge or a silhouette lost against dark bamboo at any viewport."
           },
           "forest": {
             "criterion": "Segmented bamboo, varied clumps and a canopy with distinct depth planes.",
-            "observation": "The reference shows close-packed unequal vertical strokes fading into mist beneath a ragged dark crown. Segmentation and leaf anatomy are specified by the brief rather than resolved in the thumbnail.",
-            "implementation": "Generate original bamboo assets with seeded clump roots, divergent lean, bowed tapered internodes, double-stroked node rings, narrow highlights, split branchlets and clustered lanceolate leaves. Layer pale distant reedlike marks, washed middle culms, dense dark near clumps and occasional foreground leaves. Keep the first frame's left field open.",
-            "check": "Reject bare columns, generic tree trunks, identical stalk spacing, missing visible node collars on near culms, a solid canopy slab or foreground foliage continuously hiding the player."
+            "observation": "The thumbnail shows dense narrow vertical growth, lighter receding stems and a nearly continuous dark overhead mass. Individual node anatomy is not reliably resolved; segmented bamboo is required by the brief.",
+            "implementation": "Generate original reusable ink stamps for tapered internodes, swollen node rings, fine branching twigs and pointed leaf clusters. Assemble irregular fan-shaped clumps with shared roots, broken edges, overlapping crowns and distinct grayscale ranges. Begin with a commanding right-hand wall and reveal deeper stands during traversal.",
+            "check": "Reject smooth generic tree trunks, bare repeated poles, uniform picket spacing, a solid black canopy rectangle or identical silhouettes repeated across planes. Nearby culms must visibly show joints and leaves."
           },
           "ground": {
             "criterion": "Visible contact with traversable terrain and readable landing edges.",
-            "observation": "A thin dark crossing with a rough lower edge anchors the small figure. Sparse vertical supports and pale space underneath separate it from the background.",
-            "implementation": "Generate uneven ink ridges and narrow bamboo footbridges with bound ends, broken bristle undersides and sparse support strokes. Derive visible upper contours and collision surfaces from the same world coordinates. Start on an unobstructed pale path, then introduce reachable stepped ledges and one-way crossings inside the forest.",
-            "check": "Reject invisible collision shelves, feet visibly above or below the landing line, decorative platforms mistaken for solid ground or jumps that cannot reach a required pickup."
+            "observation": "A narrow dark-edged platform and faint marks below it provide a clear horizontal footing within the otherwise washed-out lower field.",
+            "implementation": "Use the same world-space top segments for collision and painted ledges. Draw broken ink lips, pale wash undersides, sparse bamboo supports and small contact shadows. Start with uninterrupted ground, then introduce reachable stepped platforms and forgiving recovery below gaps.",
+            "check": "Reject invisible collision surfaces, floating feet, ambiguous landing lips, impossible jumps or decoration mistaken for a platform. Verify every objective remains reachable on narrow and wide layouts."
           },
           "interface": {
             "criterion": "Legible illustrated controls and localized hints appropriate for the input device.",
-            "observation": "The thumbnail uses unobtrusive top information and bottom-corner circular controls. Exact labels are unresolved.",
-            "implementation": "Draw original brush-ring arrow and jump controls with at least 48 CSS-pixel touch targets and safe-area padding. Show 'Gather 5 fallen leaves', an illustrated leaf counter and a concise start hint. Switch between keyboard and touch instructions on actual input, placing contextual jump hints near the first ledge. Reflow title, counter and controls independently of the world camera.",
-            "check": "Reject missing objective text, a counter invisible on white or ink, overlapping controls, touch targets covering landings, keyboard-only instructions on touch or a completion state without visible confirmation."
+            "observation": "The thumbnail uses modest top-edge indicators, a compact instruction line and faint circular bottom controls rather than a dominant interface. Exact reference wording is not reliably legible.",
+            "implementation": "Draw original arrow and jump glyphs inside imperfect ink rings. Show keyboard hints for arrows and Space or touch hints beside the relevant controls, switching on actual input. Use a compact title, a five-leaf objective counter and a completion inscription. Reserve safe-area margins and at least 44 CSS pixels per touch target.",
+            "check": "Reject keyboard-only instructions on touch, tiny or overlapping hit targets, unreadable progress, a hidden completion state or controls obscuring the next landing. Verify simultaneous movement and jump with two touches."
           }
         }
       },
@@ -202,29 +201,27 @@
     },
     {
       "station": "test-writer",
-      "status": "executed",
-      "detail": "Executed by command; output written to runs/wo-gh-1/test-writer.output.md",
-      "duration_ms": 62834.329,
+      "status": "contract_rejected",
+      "detail": "Closed output contract rejected",
+      "duration_ms": 65494.431,
       "cost": 0.4,
-      "artifacts": [
-        "runs/wo-gh-1/test-writer.output.md"
-      ],
+      "artifacts": [],
       "configured_model": "gpt-6.3-astra",
       "executed_model": null,
       "executor": {
         "kind": "command",
-        "detail": "/home/runner/work/_temp/operator-m9xhft37/launcher"
+        "detail": "/home/runner/work/_temp/operator-ekr68zl_/launcher"
       },
-      "measured_tokens": 7863,
+      "measured_tokens": 7848,
       "budget": 48000,
       "budget_action": "sent",
       "usage": {
-        "input_tokens": 3390,
-        "output_tokens": 4846,
+        "input_tokens": 3349,
+        "output_tokens": 4610,
         "cached_input_tokens": 0,
         "cache_creation_input_tokens": 0,
         "reasoning_tokens": 0,
-        "total_tokens": 8236,
+        "total_tokens": 7959,
         "input_tokens_includes_cache": true
       },
       "fixed_fee_cents": 40,
@@ -235,37 +232,96 @@
         }
       ],
       "usage_complete": false,
-      "red_check": {
-        "commands": [
-          "npm --prefix tools/checks ci",
-          "node tools/checks/umbral_check.mjs"
-        ],
-        "exit_codes": [
-          0,
-          1
-        ],
-        "red": true
-      }
+      "contract_output": "{\"entry\": \"#home\", \"hud\": {\"current\": \"goalCollected\", \"source\": \"__umbral\", \"total\": \"goalTotal\", \"visible\": \"#objective-count\"}, \"changed\": {\"actions\": [{\"click\": \"#start\"}], \"visible\": \"#playing\", \"text\": \"Gather five bamboo leaves\"}, \"failure\": {\"actions\": [{\"hold\": {\"keys\": [\"ArrowRight\"], \"touch\": [\"#right\"], \"ms\": 4300}}], \"visible\": \"#lost\", \"text\": \"Missed the landing\"}, \"recovery\": {\"actions\": [{\"click\": \"#retry\"}, {\"hold\": {\"keys\": [\"ArrowRight\"], \"touch\": [\"#right\"], \"ms\": 2350}}, {\"hold\": {\"keys\": [\"ArrowRight\", \"Space\"], \"touch\": [\"#right\", \"#jump\"], \"ms\": 850}}, {\"wait_ms\": 350}], \"visible\": \"#recovered\", \"text\": \"First bamboo leaf gathered\"}, \"complete\": {\"actions\": [{\"hold\": {\"keys\": [\"ArrowRight\"], \"touch\": [\"#right\"], \"ms\": 650}}, {\"hold\": {\"keys\": [\"ArrowRight\", \"Space\"], \"touch\": [\"#right\", \"#jump\"], \"ms\": 900}}, {\"wait_ms\": 250}, {\"hold\": {\"keys\": [\"ArrowRight\"], \"touch\": [\"#right\"], \"ms\": 650}}, {\"hold\": {\"keys\": [\"ArrowRight\", \"Space\"], \"touch\": [\"#right\", \"#jump\"], \"ms\": 900}}, {\"wait_ms\": 250}, {\"hold\": {\"keys\": [\"ArrowRight\"], \"touch\": [\"#right\"], \"ms\": 650}}, {\"hold\": {\"keys\": [\"ArrowRight\", \"Space\"], \"touch\": [\"#right\", \"#jump\"], \"ms\": 900}}, {\"wait_ms\": 250}, {\"hold\": {\"keys\": [\"ArrowRight\"], \"touch\": [\"#right\"], \"ms\": 650}}, {\"hold\": {\"keys\": [\"ArrowRight\", \"Space\"], \"touch\": [\"#right\", \"#jump\"], \"ms\": 900}}, {\"wait_ms\": 500}], \"visible\": \"#won\", \"text\": \"All five bamboo leaves gathered\"}}",
+      "validator_error": "expected entry, changed, failure, recovery and complete"
     },
     {
-      "station": "builder",
-      "status": "failed",
-      "detail": "Executor failed: command executor exited 1: Traceback (most recent call last):\n  File \"/home/runner/work/_temp/operator-m9xhft37/launcher\", line 511, in <module>\n    main()\n  File \"/home/runner/work/_temp/operator-m9xhft37/launcher\", line 456, in main\n    raise ValueError(\"Unbound station\")\nValueError: Unbound station",
-      "duration_ms": 59.824,
-      "cost": 1.69,
-      "artifacts": [
-        "runs/wo-gh-1/builder.packet.md"
-      ],
-      "configured_model": "claude-opus-5-5",
+      "station": "test-writer",
+      "status": "contract_rejected",
+      "detail": "Closed output contract rejected",
+      "duration_ms": 70159.943,
+      "cost": 0.4,
+      "artifacts": [],
+      "configured_model": "gpt-6.3-astra",
       "executed_model": null,
       "executor": {
         "kind": "command",
-        "detail": "/home/runner/work/_temp/operator-m9xhft37/launcher"
+        "detail": "/home/runner/work/_temp/operator-ekr68zl_/launcher"
       },
-      "measured_tokens": 12535,
+      "measured_tokens": 8347,
       "budget": 48000,
       "budget_action": "sent",
-      "fixed_fee_cents": 169
+      "usage": {
+        "input_tokens": 3349,
+        "output_tokens": 5270,
+        "cached_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 8619,
+        "input_tokens_includes_cache": true
+      },
+      "fixed_fee_cents": 40,
+      "attempts": [
+        {
+          "status": "completed",
+          "reason": null
+        }
+      ],
+      "usage_complete": false,
+      "repair_attempt": 1,
+      "repair_feedback": "expected entry, changed, failure, recovery and complete",
+      "contract_output": "{\"entry\": \"#start\", \"objective\": {\"current\": \"goalCollected\", \"source\": \"__umbral\", \"total\": \"goalTotal\", \"visible\": \"#objective-count\"}, \"changed\": {\"actions\": [{\"click\": \"#start\"}, {\"wait_ms\": 400}], \"visible\": \"#gathering\", \"text\": \"Gather five leaves\"}, \"failure\": {\"actions\": [{\"hold\": {\"keys\": [\"ArrowRight\"], \"touch\": [\"#right\"], \"ms\": 2200}}, {\"wait_ms\": 1200}], \"visible\": \"#missed-landing\", \"text\": \"Missed the landing\"}, \"recovery\": {\"actions\": [{\"click\": \"#retry\"}, {\"hold\": {\"keys\": [\"ArrowRight\"], \"touch\": [\"#right\"], \"ms\": 700}}, {\"hold\": {\"keys\": [\"ArrowRight\", \"Space\"], \"touch\": [\"#right\", \"#jump\"], \"ms\": 350}}, {\"hold\": {\"keys\": [\"ArrowRight\"], \"touch\": [\"#right\"], \"ms\": 450}}, {\"wait_ms\": 600}], \"visible\": \"#first-leaf\", \"text\": \"First leaf gathered\"}, \"complete\": {\"actions\": [{\"hold\": {\"keys\": [\"ArrowRight\", \"Space\"], \"touch\": [\"#right\", \"#jump\"], \"ms\": 350}}, {\"hold\": {\"keys\": [\"ArrowRight\"], \"touch\": [\"#right\"], \"ms\": 650}}, {\"hold\": {\"keys\": [\"ArrowRight\", \"Space\"], \"touch\": [\"#right\", \"#jump\"], \"ms\": 350}}, {\"hold\": {\"keys\": [\"ArrowRight\"], \"touch\": [\"#right\"], \"ms\": 650}}, {\"hold\": {\"keys\": [\"ArrowRight\", \"Space\"], \"touch\": [\"#right\", \"#jump\"], \"ms\": 350}}, {\"hold\": {\"keys\": [\"ArrowRight\"], \"touch\": [\"#right\"], \"ms\": 650}}, {\"hold\": {\"keys\": [\"ArrowRight\", \"Space\"], \"touch\": [\"#right\", \"#jump\"], \"ms\": 350}}, {\"hold\": {\"keys\": [\"ArrowRight\"], \"touch\": [\"#right\"], \"ms\": 550}}, {\"wait_ms\": 1200}], \"visible\": \"#all-leaves\", \"text\": \"All five leaves gathered\"}}",
+      "validator_error": "expected entry, changed, failure, recovery and complete"
+    },
+    {
+      "station": "test-writer",
+      "status": "failed",
+      "detail": "Executor failed: command executor exited 1: Traceback (most recent call last):\n  File \"/home/runner/work/_temp/operator-ekr68zl_/launcher\", line 511, in <module>\n    main()\n  File \"/home/runner/work/_temp/operator-ekr68zl_/launcher\", line 489, in main\n    raise ValueError(\"Incomplete station\")\nValueError: Incomplete station",
+      "duration_ms": 21420.521,
+      "cost": 0.4,
+      "artifacts": [
+        "runs/wo-gh-1/test-writer.packet.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "/home/runner/work/_temp/operator-ekr68zl_/launcher"
+      },
+      "measured_tokens": 8373,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 3349,
+        "output_tokens": 1060,
+        "cached_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 4409,
+        "input_tokens_includes_cache": true
+      },
+      "fixed_fee_cents": 40,
+      "attempts": [
+        {
+          "status": "completed",
+          "reason": null
+        }
+      ],
+      "usage_complete": false,
+      "repair_attempt": 2,
+      "repair_feedback": "expected entry, changed, failure, recovery and complete",
+      "contract_output": null
+    },
+    {
+      "station": "builder",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
     },
     {
       "station": "checks-gate",
@@ -389,7 +445,7 @@
       "executor": null
     }
   ],
-  "verdict": "gate_failed",
+  "verdict": "failed",
   "human_required": false,
   "max_loopbacks": 2,
   "loopbacks": 0,
@@ -405,7 +461,7 @@
         "reviewer-design",
         "reviewer-ux"
       ],
-      "rule": "The run ended (checks_stopped) before the approver step, so no reviews were aggregated into a verdict.",
+      "rule": "The run ended (error) before the approver step, so no reviews were aggregated into a verdict.",
       "reliability": {
         "required": 4,
         "completed": 0,
@@ -426,12 +482,12 @@
   "warnings": [
     "Missing design system: This pipeline includes interface-producing stations, but the project has no design/DESIGN.md. Define the design system to enable design review."
   ],
-  "astra_measured_tokens_total": 12535,
-  "base_ref": "bd46e14422cfd664e74a4e1697fcc58f3ccdf7de",
+  "astra_measured_tokens_total": 0,
+  "base_ref": "f0c5ee262d02ec3aacb103d646cdc007a161e538",
   "evidence": [],
   "cost": {
-    "total": 2.37,
-    "measured_steps": 4,
+    "total": 1.48,
+    "measured_steps": 5,
     "unmeasured_steps": 0,
     "stations": {
       "intake": {
@@ -453,15 +509,15 @@
       "test-writer": {
         "partition": 244000,
         "consumed": null,
-        "amount": 0.4,
+        "amount": 1.2,
         "priced": true,
         "source": "operator fee schedule",
         "label": "fixed USD dispatch fees"
       },
       "builder": {
         "partition": 676000,
-        "consumed": null,
-        "amount": 1.69,
+        "consumed": 0,
+        "amount": 0.0,
         "priced": true,
         "source": "operator fee schedule",
         "label": "fixed USD dispatch fees"
@@ -644,8 +700,8 @@
     "reasoning_tokens": null,
     "total_tokens": null,
     "measured_calls": 0,
-    "unmeasured_calls": 4,
-    "calls": 4,
+    "unmeasured_calls": 5,
+    "calls": 5,
     "retries": 0,
     "complete": false,
     "by_station": {
@@ -660,19 +716,14 @@
         "total_tokens": null
       },
       "test-writer": {
-        "calls": 1,
-        "measured_calls": 0,
-        "total_tokens": null
-      },
-      "builder": {
-        "calls": 1,
+        "calls": 3,
         "measured_calls": 0,
         "total_tokens": null
       }
     },
     "by_model": {
       "unreported": {
-        "calls": 4,
+        "calls": 5,
         "measured_calls": 0,
         "total_tokens": null
       }
@@ -708,7 +759,7 @@
     },
     "stopped": false
   },
-  "run_id": "8b39234aa941452da107b5dc9f6fcb5d",
+  "run_id": "b983ad94d9d148deb6668a916f66eaef",
   "delivery_state": "unverified",
   "outcome": {
     "practice_review": {},
@@ -727,8 +778,7 @@
     "order_spent_cents": {
       "intake": 8,
       "spec-writer": 20,
-      "test-writer": 40,
-      "builder": 169
+      "test-writer": 120
     },
     "station_cents": {
       "builder": 338,
@@ -748,8 +798,8 @@
     "passed": false
   },
   "checkpoint": {
-    "last_completed_station": "builder",
-    "elapsed_ms": 165228.881,
+    "last_completed_station": "test-writer",
+    "elapsed_ms": 248802.744,
     "usage_so_far": {
       "input_tokens": null,
       "output_tokens": null,
@@ -758,8 +808,8 @@
       "reasoning_tokens": null,
       "total_tokens": null,
       "measured_calls": 0,
-      "unmeasured_calls": 4,
-      "calls": 4,
+      "unmeasured_calls": 5,
+      "calls": 5,
       "retries": 0,
       "complete": false,
       "by_station": {
@@ -774,27 +824,22 @@
           "total_tokens": null
         },
         "test-writer": {
-          "calls": 1,
-          "measured_calls": 0,
-          "total_tokens": null
-        },
-        "builder": {
-          "calls": 1,
+          "calls": 3,
           "measured_calls": 0,
           "total_tokens": null
         }
       },
       "by_model": {
         "unreported": {
-          "calls": 4,
+          "calls": 5,
           "measured_calls": 0,
           "total_tokens": null
         }
       }
     }
   },
-  "exit_status": "checks_stopped",
-  "termination_reason": "No successful build to replay",
+  "exit_status": "error",
+  "termination_reason": "Executor failed: command executor exited 1: Traceback (most recent call last):\n  File \"/home/runner/work/_temp/operator-ekr68zl_/launcher\", line 511, in <module>\n    main()\n  File \"/home/runner/work/_temp/operator-ekr68zl_/launcher\", line 489, in main\n    raise ValueError(\"Incomplete station\")\nValueError: Incomplete station",
   "budgets": {
     "stations": {
       "intake": {
@@ -815,15 +860,15 @@
         "partition": 244000,
         "consumed": null,
         "measured_tokens": 0,
-        "calls": 1,
-        "unmeasured_calls": 1
+        "calls": 3,
+        "unmeasured_calls": 3
       },
       "builder": {
         "partition": 676000,
-        "consumed": null,
+        "consumed": 0,
         "measured_tokens": 0,
-        "calls": 1,
-        "unmeasured_calls": 1
+        "calls": 0,
+        "unmeasured_calls": 0
       },
       "reviewer-spec": {
         "partition": 100000,
@@ -896,7 +941,28 @@
         "unmeasured_calls": 0
       }
     },
-    "outcomes": [],
+    "outcomes": [
+      {
+        "station": "test-writer",
+        "outcome": "proceeded_unmeasured",
+        "partition": 244000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "unmeasured_calls": 1,
+        "dispatch": "repair",
+        "checked_at": "2026-12-30T05:52:45.533095+00:00"
+      },
+      {
+        "station": "test-writer",
+        "outcome": "proceeded_unmeasured",
+        "partition": 244000,
+        "consumed": null,
+        "measured_tokens": 0,
+        "unmeasured_calls": 2,
+        "dispatch": "repair",
+        "checked_at": "2026-12-30T05:53:55.695616+00:00"
+      }
+    ],
     "source": "per-attempt usage artifacts (token-efficiency), summed per station"
   }
 }
