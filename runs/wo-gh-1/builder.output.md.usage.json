@@ -1,0 +1,1 @@
+{"schema": "anvil/usage@1", "engine": "codex", "station": "builder", "usage": null, "attempts": [{"status": "budget_exceeded", "reason": "Unverified provider usage or unsupported request"}]}

@@ -1,37 +1,35 @@
-const { test, expect } = require('@playwright/test');
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
-const entry = process.env.UMBRAL_URL || process.env.BASE_URL || '/index.html';
-const observations = new WeakMap();
+const journey = JSON.parse(readFileSync(resolve(process.cwd(), 'tests/wo-gh-1.journey.json'), 'utf8'));
+const problems = new WeakMap();
+
+test.use({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
 
 async function state(page) {
   return page.evaluate(() => {
     const u = window.__umbral;
     return {
-      started: u.started,
-      playerX: u.playerX,
-      playerY: u.playerY,
-      layers: u.layers,
-      goalTotal: u.goalTotal,
-      goalCollected: u.goalCollected,
-      consoleErrors: u.consoleErrors
+      started: u.started, playerX: u.playerX, playerY: u.playerY,
+      layers: u.layers, goalTotal: u.goalTotal,
+      goalCollected: u.goalCollected, consoleErrors: u.consoleErrors,
+      canStart: typeof u.start === 'function'
     };
   });
 }
 
-async function settle(page, frames = 3) {
+async function frames(page, count = 3) {
   await page.evaluate(n => new Promise(resolve => {
-    function tick() {
-      if (--n <= 0) resolve();
-      else requestAnimationFrame(tick);
-    }
+    function tick() { if (--n <= 0) resolve(); else requestAnimationFrame(tick); }
     requestAnimationFrame(tick);
-  }), frames);
+  }), count);
 }
 
 async function start(page) {
   await page.evaluate(() => { window.__umbral.start(); });
   await expect.poll(async () => (await state(page)).started).toBe(true);
-  await settle(page);
+  await frames(page);
 }
 
 async function hold(page, keys, ms) {
@@ -47,303 +45,258 @@ async function hold(page, keys, ms) {
   }
 }
 
-async function expectCounter(page) {
-  const counter = page.locator('#objective-count');
-  await expect(counter).toBeVisible();
-  await expect.poll(async () => page.evaluate(() => {
-    const u = window.__umbral;
-    const node = document.querySelector('#objective-count');
-    if (!node) return false;
-    const text = node.innerText.replace(/\s+/g, ' ').trim();
-    const match = text.match(/(?:^|\D)(\d+)\s*\/\s*(\d+)(?:\D|$)/);
-    return !!match && Number(match[1]) === u.goalCollected && Number(match[2]) === u.goalTotal;
-  })).toBe(true);
+async function playActions(page, actions) {
+  for (const action of actions) {
+    if ('click' in action) await page.locator(action.click).click();
+    else if ('tap' in action) await page.locator(action.tap).tap();
+    else if ('press' in action) await page.keyboard.press(action.press);
+    else if ('wait_ms' in action) await page.waitForTimeout(action.wait_ms);
+    else if ('hold' in action) await hold(page, action.hold.keys, action.hold.ms);
+    else throw new Error('Unknown journey action: ' + JSON.stringify(action));
+  }
 }
 
-async function sampleFrame(page) {
+async function checkProgress(page) {
+  const hud = page.locator(journey.progress.visible);
+  await expect(hud).toBeVisible();
+  await expect.poll(async () => {
+    const s = await state(page);
+    const text = (await hud.innerText()).replace(/\s+/g, '');
+    return text === `${s.goalCollected}/${s.goalTotal}`;
+  }).toBe(true);
+  const s = await state(page);
+  expect(Number.isInteger(s.goalCollected)).toBe(true);
+  expect(s.goalCollected).toBeGreaterThanOrEqual(0);
+  expect(s.goalCollected).toBeLessThanOrEqual(s.goalTotal);
+  return s;
+}
+
+async function sampleCanvas(page) {
   return page.evaluate(() => {
-    const candidates = Array.from(document.querySelectorAll('canvas')).filter(c => {
+    const canvases = [...document.querySelectorAll('canvas')].filter(c => {
       const r = c.getBoundingClientRect();
-      const s = getComputedStyle(c);
-      return c.width > 0 && c.height > 0 && r.width > 0 && r.height > 0 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0;
-    });
-    if (!candidates.length) throw new Error('No visible rendered canvas');
-    const area = c => {
-      const r = c.getBoundingClientRect();
-      return r.width * r.height;
-    };
-    candidates.sort((a, b) => area(b) - area(a));
-    const main = candidates[0];
-    let samples = 0, colored = 0, maxChroma = 0, ink = 0, paper = 0, mainSamples = 0;
-    for (const canvas of candidates) {
-      const readback = document.createElement('canvas');
-      readback.width = canvas.width;
-      readback.height = canvas.height;
-      const ctx = readback.getContext('2d', { willReadFrequently: true });
-      ctx.drawImage(canvas, 0, 0);
-      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const dx = Math.max(1, Math.floor(canvas.width / 400));
-      const dy = Math.max(1, Math.floor(canvas.height / 260));
-      for (let y = 0; y < canvas.height; y += dy) {
-        for (let x = 0; x < canvas.width; x += dx) {
-          const i = 4 * (y * canvas.width + x);
-          const alpha = data[i + 3] / 255;
-          if (!alpha) continue;
-          const r = data[i], g = data[i + 1], b = data[i + 2];
-          const chroma = (Math.max(r, g, b) - Math.min(r, g, b)) * alpha;
-          maxChroma = Math.max(maxChroma, chroma);
-          if (chroma > 3) colored++;
-          samples++;
-          if (canvas === main) {
-            mainSamples++;
-            const value = (r + g + b) / 3 * alpha + 255 * (1 - alpha);
-            if (value < 110) ink++;
-            if (value > 200) paper++;
-          }
-        }
+      const style = getComputedStyle(c);
+      return c.width > 0 && c.height > 0 && r.width > 0 && r.height > 0 && style.visibility !== 'hidden' && style.display !== 'none' && Number(style.opacity) > 0;
+    }).sort((a,b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight);
+    if (!canvases.length) throw new Error('No visible rendered canvas');
+    const source = canvases[0];
+    const copy = document.createElement('canvas');
+    copy.width = source.width;
+    copy.height = source.height;
+    const ctx = copy.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, copy.width, copy.height);
+    ctx.drawImage(source, 0, 0);
+    const { width: w, height: h } = copy;
+    const pixels = ctx.getImageData(0, 0, w, h).data;
+    const step = Math.max(1, Math.floor(Math.sqrt(w * h / 250000)));
+    let count = 0, colored = 0, worst = 0, dark = 0, pale = 0, mid = 0;
+    let left = 0, right = 0, leftN = 0, rightN = 0;
+    const values = new Set();
+    for (let y = 0; y < h; y += step) {
+      for (let x = 0; x < w; x += step) {
+        const i = (y * w + x) * 4;
+        const r = pixels[i], g = pixels[i+1], b = pixels[i+2];
+        const spread = Math.max(r,g,b) - Math.min(r,g,b);
+        worst = Math.max(worst, spread);
+        if (spread > 3) colored++;
+        const v = Math.round((r + g + b) / 3);
+        values.add(v);
+        if (v < 100) dark++;
+        if (v > 220) pale++;
+        if (v >= 100 && v <= 220) mid++;
+        if (x < w * 0.4) { left += v; leftN++; }
+        if (x > w * 0.6) { right += v; rightN++; }
+        count++;
       }
     }
-    return { samples, colored, maxChroma, mainSamples, ink, paper };
+    return { count, colored, worst, dark: dark/count, pale: pale/count, mid: mid/count, shades: values.size, left: left/leftN, right: right/rightN };
   });
+}
+
+function expectInk(frame) {
+  expect(frame.count).toBeGreaterThan(1000);
+  expect(frame.colored, `Maximum RGB channel spread: ${frame.worst}`).toBe(0);
+  expect(frame.dark, 'The canvas must contain visible dark ink').toBeGreaterThan(0.001);
+  expect(frame.pale, 'The canvas must contain pale paper').toBeGreaterThan(0.01);
+  expect(frame.mid, 'The canvas must contain intermediate wash values').toBeGreaterThan(0.001);
+  expect(frame.shades).toBeGreaterThan(16);
 }
 
 test.beforeEach(async ({ page, baseURL }) => {
-  const report = { errors: [], external: [], failed: [] };
-  observations.set(page, report);
-  const url = new URL(entry, baseURL || 'http://127.0.0.1:4173');
-  expect(['http:', 'https:']).toContain(url.protocol);
-  page.on('pageerror', error => report.errors.push(error.message));
-  page.on('console', message => {
-    if (message.type() === 'error') report.errors.push(message.text());
-  });
-  page.on('response', response => {
-    if (response.status() >= 400) report.failed.push(`${response.status()} ${response.url()}`);
-  });
+  const errors = [];
+  problems.set(page, errors);
+  page.on('pageerror', error => errors.push('Uncaught: ' + error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push('Console: ' + message.text()); });
+  const root = baseURL || process.env.BASE_URL || 'http://127.0.0.1:4173/';
+  const url = new URL('/index.html', root);
   await page.route('**/*', async route => {
-    const requestURL = new URL(route.request().url());
-    if (['http:', 'https:'].includes(requestURL.protocol) && requestURL.origin !== url.origin) {
-      report.external.push(requestURL.href);
-      return route.abort();
-    }
-    return route.continue();
+    const request = new URL(route.request().url());
+    if (['http:', 'https:'].includes(request.protocol) && request.origin !== url.origin) {
+      errors.push('External runtime resource: ' + request.href);
+      await route.abort();
+    } else await route.continue();
   });
-  page.on('websocket', socket => report.external.push(socket.url()));
   const response = await page.goto(url.href, { waitUntil: 'load' });
   expect(response && response.ok()).toBeTruthy();
-  await page.waitForFunction(() => !!window.__umbral, null, { timeout: 15000 });
-  await settle(page);
+  await expect.poll(() => page.evaluate(() => typeof window.__umbral), { timeout: 10000 }).toBe('object');
+  await expect.poll(() => page.evaluate(() => window.__umbral !== null)).toBe(true);
+  await frames(page, 4);
 });
 
 test.afterEach(async ({ page }) => {
-  const report = observations.get(page);
-  if (!report) return;
-  expect.soft(report.external, 'No external runtime resources or sockets').toEqual([]);
-  expect.soft(report.failed, 'Local resources must load successfully').toEqual([]);
-  expect.soft(report.errors, 'No uncaught exceptions or console errors').toEqual([]);
-  if (!page.isClosed()) {
-    const errors = await page.evaluate(() => window.__umbral?.consoleErrors);
-    expect.soft(errors, 'Telemetry must remain error-free').toBe(0);
-  }
+  expect(problems.get(page), 'No uncaught exceptions, console errors or external resources').toEqual([]);
+  if (!page.isClosed()) expect((await state(page)).consoleErrors).toBe(0);
 });
 
-test('S1 / C1: clean HTTP load exposes live telemetry and a start state', async ({ page }) => {
-  await page.waitForTimeout(500);
-  const initial = await state(page);
-  expect(initial.consoleErrors).toBe(0);
-  expect(initial.started).toBe(false);
-  expect(Number.isFinite(initial.playerX)).toBe(true);
-  expect(Number.isFinite(initial.playerY)).toBe(true);
-  expect(await page.evaluate(() => typeof window.__umbral.start)).toBe('function');
-  await expect(page.locator('#start')).toBeVisible();
-  await expect(page.locator('#missed-landing')).toBeHidden();
-  await expect(page.locator('#first-leaf')).toBeHidden();
-  await expect(page.locator('#all-leaves')).toBeHidden();
+test('S1 / C1: clean HTTP load and public telemetry contract', async ({ page }) => {
+  await page.waitForTimeout(350);
+  const s = await state(page);
+  expect(s.consoleErrors).toBe(0);
+  expect(s.started).toBe(false);
+  expect(s.canStart).toBe(true);
+  expect(Number.isFinite(s.playerX)).toBe(true);
+  expect(Number.isFinite(s.playerY)).toBe(true);
+  await expect(page.locator(journey.entry)).toBeVisible();
+  await expect(page.locator('canvas:visible').first()).toBeVisible();
 });
 
-test('S2 / C2: opening and playable canvas frames contain only neutral ink', async ({ page }) => {
-  await page.waitForTimeout(400);
-  const opening = await sampleFrame(page);
-  expect(opening.samples).toBeGreaterThan(1000);
-  expect(opening.mainSamples).toBeGreaterThan(1000);
-  expect(opening.ink, 'Opening must render dark ink, not an empty pale canvas').toBeGreaterThan(0);
-  expect(opening.paper, 'Opening must render a pale paper field').toBeGreaterThan(0);
-  expect(opening.colored, JSON.stringify(opening)).toBe(0);
-  expect(opening.maxChroma).toBeLessThanOrEqual(3);
+test('S2 / C2: sampled opening and moving canvas use neutral ink, paper and washes', async ({ page }) => {
+  const opening = await sampleCanvas(page);
+  expectInk(opening);
+  expect(opening.left, 'The opening clearing is lighter than the forest on the right').toBeGreaterThan(opening.right);
   await start(page);
-  await hold(page, ['ArrowRight'], 500);
-  await settle(page);
-  const playing = await sampleFrame(page);
-  expect(playing.samples).toBeGreaterThan(1000);
-  expect(playing.colored, JSON.stringify(playing)).toBe(0);
-  expect(playing.maxChroma).toBeLessThanOrEqual(3);
+  await hold(page, ['ArrowRight'], 1800);
+  await frames(page);
+  expectInk(await sampleCanvas(page));
 });
 
-test('S3 / C3: holding ArrowRight for 2.5 seconds advances more than 40 units', async ({ page }) => {
+test('S3 / C3: 2.5 seconds of ArrowRight moves more than 40 units; ArrowLeft reverses direction', async ({ page }) => {
   await start(page);
   const before = await state(page);
   await hold(page, ['ArrowRight'], 2500);
   const after = await state(page);
-  expect(Number.isFinite(after.playerX)).toBe(true);
   expect(after.playerX - before.playerX).toBeGreaterThan(40);
+  await hold(page, ['ArrowLeft'], 800);
+  expect((await state(page)).playerX).toBeLessThan(after.playerX);
 });
 
-test('S4 / C4: Space produces a measurable airborne excursion and landing', async ({ page }) => {
+test('S4 / C4: Space produces an airborne excursion over 10 units followed by landing', async ({ page }) => {
   await start(page);
-  await page.waitForTimeout(350);
+  await page.waitForTimeout(300);
   const standing = (await state(page)).playerY;
-  expect(Number.isFinite(standing)).toBe(true);
-  const trace = page.evaluate(y0 => new Promise(resolve => {
-    const begin = performance.now();
-    let peak = 0, airborne = false, landedFrames = 0;
-    const tick = now => {
-      const y = window.__umbral.playerY;
-      const delta = Math.abs(y - y0);
-      peak = Math.max(peak, delta);
-      if (delta > 10) airborne = true;
-      if (airborne && delta <= 2) landedFrames++;
-      else landedFrames = 0;
-      if (landedFrames >= 3 || now - begin > 5000) {
-        resolve({ peak, landedFrames, finalY: y });
-      } else requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }), standing);
-  await page.keyboard.press('Space', { delay: 100 });
-  const jump = await trace;
-  expect(jump.peak).toBeGreaterThan(10);
-  expect(jump.landedFrames).toBeGreaterThanOrEqual(3);
-  expect(Math.abs(jump.finalY - standing)).toBeLessThanOrEqual(2);
+  await page.keyboard.press('Space');
+  await expect.poll(async () => Math.abs((await state(page)).playerY - standing), {
+    intervals: [16, 16, 25, 30, 40], timeout: 2500
+  }).toBeGreaterThan(10);
+  await expect.poll(async () => Math.abs((await state(page)).playerY - standing), {
+    intervals: [25, 40, 60, 80], timeout: 5000
+  }).toBeLessThanOrEqual(1);
+  await page.waitForTimeout(180);
+  expect(Math.abs((await state(page)).playerY - standing)).toBeLessThanOrEqual(1);
 });
 
-test('S5 / C5: at least three depth layers are reported during play', async ({ page }) => {
+test('S5 / C5: at least three parallax depth layers are reported during play', async ({ page }) => {
   await start(page);
-  const initial = await state(page);
-  expect(Number.isInteger(initial.layers)).toBe(true);
-  expect(initial.layers).toBeGreaterThanOrEqual(3);
-  await hold(page, ['ArrowRight'], 650);
+  const s = await state(page);
+  expect(Number.isInteger(s.layers)).toBe(true);
+  expect(s.layers).toBeGreaterThanOrEqual(3);
+  await hold(page, ['ArrowRight'], 700);
   expect((await state(page)).layers).toBeGreaterThanOrEqual(3);
 });
 
-test('S6: the countable objective starts empty and has a visible matching HUD', async ({ page }) => {
+test('S6: a countable objective begins at zero and is communicated visibly', async ({ page }) => {
   const initial = await state(page);
   expect(Number.isInteger(initial.goalTotal)).toBe(true);
   expect(initial.goalTotal).toBeGreaterThanOrEqual(1);
   expect(initial.goalCollected).toBe(0);
-  await page.locator('#start').click();
+  await page.locator(journey.entry).click();
   await expect.poll(async () => (await state(page)).started).toBe(true);
-  const playing = await state(page);
+  const playing = await checkProgress(page);
   expect(playing.goalTotal).toBe(initial.goalTotal);
   expect(playing.goalCollected).toBe(0);
-  await expectCounter(page);
-  await expect(page.locator('#gathering')).toBeVisible();
-  await expect(page.locator('#gathering')).toHaveText('Gather five leaves');
-  expect(playing.goalTotal).toBe(5);
+  await expect(page.locator(journey.changed.visible)).toHaveText(journey.changed.text);
 });
 
-test('R3: keyboard input starts play and left movement reverses a rightward walk', async ({ page }) => {
-  await page.locator('#start').focus();
+test('Keyboard entry starts the game without invoking the programmatic start surface', async ({ page }) => {
+  expect((await state(page)).started).toBe(false);
   await page.keyboard.press('Enter');
   await expect.poll(async () => (await state(page)).started).toBe(true);
-  await hold(page, ['ArrowRight'], 600);
-  const right = (await state(page)).playerX;
-  await hold(page, ['ArrowLeft'], 550);
-  expect((await state(page)).playerX).toBeLessThan(right);
-  await expectCounter(page);
+  await checkProgress(page);
 });
 
-test('R3: a real missed landing, retry, earned progress and five-leaf completion', async ({ page }) => {
-  test.setTimeout(45000);
-  const gathering = page.locator('#gathering');
-  const failure = page.locator('#missed-landing');
-  const recovered = page.locator('#first-leaf');
-  const complete = page.locator('#all-leaves');
-  for (const target of [gathering, failure, recovered, complete]) await expect(target).toBeHidden();
-  await page.locator('#start').click();
-  await page.waitForTimeout(400);
-  await expect(gathering).toBeVisible();
-  await expect(gathering).toHaveText('Gather five leaves');
-  await expectCounter(page);
+test('Visible journey: gather, miss a landing, recover with a moving jump and finish all five leaves', async ({ page }) => {
+  test.setTimeout(60000);
+  await expect(page.locator(journey.entry)).toBeVisible();
+  const phases = ['changed', 'failure', 'recovery', 'complete'];
+  for (const name of phases) await expect(page.locator(journey[name].visible)).toBeHidden();
   const initial = await state(page);
-  expect(initial.started).toBe(true);
   expect(initial.goalCollected).toBe(0);
   expect(initial.goalTotal).toBe(5);
-  await expect(failure).toBeHidden();
-  await hold(page, ['ArrowRight'], 2200);
-  await page.waitForTimeout(1200);
-  await expect(failure).toBeVisible();
-  await expect(failure).toHaveText('Missed the landing');
-  await expect(page.locator('#retry')).toBeVisible();
-  await expectCounter(page);
-  const missed = await state(page);
-  expect(missed.goalCollected).toBe(0);
-  await expect(recovered).toBeHidden();
-  await expect(complete).toBeHidden();
-  await page.locator('#retry').click();
-  await expect(failure).toBeHidden();
-  await expectCounter(page);
-  await hold(page, ['ArrowRight'], 700);
-  await hold(page, ['ArrowRight', 'Space'], 350);
-  await hold(page, ['ArrowRight'], 450);
-  await page.waitForTimeout(600);
-  await expect(recovered).toBeVisible();
-  await expect(recovered).toHaveText('First leaf gathered');
-  await expectCounter(page);
-  let progress = await state(page);
-  expect(progress.goalCollected).toBe(1);
-  expect(progress.goalCollected).toBeGreaterThan(missed.goalCollected);
-  await expect(complete).toBeHidden();
-  for (const duration of [650, 650, 650, 550]) {
-    await hold(page, ['ArrowRight', 'Space'], 350);
-    await hold(page, ['ArrowRight'], duration);
-    const next = await state(page);
-    expect(next.goalTotal).toBe(initial.goalTotal);
-    expect(Number.isInteger(next.goalCollected)).toBe(true);
-    expect(next.goalCollected).toBeGreaterThanOrEqual(progress.goalCollected);
-    expect(next.goalCollected).toBeLessThanOrEqual(next.goalTotal);
-    await expectCounter(page);
-    progress = next;
+  let previous = initial;
+  for (let i = 0; i < phases.length; i++) {
+    const name = phases[i];
+    const phase = journey[name];
+    await test.step(name, async () => {
+      await expect(page.locator(phase.visible)).toBeHidden();
+      await playActions(page, phase.actions);
+      const status = page.locator(phase.visible);
+      await expect(status).toBeVisible();
+      await expect(status).toHaveText(phase.text);
+      for (const later of phases.slice(i + 1)) await expect(page.locator(journey[later].visible)).toBeHidden();
+      const now = await checkProgress(page);
+      expect(now.goalTotal).toBe(initial.goalTotal);
+      expect(now.consoleErrors).toBe(0);
+      if (name === 'changed') {
+        expect(now.started).toBe(true);
+        expect(now.playerX - initial.playerX).toBeGreaterThan(40);
+        expect(now.goalCollected).toBeLessThan(now.goalTotal);
+      }
+      if (name === 'failure') {
+        expect(now.goalCollected).toBeLessThan(now.goalTotal);
+        await expect(page.locator('#return-to-crossing')).toBeVisible();
+      }
+      if (name === 'recovery') {
+        await expect(page.locator(journey.failure.visible)).toBeHidden();
+        expect(now.goalCollected).toBeGreaterThan(0);
+        expect(now.goalCollected).toBeLessThan(now.goalTotal);
+        expect(now.started).toBe(true);
+      }
+      if (name === 'complete') {
+        expect(now.goalCollected).toBeGreaterThan(previous.goalCollected);
+        expect(now.goalCollected).toBe(now.goalTotal);
+        await expect(page.locator(journey.failure.visible)).toBeHidden();
+        await page.waitForTimeout(300);
+        await expect(status).toBeVisible();
+        expect((await checkProgress(page)).goalCollected).toBe(now.goalTotal);
+      }
+      previous = now;
+    });
   }
-  await page.waitForTimeout(1200);
-  await expect(complete).toBeVisible();
-  await expect(complete).toHaveText('All five leaves gathered');
-  await expect(failure).toBeHidden();
-  await expectCounter(page);
-  const final = await state(page);
-  expect(final.goalTotal).toBe(initial.goalTotal);
-  expect(final.goalCollected).toBe(final.goalTotal);
 });
 
 test.describe('Touch entry and controls', () => {
-  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
-  test('R3: tap starts play with visible, usable movement and jump controls', async ({ page }) => {
-    await page.locator('#start').tap();
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  test('A tap begins play; touch controls are visible and the jump control makes a real jump', async ({ page }) => {
+    await expect(page.locator(journey.entry)).toBeVisible();
+    expect((await state(page)).started).toBe(false);
+    await page.locator(journey.entry).tap();
     await expect.poll(async () => (await state(page)).started).toBe(true);
-    await expectCounter(page);
-    const boxes = [];
-    for (const selector of ['#left', '#right', '#jump']) {
+    await frames(page);
+    for (const selector of ['#move-left', '#move-right', '#jump']) {
       const control = page.locator(selector);
       await expect(control).toBeVisible();
-      const box = await control.boundingBox();
-      expect(box).not.toBeNull();
-      expect(box.width).toBeGreaterThanOrEqual(44);
-      expect(box.height).toBeGreaterThanOrEqual(44);
-      expect(box.x).toBeGreaterThanOrEqual(0);
-      expect(box.y).toBeGreaterThanOrEqual(0);
-      expect(box.x + box.width).toBeLessThanOrEqual(391);
-      expect(box.y + box.height).toBeLessThanOrEqual(845);
-      boxes.push(box);
+      await expect(control).toBeInViewport();
     }
-    for (let i = 0; i < boxes.length; i++) {
-      for (let j = i + 1; j < boxes.length; j++) {
-        const a = boxes[i], b = boxes[j];
-        const overlap = Math.min(a.x + a.width, b.x + b.width) > Math.max(a.x, b.x) && Math.min(a.y + a.height, b.y + b.height) > Math.max(a.y, b.y);
-        expect(overlap).toBe(false);
-      }
-    }
+    await checkProgress(page);
     const standing = (await state(page)).playerY;
     await page.locator('#jump').tap();
-    await expect.poll(async () => Math.abs((await state(page)).playerY - standing), { intervals: [16, 25, 40, 50], timeout: 2000 }).toBeGreaterThan(10);
-    await expect.poll(async () => Math.abs((await state(page)).playerY - standing), { timeout: 5000 }).toBeLessThanOrEqual(2);
-    await expectCounter(page);
+    await expect.poll(async () => Math.abs((await state(page)).playerY - standing), {
+      intervals: [16, 20, 30, 40], timeout: 2500
+    }).toBeGreaterThan(10);
+    await expect.poll(async () => Math.abs((await state(page)).playerY - standing), {
+      intervals: [30, 50, 80], timeout: 5000
+    }).toBeLessThanOrEqual(1);
+    expectInk(await sampleCanvas(page));
   });
 });
