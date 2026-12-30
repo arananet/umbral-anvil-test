@@ -11,25 +11,25 @@
       "station": "intake",
       "status": "contract_rejected",
       "detail": "Closed output contract rejected",
-      "duration_ms": 15008.766,
+      "duration_ms": 13138.408,
       "cost": 0.25,
       "artifacts": [],
       "configured_model": "gpt-6.3-astra",
       "executed_model": null,
       "executor": {
         "kind": "command",
-        "detail": "/home/runner/work/_temp/operator-sc0jrjed/launcher"
+        "detail": "/home/runner/work/_temp/operator-5_xy253h/launcher"
       },
       "measured_tokens": 2239,
       "budget": 48000,
       "budget_action": "sent",
       "usage": {
         "input_tokens": 332,
-        "output_tokens": 161,
+        "output_tokens": 159,
         "cached_input_tokens": 0,
         "cache_creation_input_tokens": 0,
         "reasoning_tokens": 0,
-        "total_tokens": 493,
+        "total_tokens": 491,
         "input_tokens_includes_cache": true
       },
       "fixed_fee_cents": 25,
@@ -40,20 +40,8 @@
         }
       ],
       "usage_complete": false,
-      "contract_output": "{\n  \"intake_outcome\": {\n    \"outcome\": \"accepted\"\n  },\n  \"risk\": \"medium\",\n  \"surfaces\": [\n    \"Root index.html static page\",\n    \"Vanilla JavaScript canvas rendering\",\n    \"390x844 monochrome ink forest composition\",\n    \"Procedural bamboo, paper grain and atmospheric depth\",\n    \"Three-layer minimum parallax\",\n    \"Keyboard and touch controls\",\n    \"Player movement, jumping and terrain collision\",\n    \"Start, active, failure, recovery and completion states\",\n    \"Countable objective and visible progress\",\n    \"Live window.__umbral telemetry\",\n    \"Offline runtime with no external assets or dependencies\"\n  ]\n}\n",
-      "validator_error": "Invalid surface values: ['390x844 monochrome ink forest composition', 'Countable objective and visible progress', 'Keyboard and touch controls', 'Live window.__umbral telemetry', 'Offline runtime with no external assets or dependencies', 'Player movement, jumping and terrain collision', 'Procedural bamboo, paper grain and atmospheric depth', 'Root index.html static page', 'Start, active, failure, recovery and completion states', 'Three-layer minimum parallax', 'Vanilla JavaScript canvas rendering']. Must be from ['api', 'content', 'data', 'deploy', 'payments', 'security', 'ui']"
-    },
-    {
-      "station": "intake",
-      "status": "budget_exceeded",
-      "detail": "Dispatch refused by the pre-call check: station intake 1 earlier call(s) unmeasured and require_usage is set, so it counts as exhausted until measured (partition 50000); no model call was made",
-      "duration_ms": 0,
-      "cost": null,
-      "artifacts": [],
-      "configured_model": null,
-      "executed_model": null,
-      "executor": null,
-      "budget_outcome": "refused"
+      "contract_output": "{\n  \"intake_outcome\": {\n    \"outcome\": \"accepted\"\n  },\n  \"risk\": \"low\",\n  \"surfaces\": [\n    \"Root index.html static entry point\",\n    \"Vanilla JavaScript canvas rendering\",\n    \"390x844 monochrome ink forest presentation\",\n    \"Procedural bamboo, paper grain and ink effects\",\n    \"Three-layer parallax and atmospheric depth\",\n    \"Keyboard and touch controls\",\n    \"Player movement, jumping and terrain collision\",\n    \"Countable objective and visible progress\",\n    \"Start, genuine failure, recovery and completion states\",\n    \"Live window.__umbral telemetry\"\n  ]\n}\n",
+      "validator_error": "Invalid surface values: ['390x844 monochrome ink forest presentation', 'Countable objective and visible progress', 'Keyboard and touch controls', 'Live window.__umbral telemetry', 'Player movement, jumping and terrain collision', 'Procedural bamboo, paper grain and ink effects', 'Root index.html static entry point', 'Start, genuine failure, recovery and completion states', 'Three-layer parallax and atmospheric depth', 'Vanilla JavaScript canvas rendering']. Must be from ['api', 'content', 'data', 'deploy', 'payments', 'security', 'ui']"
     },
     {
       "station": "spec-writer",
@@ -250,7 +238,7 @@
     "Missing design system: This pipeline includes interface-producing stations, but the project has no design/DESIGN.md. Define the design system to enable design review."
   ],
   "astra_measured_tokens_total": 0,
-  "base_ref": "bc3ad2cdefd81bae2c1d24afcacfa0449e2616a7",
+  "base_ref": "33d796455c00e6d6f82ec9c281395352414120a7",
   "evidence": [],
   "cost": {
     "total": 0.25,
@@ -494,7 +482,7 @@
       "max_packet_tokens": 48000,
       "max_run_tokens": 2000000,
       "max_runtime_turns": 100,
-      "require_usage": true,
+      "require_usage": false,
       "station_budgets": {
         "approver": 1250,
         "builder": 676000,
@@ -516,7 +504,7 @@
     },
     "stopped": true
   },
-  "run_id": "f4d124542195432a8153f52deacfb840",
+  "run_id": "7bf5d3b6cead4682ad6f64f9c4d6e068",
   "delivery_state": "unverified",
   "outcome": {
     "practice_review": {},
@@ -554,7 +542,7 @@
   },
   "checkpoint": {
     "last_completed_station": "intake",
-    "elapsed_ms": 15079.636,
+    "elapsed_ms": 13270.91,
     "usage_so_far": {
       "input_tokens": null,
       "output_tokens": null,
@@ -584,22 +572,7 @@
     }
   },
   "exit_status": "budget_exceeded",
-  "termination_reason": "station intake partition exhausted: 1 earlier call(s) unmeasured and require_usage is set, so it counts as exhausted until measured (partition 50000) (efficiency.station_budgets intake 50000); its repair dispatch was refused with zero model calls",
-  "budget_death": {
-    "limit": "station_budget",
-    "measured_tokens": null,
-    "max_run_tokens": 2000000,
-    "station_in_flight": "intake",
-    "station_usage": {
-      "input_tokens": 332,
-      "output_tokens": 161,
-      "cached_input_tokens": 0,
-      "cache_creation_input_tokens": 0,
-      "reasoning_tokens": 0,
-      "total_tokens": 493,
-      "input_tokens_includes_cache": true
-    }
-  },
+  "termination_reason": "No funded USD dispatch for intake",
   "budgets": {
     "stations": {
       "intake": {
@@ -704,13 +677,13 @@
     "outcomes": [
       {
         "station": "intake",
-        "outcome": "refused",
+        "outcome": "proceeded_unmeasured",
         "partition": 50000,
         "consumed": null,
         "measured_tokens": 0,
-        "refused_at": "2026-12-30T04:17:37.955093+00:00",
+        "unmeasured_calls": 1,
         "dispatch": "repair",
-        "reason": "1 earlier call(s) unmeasured and require_usage is set, so it counts as exhausted until measured (partition 50000)"
+        "checked_at": "2026-12-30T04:29:47.684867+00:00"
       }
     ],
     "source": "per-attempt usage artifacts (token-efficiency), summed per station"
