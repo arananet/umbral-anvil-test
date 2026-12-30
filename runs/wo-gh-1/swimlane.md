@@ -2,15 +2,15 @@
 
 Routing: 4 reviewers (reduced panel, 2 routed out)
 
-**Exit status**: checks_stopped (Interaction preflight: Missing pre-build craft plan)
+**Exit status**: checks_stopped (Interaction preflight: missing fresh test-writer scenario tests/wo-gh-1.journey.json)
 
 **Cost**: $0.6800 (3 of 3 steps measured)
 
 | Station | Status | Duration ms | Artifacts | Cost |
 |---|---|---|---|---|
-| intake | executed | 16351.971 | runs/wo-gh-1/intake.output.md | 0.08 |
-| spec-writer | failed | 49275.454 | runs/wo-gh-1/spec-writer.packet.md | 0.2 |
-| test-writer | failed | 79.722 | runs/wo-gh-1/test-writer.packet.md | 0.4 |
+| intake | executed | 16433.047 | runs/wo-gh-1/intake.output.md | 0.08 |
+| spec-writer | executed | 77545.574 | runs/wo-gh-1/spec-writer.output.md, runs/wo-gh-1/craft.json | 0.2 |
+| test-writer | failed | 36107.399 | runs/wo-gh-1/test-writer.packet.md | 0.4 |
 | interaction-gate | failed | 0 | - | null |
 | builder | not_run | 0 | - | null |
 | checks-gate | not_run | 0 | - | null |

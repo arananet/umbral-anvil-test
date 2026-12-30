@@ -5,12 +5,12 @@
   "work_order_id": "wo-gh-1",
   "artifact_path": "runs/wo-gh-1/test-writer.packet.md",
   "status": "failed",
-  "created_at": "2026-12-30T05:16:18.518175+00:00",
-  "error": "command executor exited 1: Traceback (most recent call last):\n  File \"/home/runner/work/_temp/operator-upcpzncr/launcher\", line 511, in <module>\n    main()\n  File \"/home/runner/work/_temp/operator-upcpzncr/launcher\", line 473, in main\n    task = station_input(tree, station, text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/_temp/operator-upcpzncr/launcher\", line 446, in station_input\n    return compact(tree,station,packet)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/_temp/",
+  "created_at": "2026-12-30T05:26:27.843633+00:00",
+  "error": "command executor exited 1: Traceback (most recent call last):\n  File \"/home/runner/work/_temp/operator-z1ai_f8c/launcher\", line 511, in <module>\n    main()\n  File \"/home/runner/work/_temp/operator-z1ai_f8c/launcher\", line 489, in main\n    raise ValueError(\"Incomplete station\")\nValueError: Incomplete station",
   "configured_model": "gpt-6.3-astra",
   "executor": {
     "kind": "command",
-    "detail": "/home/runner/work/_temp/operator-upcpzncr/launcher"
+    "detail": "/home/runner/work/_temp/operator-z1ai_f8c/launcher"
   },
   "executed_model": null
 }

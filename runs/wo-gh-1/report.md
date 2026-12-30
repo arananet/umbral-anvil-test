@@ -40,7 +40,7 @@ The run ended (checks_stopped) before the approver step, so no reviews were aggr
 ## Steps
 
 - intake: executed
-- spec-writer: failed
+- spec-writer: executed
 - test-writer: failed
 - interaction-gate: failed
 - builder: not_run

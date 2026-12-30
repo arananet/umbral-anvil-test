@@ -1,1 +1,1 @@
-{"schema": "anvil/usage@1", "engine": "responses", "station": "spec-writer", "usage": {"input_tokens": 1602, "output_tokens": 1536}, "attempts": [{"status": "completed", "reason": null}]}
+{"schema": "anvil/usage@1", "engine": "responses", "station": "spec-writer", "usage": {"input_tokens": 1602, "output_tokens": 2603}, "attempts": [{"status": "completed", "reason": null}]}
