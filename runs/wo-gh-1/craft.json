@@ -3,85 +3,85 @@
     "design/reference/umbral.jpg": {
       "composition": {
         "component": "atmosphere",
-        "observation": "The upper third is a continuous dark canopy, with brightness 99–105 against 204–216 below. A minute traveler occupies the pale lower field, surrounded by considerable empty space.",
-        "implementation": "Preserve the dramatic disparity of scale and the dark-to-pale vertical rhythm. Adapt the portrait reference to the brief's lateral opening: place the traveler near 25% width and 77% height, with the bamboo wall beginning near 58% width. Extend the canopy overhead as the player enters.",
-        "check": "Reject an opening dominated by scenery on the left, a centered hero, an evenly filled frame, or an interior without a distinct dark upper mass."
+        "observation": "The dark upper third averages about 100 brightness against roughly 210 below. A tiny figure and narrow landing occupy the lower quarter amid expansive pale fog.",
+        "implementation": "Translate the vertical contrast into a right-weighted bamboo wall for the opening. Place the figure near 28% width and 76% height, leaving the left field predominantly white. Extend the canopy overhead as play advances.",
+        "check": "Reject an opening dominated by evenly distributed trees, a centered oversized figure, or dark scenery filling the white approach."
       },
       "geometry": {
         "component": "forest",
-        "observation": "Closely spaced vertical marks descend from an irregular canopy. Their widths, lengths and visibility vary, with narrow pale channels between groups. The low horizontal crossing contrasts with the vertical forest.",
-        "implementation": "Build seeded clumps of leaning, tapered bamboo from individually bowed internodes, projecting joint rings and branching leaf sprays. Overlap clumps at different scales. Use broken horizontal ink ledges as traversable crossings.",
-        "check": "Reject evenly spaced parallel poles, uninterrupted smooth shafts, repeated identical leaf crowns, or platforms indistinguishable from background marks."
+        "observation": "Long vertical strokes vary in width, spacing and visibility. Overlapping foliage breaks the upper silhouettes, while distant stems dissolve toward the ground.",
+        "implementation": "Generate seeded, slightly leaning bamboo clumps with tapered internodes, irregular raised node rings, branching twigs and clustered lanceolate leaves. Vary density by depth and height.",
+        "check": "Reject parallel uniform poles, smooth uninterrupted trunks, repeated identical clumps or a canopy without individually readable leaf sprays."
       },
       "materials": {
         "component": "ground",
-        "observation": "The pale field contains fine mottling and isolated ink flecks. The crossing has a dark irregular upper lip, a lighter interior and a soft broken reflection beneath it. The measured palette has slight channel differences.",
-        "implementation": "Translate reference values to neutral greys with equal RGB channels. Combine seeded paper fibers, translucent wash deposits, dry-brush gaps and sparse splatter. Draw ledges with a dense contact lip and diluted underside.",
-        "check": "Reject tinted pixels, smooth uniform fills, ruler-straight ledges, conspicuous repeating noise tiles or texture strong enough to obscure landing edges."
+        "observation": "The landing has a dark broken lip, lighter internal strokes and soft ink bleeding beneath it. Surrounding paper remains visibly mottled rather than flat white.",
+        "implementation": "Build traversable ledges from layered dry-brush strokes over translucent washes. Add sparse broken fibers and a soft underside bloom while keeping the collision surface visually continuous.",
+        "check": "Reject crisp rectangular platforms, uniformly solid black fills, detached feet or texture that obscures landing edges."
       },
       "lighting": {
         "component": "atmosphere",
-        "observation": "Contrast is 67.6. Dark overhead foliage dissolves into pale mist below; distant slopes and fine shafts remain visible through the wash. Depth comes from ink density rather than directional highlights.",
-        "implementation": "Use four independently scrolling planes with progressively stronger ink toward the viewer. Apply uneven white fog between planes and a vertical wash fading lower culms. Preserve a pale corridor behind the traveler.",
-        "check": "Reject equally dark depth planes, hard fog boundaries, luminous effects, or a traveler lost against dense black bamboo."
+        "observation": "Measured contrast is 67.6. Dark canopy ink recedes through intermediate greys into luminous mist without an obvious directional light source. The measured palette has slight channel differences.",
+        "implementation": "Use luminance only, with equal RGB channels throughout. Separate near-black foreground ink, middle grey stems and pale distant washes using depth-dependent opacity and irregular vertical fog gradients.",
+        "check": "Reject any visible hue, uniformly dark depth planes, hard horizontal fog bands or a featureless white background inside the forest."
       },
       "technique": {
-        "component": "figure",
-        "observation": "The traveler reads as a compact dark brush silhouette on a narrow crossing. Edge density is 0.1499; concentrated fine marks in the forest contrast with relatively quiet paper around the figure.",
-        "implementation": "Use a small articulated ink silhouette with a dipped head, flared coat, separated legs and trailing cloth. Render tapered pressure strokes with seeded contour variation and restrained bleed. Concentrate fine detail in foliage rather than the walking corridor.",
-        "check": "Reject a featureless pawn, oversized character, mechanically crisp outlines, unstable stroke flicker or equally busy texture across the entire frame."
+        "component": "forest",
+        "observation": "Edge density of 0.1499 accompanies concentrated fine canopy marks, broken vertical ink trails and broad low-detail areas of mist.",
+        "implementation": "Cache seeded canvas brushwork in overlapping world-space tiles. Combine jittered stroke boundaries, translucent offset passes, granular omissions and a subtle full-frame paper grain.",
+        "check": "Reject mechanically sharp outlines, conspicuous tile seams, evenly distributed noise, shimmering regenerated strokes or photographic blur replacing brush detail."
       }
     }
   },
   "approaches": [
     {
-      "name": "Layered ink plates",
-      "tradeoff": "Generate deterministic bamboo and wash artwork into bounded offscreen canvas strips, then composite four scrolling planes beneath live figure and terrain strokes. Strong material detail and stable motion at the cost of cache management.",
-      "validation": "Inspect opening, threshold and deep-forest frames at desktop and touch sizes. Traverse strip boundaries in both directions, verify distinct displacement and stable grain, then run the movement, jump, monochrome and telemetry checks.",
+      "name": "Layered ink scroll",
+      "tradeoff": "Seeded procedural bamboo and wash tiles require careful cache management but preserve intricate brushwork, stable paper texture and responsive traversal without external assets.",
+      "validation": "Inspect the opening, forest threshold, deepest platform and completion frame at desktop and portrait sizes. Verify tile continuity, monochrome pixels, distinct layer displacement, clean telemetry and a complete keyboard and touch playthrough.",
       "scores": {
         "fidelity": 5,
         "performance": 5,
         "maintainability": 4,
-        "delivery": 4
+        "delivery": 5
       }
     },
     {
-      "name": "Live brush field",
-      "tradeoff": "Redraw visible seeded bamboo, foliage and wash paths directly each frame. Simpler scene ownership and flexible resizing, but dense translucent strokes compete with animation time and may require reduced foliage detail.",
-      "validation": "Compare canopy density and figure readability at the same three scene positions. Stress continuous scrolling and jumping on narrow screens; reject visible redraw jitter or a thinned-out forest.",
+      "name": "Live brush simulation",
+      "tradeoff": "Redrawing individual pressure-sensitive strokes and diffusion particles each frame permits organic variation but increases CPU cost, temporal instability and the risk of obscuring gameplay silhouettes.",
+      "validation": "Compare stationary frame stability, dense-canopy frame cost, jump responsiveness and landing readability against the cached approach on narrow and wide canvases.",
       "scores": {
         "fidelity": 4,
         "performance": 2,
-        "maintainability": 4,
-        "delivery": 4
+        "maintainability": 3,
+        "delivery": 3
       }
     }
   ],
   "components": {
     "atmosphere": {
-      "observation": "The reference separates distant pale slopes, ghostlike verticals and a nearly black canopy. The broad lower wash allows the smallest dark marks to register.",
-      "implementation": "Use cached ink plates for distant ridges, mist bamboo, middle clumps and near foliage at camera factors 0.12, 0.34, 0.65 and 1.12. Increase overhead coverage gradually during entry. Composite thin neutral fog between plates and subtle stationary paper grain over the full canvas.",
-      "check": "Reject fewer than three visibly distinct scrolling rates, a flat wallpaper effect, abrupt scenery transitions, colored pixels or fog that erases the walkable route."
+      "observation": "The anchor creates distance through dark upper ink, pale suspended mist and vertical forms fading into paper. The right-weighted opening is a brief-driven adaptation.",
+      "implementation": "Render four independently scrolling planes at camera factors 0.16, 0.38, 0.70 and 1.12 around a world-locked gameplay plane. Increase canopy coverage progressively beyond the threshold. Cache irregular fog washes between planes and overlay restrained monochrome paper fibers across the frame.",
+      "check": "Reject scenery that translates as one sheet, foreground ink that persistently hides the player, flat empty forest interiors or fog that erases depth separation. Confirm four visibly moving depth planes."
     },
     "figure": {
-      "observation": "The reference figure is tiny but recognizable through a forward inclination, compact head and contrasting stance against the pale crossing.",
-      "implementation": "Keep the figure approximately 4% of viewport height with a readable minimum size. Assemble head, coat, sleeves, legs and scarf from tapered black marks. Animate alternating foot plants, a compressed takeoff, tucked airborne pose and settling landing. Anchor feet and contact shadow to collision surfaces.",
-      "check": "Reject sliding feet, merged limbs at normal scale, a detached shadow or an unreadable airborne pose. Holding right for 2.5 seconds must advance more than 40 world units; Space must produce a rise greater than 10 units and return to standing."
+      "observation": "The anchor's small dark traveler remains legible against the pale field through a distinct head, forward-leaning torso and separated legs. Clothing details are inferred from the brief.",
+      "implementation": "Draw an articulated ink silhouette approximately 4–5% of viewport height, with a bowed head, short flaring cloak, narrow limbs and trailing cloth. Animate opposing strides, jump tuck and landing compression. Preserve a pale local backdrop and a small contact stain beneath grounded feet.",
+      "check": "Reject a featureless dot, oversized hero, merged legs during the entire walk cycle, sliding feet, floating idle pose or disappearance against dense bamboo. Verify a real jump exceeding 10 world units and returning to standing height."
     },
     "forest": {
-      "observation": "The reference suggests an immense forest through overlapping vertical strokes, intermittent branches and a canopy that merges into a dark roof. Explicit joint rings and clumped growth are brief requirements.",
-      "implementation": "Seed clustered roots with varied spacing and lean. Draw tapered hollow-looking culms in unequal segments with dark collars, pale joint breaks and occasional split branches. Layer pointed leaf fans into irregular canopy masses, preserving fine individual silhouettes along their edges. Cache overlapping strips with bleed margins.",
-      "check": "Reject generic trunks, bare poles, uniform joint spacing, identical clumps, rectangular canopy edges, visible cache seams or a forest that never surrounds the player."
+      "observation": "The anchor's high canopy and descending vertical strokes establish scale. Explicit bamboo joints, clump structure and the immense right-hand wall are brief-driven requirements.",
+      "implementation": "Construct seeded groups of three to nine culms with varied lean, tapered segmented shafts, double node marks, broken dry edges and asymmetric branches. Layer broad canopy washes beneath hundreds of directional leaf strokes. Keep distant clumps pale and irregular, with darkest detail near the threshold and overhead. Cache bounded overlapping tiles in vanilla canvas.",
+      "check": "Reject generic woodland trunks, bare poles, evenly spaced stripes, repeated leaf stamps, visibly clipped crowns or a sparse opening wall. At gameplay scale, near culms must show both nodes and leaf-bearing branches."
     },
     "ground": {
-      "observation": "A dark horizontal brush crossing provides a precise footing line against pale mist. Its irregular underside and sparse lower marks imply weight without filling the negative space.",
-      "implementation": "Begin with an unobstructed pale walking shelf. Inside the forest, connect broken ink bridges, low rises and reachable staggered ledges. Derive collision and painted upper edges from the same geometry. Place five collectible white leaf silhouettes with dark ink outlines along the route; restore missed jumps to the last safe footing.",
-      "check": "Reject floating feet, invisible collision edges, unreachable leaves, mandatory jumps during the initial movement check or routes that cannot be completed with either input method."
+      "observation": "A thin high-contrast horizontal structure anchors the traveler above a lighter wash. Its upper edge reads more clearly than its underside.",
+      "implementation": "Use a continuous pale approach with an ink contact line, followed by staggered brush-painted stone shelves and bamboo footbridges inside the forest. Derive rendered lips and collision surfaces from the same geometry. Provide forgiving jump arcs, coyote time, buffered jumps and safe recovery below missed platforms. Place five collectible ink leaves along a reachable route.",
+      "check": "Reject invisible collision boundaries, impossible gaps, ambiguous landing lips or collectibles unreachable by normal movement. Confirm uninterrupted initial rightward travel exceeding 40 units in 2.5 seconds, reliable landing and completion by collecting all five leaves."
     },
     "interface": {
-      "observation": "The reference uses discreet upper information and circular illustrated controls near the lower corners. The central picture remains largely unobstructed. Objective and completion messaging are inferred from the brief.",
-      "implementation": "Present Umbral and a quiet start invitation on the open paper. Show 'Gather five leaves' with a leaf glyph and live 0/5 counter. Use ink arrow and jump glyphs in generous translucent touch circles, switching to localized keyboard hints for keyboard input. Accept click, tap, key or window.__umbral.start(). Finish with a restrained completion inscription and replay control. Expose live started, playerX, playerY, layers, goalTotal, goalCollected and consoleErrors values from load.",
-      "check": "Reject illegible hints, controls covering the traveler, permanent desktop touch clutter, missing progress, duplicate collection or absent completion. Verify clean load with zero console errors, four layers, five goals and zero collected; complete and replay using both input modes."
+      "observation": "The anchor uses small light marks over dark canopy and discreet circular illustrated controls near the lower edge. Exact objective text and start presentation are inferred from the brief.",
+      "implementation": "Set a restrained ink title, 'Frozen Umbral', in the white opening with 'Gather five fallen leaves' and a device-appropriate start hint. Show a hand-drawn leaf counter initialized to 0/5. Use arrow keys or A/D and Space to jump; on touch, show thumb-sized washed circles with illustrated direction and jump marks. Accept click, tap, key or window.__umbral.start(). Display a quiet completion inscription and replay action. Expose live started, playerX, playerY, layers, goalTotal, goalCollected and consoleErrors values from load.",
+      "check": "Reject oversized panels, illegible hints, touch targets overlapping terrain, keyboard-only instructions on touch devices or a missing objective before movement. Verify clean load with zero console errors, start by every supported method, persistent progress from 0/5 to 5/5 and an unmistakable completion state."
     }
   }
 }

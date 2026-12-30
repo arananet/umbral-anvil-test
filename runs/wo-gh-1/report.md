@@ -1,7 +1,7 @@
 # Run Report
 
 Independent outcome checks: not passed (1/2 builder attempts)
-USD dispatch charges this run: $2.37
+USD dispatch charges this run: $4.06
 Delivery evidence: unverified
 Work Order: wo-gh-1
 Title: [Umbral] The brief through the full ANVIL line on Astra
@@ -10,7 +10,7 @@ Status: new
 
 Reviews completed 0/4. Corrections 0/0 dispatches. Recovered 0/0.
 Builder attempts used 1/2.
-- Attempt 1 · {"inspection": {}, "comparisons": ["runs/wo-gh-1/journey-afebde79a0b04b93aadbc4901bd6c0ff/anchor-0-390x844-changed.png", "runs/wo-gh-1/journey-afebde79a0b04b93aadbc4901bd6c0ff/anchor-0-1280x800-changed.png"]}
+- Attempt 1 · {"inspection": {}, "comparisons": ["runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/anchor-0-390x844-changed.png", "runs/wo-gh-1/journey-b7078c1d653740f8b57c6186b3b2de87/anchor-0-1280x800-changed.png"]}
 ## Intake Outcome
 
 Outcome: accepted
@@ -30,14 +30,14 @@ Surfaces: ui
 - reviewer-ux (model: review-balanced)
 
 **Routed out** (2):
-- reviewer-architecture: Routed out by low risk rule with surface exceptions
 - reviewer-security: Routed out by low risk rule with surface exceptions
+- reviewer-architecture: Routed out by low risk rule with surface exceptions
 
 ## Verdict
 
-Verdict: budget_exceeded
+Verdict: gate_failed
 
-The run ended (budget_exceeded) before the approver step, so no reviews were aggregated into a verdict.
+The run ended (checks_stopped) before the approver step, so no reviews were aggregated into a verdict.
 
 ## Steps
 
@@ -45,7 +45,7 @@ The run ended (budget_exceeded) before the approver step, so no reviews were agg
 - spec-writer: executed
 - test-writer: executed
 - builder: executed
-- builder: budget_exceeded
+- builder: failed
 - checks-gate: not_run
 - reviewer-spec: not_run
 - reviewer-security: not_run

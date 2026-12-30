@@ -1,15 +1,15 @@
 {
   "schema": "anvil/run-state@1",
-  "run_id": "29568fe929f64448b99ef400a3eaaab5",
+  "run_id": "6794f69e84664db99487fa96721394d2",
   "work_order_id": "wo-gh-1",
   "project": "umbral-anvil-test",
   "pipeline": "sdlc-default",
   "state": "finished",
   "current_station": null,
-  "verdict": "budget_exceeded",
+  "verdict": "gate_failed",
   "loopbacks": 0,
-  "started_at": "2026-12-30T13:20:37.881576+00:00",
-  "updated_at": "2026-12-30T13:25:46.628070+00:00",
+  "started_at": "2026-12-30T14:53:38.966584+00:00",
+  "updated_at": "2026-12-30T14:58:02.859057+00:00",
   "stations": [
     "intake",
     "spec-writer",
@@ -50,8 +50,8 @@
     },
     {
       "station": "builder",
-      "status": "budget_exceeded",
-      "total_tokens": 0
+      "status": "failed",
+      "total_tokens": null
     },
     {
       "station": "checks-gate",
@@ -110,15 +110,15 @@
     }
   ],
   "token_usage": {
-    "calls": 4,
+    "calls": 5,
     "total_tokens": null,
     "measured_calls": 0,
-    "unmeasured_calls": 4
+    "unmeasured_calls": 5
   },
-  "cost": 2.37,
+  "cost": 4.06,
   "export_errors": [],
   "human_required": false,
   "deployment_status": null,
-  "exit_status": "budget_exceeded",
+  "exit_status": "checks_stopped",
   "sinks": []
 }

@@ -1,0 +1,456 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "states": [
+      {
+        "phase": "entry",
+        "actions": [],
+        "visible": "#opening",
+        "frame": "390x844-entry.png",
+        "outcome": {
+          "current": 0,
+          "total": 5
+        }
+      },
+      {
+        "phase": "changed",
+        "actions": [
+          {
+            "click": "#begin-walk"
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "touch": [
+                "#walk-right"
+              ],
+              "ms": 1800
+            }
+          }
+        ],
+        "visible": "#forest-entered",
+        "frame": "390x844-changed.png",
+        "comparison": "390x844-changed-pair.png",
+        "changed_bounds": [
+          0,
+          0,
+          390,
+          816
+        ],
+        "outcome": {
+          "text": "Into the bamboo",
+          "current": 1,
+          "total": 5
+        }
+      },
+      {
+        "phase": "failure",
+        "actions": [
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "touch": [
+                "#walk-right"
+              ],
+              "ms": 2200
+            }
+          },
+          {
+            "wait_ms": 800
+          }
+        ],
+        "visible": "#fallen",
+        "frame": "390x844-failure.png",
+        "comparison": "390x844-failure-pair.png",
+        "changed_bounds": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "outcome": {
+          "text": "Lost in the mist",
+          "current": 1,
+          "total": 5
+        }
+      },
+      {
+        "phase": "recovery",
+        "actions": [
+          {
+            "click": "#return-to-ledge"
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight",
+                "Space"
+              ],
+              "touch": [
+                "#walk-right",
+                "#leap"
+              ],
+              "ms": 850
+            }
+          },
+          {
+            "wait_ms": 350
+          }
+        ],
+        "visible": "#safe-landing",
+        "frame": "390x844-recovery.png",
+        "comparison": "390x844-recovery-pair.png",
+        "changed_bounds": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "outcome": {
+          "text": "Across the ravine",
+          "current": 1,
+          "total": 5
+        }
+      },
+      {
+        "phase": "complete",
+        "actions": [
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "touch": [
+                "#walk-right"
+              ],
+              "ms": 900
+            }
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight",
+                "Space"
+              ],
+              "touch": [
+                "#walk-right",
+                "#leap"
+              ],
+              "ms": 850
+            }
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "touch": [
+                "#walk-right"
+              ],
+              "ms": 900
+            }
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight",
+                "Space"
+              ],
+              "touch": [
+                "#walk-right",
+                "#leap"
+              ],
+              "ms": 850
+            }
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "touch": [
+                "#walk-right"
+              ],
+              "ms": 900
+            }
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight",
+                "Space"
+              ],
+              "touch": [
+                "#walk-right",
+                "#leap"
+              ],
+              "ms": 850
+            }
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "touch": [
+                "#walk-right"
+              ],
+              "ms": 1400
+            }
+          },
+          {
+            "wait_ms": 500
+          }
+        ],
+        "visible": "#leaves-gathered",
+        "frame": "390x844-complete.png",
+        "comparison": "390x844-complete-pair.png",
+        "changed_bounds": [
+          0,
+          0,
+          390,
+          816
+        ],
+        "outcome": {
+          "text": "All five leaves gathered",
+          "current": 5,
+          "total": 5
+        }
+      }
+    ]
+  },
+  {
+    "viewport": [
+      1280,
+      800
+    ],
+    "states": [
+      {
+        "phase": "entry",
+        "actions": [],
+        "visible": "#opening",
+        "frame": "1280x800-entry.png",
+        "outcome": {
+          "current": 0,
+          "total": 5
+        }
+      },
+      {
+        "phase": "changed",
+        "actions": [
+          {
+            "click": "#begin-walk"
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "touch": [
+                "#walk-right"
+              ],
+              "ms": 1800
+            }
+          }
+        ],
+        "visible": "#forest-entered",
+        "frame": "1280x800-changed.png",
+        "comparison": "1280x800-changed-pair.png",
+        "changed_bounds": [
+          0,
+          0,
+          1280,
+          758
+        ],
+        "outcome": {
+          "text": "Into the bamboo",
+          "current": 1,
+          "total": 5
+        }
+      },
+      {
+        "phase": "failure",
+        "actions": [
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "touch": [
+                "#walk-right"
+              ],
+              "ms": 2200
+            }
+          },
+          {
+            "wait_ms": 800
+          }
+        ],
+        "visible": "#fallen",
+        "frame": "1280x800-failure.png",
+        "comparison": "1280x800-failure-pair.png",
+        "changed_bounds": [
+          0,
+          0,
+          1280,
+          800
+        ],
+        "outcome": {
+          "text": "Lost in the mist",
+          "current": 1,
+          "total": 5
+        }
+      },
+      {
+        "phase": "recovery",
+        "actions": [
+          {
+            "click": "#return-to-ledge"
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight",
+                "Space"
+              ],
+              "touch": [
+                "#walk-right",
+                "#leap"
+              ],
+              "ms": 850
+            }
+          },
+          {
+            "wait_ms": 350
+          }
+        ],
+        "visible": "#safe-landing",
+        "frame": "1280x800-recovery.png",
+        "comparison": "1280x800-recovery-pair.png",
+        "changed_bounds": [
+          0,
+          0,
+          1280,
+          800
+        ],
+        "outcome": {
+          "text": "Across the ravine",
+          "current": 1,
+          "total": 5
+        }
+      },
+      {
+        "phase": "complete",
+        "actions": [
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "touch": [
+                "#walk-right"
+              ],
+              "ms": 900
+            }
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight",
+                "Space"
+              ],
+              "touch": [
+                "#walk-right",
+                "#leap"
+              ],
+              "ms": 850
+            }
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "touch": [
+                "#walk-right"
+              ],
+              "ms": 900
+            }
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight",
+                "Space"
+              ],
+              "touch": [
+                "#walk-right",
+                "#leap"
+              ],
+              "ms": 850
+            }
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "touch": [
+                "#walk-right"
+              ],
+              "ms": 900
+            }
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight",
+                "Space"
+              ],
+              "touch": [
+                "#walk-right",
+                "#leap"
+              ],
+              "ms": 850
+            }
+          },
+          {
+            "hold": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "touch": [
+                "#walk-right"
+              ],
+              "ms": 1400
+            }
+          },
+          {
+            "wait_ms": 500
+          }
+        ],
+        "visible": "#leaves-gathered",
+        "frame": "1280x800-complete.png",
+        "comparison": "1280x800-complete-pair.png",
+        "changed_bounds": [
+          0,
+          0,
+          1280,
+          758
+        ],
+        "outcome": {
+          "text": "All five leaves gathered",
+          "current": 5,
+          "total": 5
+        }
+      }
+    ]
+  }
+]
