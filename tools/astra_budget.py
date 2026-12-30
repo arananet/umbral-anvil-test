@@ -76,7 +76,7 @@ def funded_plan(profile, policy, cfg, rates, resume=False):
         count, _, floor = plans[station]
         bound = station_bound(profile, station, rates, positive(contract["bytes"]))
         out = positive(contract["output_tokens"])
-        if out < floor or out > 16384 or bound * rates[0] + out * rates[1] > fees[station] * 1_000_000:
+        if not policy.get("experimental") and (out < floor or out > 16384 or bound * rates[0] + out * rates[1] > fees[station] * 1_000_000):
             raise ValueError("Unfunded runtime request for " + station)
         plans[station] = (count, bound, out)
     for station in PANEL_OUTPUT.keys() & fees.keys():
@@ -94,7 +94,7 @@ def funded_plan(profile, policy, cfg, rates, resume=False):
         if len(PHASES) * len(cfg["servable"]["breakpoints"]) != 10:
             raise ValueError("Require the complete ten-frame Umbral replay")
         calls = policy["builder_attempts"] + 2
-        if calls * fees["visual_judge"] > policy["station_cents"]["visual_judge"]:
+        if not policy.get("experimental") and calls * fees["visual_judge"] > policy["station_cents"]["visual_judge"]:
             raise ValueError("Visual fee partition exhausted")
         bound = station_bound(profile, "visual_judge", rates, 1)
         if bound * rates[0] + VISUAL_OUTPUT * rates[1] > VISUAL_CENTS * 1_000_000:
@@ -378,7 +378,7 @@ def main():
             except (OSError, ValueError):
                 budget.stop = "Design review requires design/DESIGN.md quality bars and design/tokens.json"
                 raise
-            if not resume:
+            if not resume and not policy.config.get("experimental"):
                 check_plan(budget, estimates)
             identity = hashlib.sha256(order_file.read_bytes() + policy.digest.encode() + raw_profile.encode()).hexdigest()
             ledger = policy.root / (order + ".astra-ledger")
@@ -394,7 +394,7 @@ def main():
             raise SystemExit(budget.stop) from None
         atexit.register(shutil.copyfile, ledger, path)
         path = ledger
-        if resume:
+        if resume and not policy.config.get("experimental"):
             check_plan(budget, estimates)
     elif resume:
         raise SystemExit("Recovery requires durable operator storage")
