@@ -72,7 +72,7 @@ class Meter(unittest.TestCase):
         limits = cfg["efficiency"]
         self.assertEqual(limits["max_run_tokens"], 2_000_000)
         self.assertEqual(sum(limits["station_budgets"].values()), 2_000_000)
-        self.assertEqual(limits["station_budgets"]["builder"], 676_000)
+        self.assertEqual(limits["station_budgets"]["builder"], 625_000)
         limits["max_run_tokens"] = 4_000_000
         self.assertEqual(meter.Budget(cfg, 100, 1, 1, self.path.with_name("other")).tokens, 2_000_000)
 
@@ -192,12 +192,10 @@ class Meter(unittest.TestCase):
             b = meter.Budget(cfg, cap, 1600, 6000, self.path.with_name(str(cap)), self.profile)
             self.assertEqual(b.money, min(cap, meter.MAX_CENTS)*1_000_000)
         for role, limit in meter.PANEL_OUTPUT.items():
-            if role in ("reviewer-design","reviewer-ux"):
-                self.assertEqual(limit,3072)
-                self.assertEqual(parts[role],177500)
-            elif role=="reviewer-tests":
-                self.assertEqual(limit,1536)
-            bound = 30000 if limit >= 1536 else 28672
+            image = role in ("reviewer-design","reviewer-ux","reviewer-tests")
+            # Longest answers measured: 2902 tokens in images, 353 in text.
+            self.assertEqual(limit, 4608 if image else 1024)
+            bound = 42000 if image else 24000 if role == "reviewer-spec" else 12288
             entry = dict(self.profile, planned_output_tokens=limit, max_input_tokens=bound)
             profile = dict(verified=True, stations={role:entry})
             policy = dict(fixed_fee_cents={role:meter.MAX_CENTS*parts[role]//2_000_000})
@@ -222,7 +220,7 @@ class Meter(unittest.TestCase):
         cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
         policy = dict(visual=dict(engine="astra-broker", batch_frames=True, free=False, components={"hero":"pose"}),
                       fixed_fee_cents={"visual_judge":25}, station_cents={"visual_judge":100},
-                      cap_cents=1000, builder_attempts=2)
+                      cap_cents=2000, builder_attempts=2)
         entry = self.visual_fixture()
         profile = dict(verified=True, stations=dict(visual_judge=entry))
         check(profile,policy,cfg)
@@ -398,9 +396,12 @@ class Meter(unittest.TestCase):
     def test_partitions_hold_the_planned_rounds(self):
         cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
         budget = meter.Budget(cfg, 2000, 1600, 6000, self.path.with_name("rounds"))
-        plan = [("reviewer-tests", 36000, 1536, (33743, 1536), 3), ("test-writer", 28525, 8192, (3507, 5270), 3)]
-        plan += [(r, 40000, 3072, (36000, 3072), 2) for r in ("reviewer-ux", "reviewer-design")]
-        plan += [(r, 28672, 384, (6254, 384), 3) for r in ("reviewer-spec", "reviewer-security", "reviewer-architecture")]
+        plan = [("builder", 52096, 13000, (26000, 4000), 8), ("visual_judge", 9600, 1536, (8847, 1178), 10),
+                ("test-writer", 28525, 8192, (3507, 4500), 2),
+                ("spec-writer", 16651, 8192, (1675, 1567), 2), ("intake", 6852, 2048, (6852, 2048), 2)]
+        plan += [(r, 42000, 4608, (36500, 2900), 3) for r in ("reviewer-tests", "reviewer-ux", "reviewer-design")]
+        plan += [(r, bound, 1024, (bound // 2, 1024), n) for r, bound, n in
+                 (("reviewer-spec", 24000, 3), ("reviewer-security", 12288, 1), ("reviewer-architecture", 12288, 1))]
         for role, bound, output, used, rounds in plan:
             for _ in range(rounds):
                 budget.reserve_call(role, bound, output, lambda n, used=used: ("ok", dict(

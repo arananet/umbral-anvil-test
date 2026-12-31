@@ -39,7 +39,9 @@ def validate_profile(profile, budget):
 
 
 MAX_CENTS = 2000
-PANEL_OUTPUT = {"reviewer-" + role: (3072 if role in ("design", "ux") else 1536 if role == "tests" else 384)
+# Must equal REVIEW_OUTPUT in the operator's launcher. Run 26 lost its tests
+# review twice at 1536 tokens, and design and UX answered within 6% of 3072.
+PANEL_OUTPUT = {"reviewer-" + role: 4608 if role in ("design", "ux", "tests") else 1024
                 for role in ("design", "tests", "ux", "security", "architecture", "spec")}
 VISUAL_OUTPUT = 1536
 VISUAL_CENTS = 25
