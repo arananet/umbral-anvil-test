@@ -12,7 +12,14 @@ def check(profile, policy, config):
         budget = Budget(config, policy["cap_cents"], 1600, 6000, Path(tmp)/"plan.json")
         validate_profile(profile, budget)
         estimates = funded_plan(profile, policy, config, budget.rates)
-        check_plan(budget, estimates)
+        try:
+            check_plan(budget, estimates)
+        except ValueError as exc:
+            # The broker starts an experimental order without this check, so
+            # the setup must not refuse it. The gap is still shown.
+            if not policy.get("experimental"):
+                raise
+            print(f"Warning, experimental policy: {exc}", file=sys.stderr)
 
 
 if __name__ == "__main__":

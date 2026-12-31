@@ -15,7 +15,11 @@ env_api="repos/$project/environments/anvil-production"
   echo 'Set the deployment branch rule first'; exit 1;
 }
 gh api "$env_api/secrets/ANVIL_OPERATOR_TOKEN" --silent
-for pair in ASTRA_CAP_CENTS:1000 ASTRA_INPUT_CENTS_PER_MILLION:1600 ASTRA_OUTPUT_CENTS_PER_MILLION:6000; do
+# The broker owns the ceiling. Repeating it here is how the two drifted apart.
+ceiling=$(PYTHONPATH="$(dirname "$0")${PYTHONPATH:+:$PYTHONPATH}" python3 -c 'from astra_budget import MAX_CENTS; print(MAX_CENTS)')
+cap=$(gh variable get ASTRA_CAP_CENTS --repo "$project")
+[[ "$cap" =~ ^[1-9][0-9]{0,6}$ && "$cap" -le "$ceiling" ]] || { echo "ASTRA_CAP_CENTS must be 1 to $ceiling"; exit 1; }
+for pair in ASTRA_INPUT_CENTS_PER_MILLION:1600 ASTRA_OUTPUT_CENTS_PER_MILLION:6000; do
   [[ "$(gh variable get "${pair%:*}" --repo "$project")" == "${pair#*:}" ]] || exit 1
 done
 umask 077
@@ -24,12 +28,12 @@ trap 'rm -f "$bundle_file"' EXIT
 gh api -H 'Accept: application/vnd.github.raw+json' "repos/$repo/contents/umbral/wo-gh-1/operator.json?ref=main" > "$bundle_file"
 gh variable get ASTRA_METER_PROFILE --repo "$project" |
   python3 "$(dirname "$0")/check_meter.py" "$bundle_file"
-digest=$(python3 -c 'import hashlib,json,sys
+digest=$(CAP="$cap" python3 -c 'import hashlib,json,os,sys
 raw=sys.stdin.buffer.read()
 bundle=json.loads(raw)
 policy=bundle["policy"]
 if not (policy["isolated_runtime"]["isolation_verified"] is True and policy["holdouts"]
-        and 0 < policy["cap_cents"] <= 1000 and all(bundle.get(k) for k in ("launcher","probe","judge","release"))):
+        and 0 < policy["cap_cents"] <= int(os.environ["CAP"]) and all(bundle.get(k) for k in ("launcher","probe","judge","release"))):
     sys.exit("Incomplete policy")
 print(hashlib.sha256(raw).hexdigest())' < "$bundle_file")
 current=$(gh variable list --repo "$project" --json name,value --jq '.[] | select(.name=="ANVIL_OPERATOR_REPO") | .value')

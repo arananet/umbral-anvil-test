@@ -24,15 +24,16 @@ jobs:
           CUSTOM_RUNNER: ${{ vars.ANVIL_OPERATOR_RUNNER != '' }}
         run: |
           python3 - <<'PY'
-          import json, os
+          import json, os, re
           from pathlib import Path
           env = os.environ
           order = json.loads(Path("work-orders/issue-1.json").read_text())
           limits = json.loads(Path("anvil.yaml").read_text())["efficiency"]
           budgets = limits["station_budgets"]
+          ceiling = int(re.search(r"^MAX_CENTS = (\d+)$", Path("tools/astra_budget.py").read_text(), re.M)[1])
           checks = {
               "Umbral work order": order["id"] == "wo-gh-1",
-              "USD 10 ceiling": env["CAP"] == "1000",
+              f"Cap within the USD {ceiling / 100:.0f} ceiling": env["CAP"].isdigit() and 0 < int(env["CAP"]) <= ceiling,
               "Input rate 1600": env["INPUT_RATE"] == "1600",
               "Output rate 6000": env["OUTPUT_RATE"] == "6000",
               "2M token allocation": limits["max_run_tokens"] == sum(budgets.values()) == 2000000,

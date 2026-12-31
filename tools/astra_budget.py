@@ -13,7 +13,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from astra_station import UNIFIED_BASE_URL, GATEWAY_ID
 
 MODEL = "openai/gpt-6.3-astra"
-from anvil.metering import Ledger, RequestRefused, positive, request_body, verified_bound
+from anvil.executor import TRANSIENT_HTTP
+from anvil.metering import Ledger, ProviderLost, RequestRefused, positive, request_body, verified_bound
 
 ROUTE = UNIFIED_BASE_URL + "/responses#" + GATEWAY_ID
 
@@ -59,9 +60,13 @@ def visual_contract(profile):
 
 
 def funded_plan(profile, policy, cfg, rates, resume=False):
+    from anvil.production import dispatches, funding
     fees = policy["fixed_fee_cents"]
-    plans = {s: (policy["builder_attempts"] if s == "builder" else 1,
-                 station_bound(profile, s, rates, 1), PANEL_OUTPUT.get(s, 16))
+    sizes = cfg.get("servable", {}).get("breakpoints")
+    attempts = policy.get("builder_attempts", 1)
+    # The factory sizes the order. This plan only adds the token contract.
+    counts = dispatches(policy, sizes=sizes, attempts=attempts)
+    plans = {s: (counts[s], station_bound(profile, s, rates, 1), PANEL_OUTPUT.get(s, 16))
              for s in fees if s not in ("visual_judge", "explorer", "preference")
              and (not resume or s not in ("intake", "spec-writer", "test-writer"))}
     # An operator may require a larger floor than the provider's minimum.
@@ -93,8 +98,9 @@ def funded_plan(profile, policy, cfg, rates, resume=False):
         visual_contract(profile)
         if len(PHASES) * len(cfg["servable"]["breakpoints"]) != 10:
             raise ValueError("Require the complete ten-frame Umbral replay")
-        calls = policy["builder_attempts"] + 2
-        if not policy.get("experimental") and calls * fees["visual_judge"] > policy["station_cents"]["visual_judge"]:
+        calls = counts["visual_judge"]
+        if (not policy.get("experimental")
+                and not funding(fees, policy["station_cents"], {"visual_judge": calls})["visual_judge"]["funded"]):
             raise ValueError("Visual fee partition exhausted")
         bound = station_bound(profile, "visual_judge", rates, 1)
         if bound * rates[0] + VISUAL_OUTPUT * rates[1] > VISUAL_CENTS * 1_000_000:
@@ -128,7 +134,10 @@ def receipt(raw):
     events = [json.loads(line[5:]) for line in raw.splitlines()
               if line.startswith(b"data:") and line[5:].strip() != b"[DONE]"]
     if not events or events[-1].get("type") not in ("response.completed", "response.incomplete"):
-        raise ValueError("Missing final usage")
+        # The final event carries the usage. Without it the answer was cut short.
+        kind = events[-1].get("type") if events else None
+        known = kind if kind in ("response.failed", "error") else "no final event"
+        raise ProviderLost(f"the provider stream ended without usage ({known})")
     usage = events[-1]["response"]["usage"]
     return usage
 
@@ -191,7 +200,17 @@ class Budget(Ledger):
 
         def generate(limit):
             body["max_output_tokens"] = limit
-            raw = send(station, body)
+            try:
+                raw = send(station, body)
+            except ProviderError as exc:
+                if exc.status in TRANSIENT_HTTP:
+                    raise ProviderLost(str(exc)) from None
+                # A deterministic answer: the next request would get the same one.
+                self.stop_kind = "provider_refused"
+                self.stop = f"{station}: {exc}"
+                raise
+            except (OSError, http.client.HTTPException) as exc:
+                raise ProviderLost(f"connection to the provider failed ({type(exc).__name__})") from exc
             return raw, receipt(raw)
 
         minimum = VISUAL_OUTPUT if station == "visual_judge" else PANEL_OUTPUT.get(station, 16)
@@ -216,7 +235,9 @@ class Budget(Ledger):
         with self.lock:
             if token != self.control:
                 raise ValueError("Invalid controller")
-            if path == "/start" and not self.session and not self.stop:
+            # A lost dispatch stops the ledger until the trusted controller
+            # opens the next one. Every other stop is final.
+            if path == "/start" and not self.session and self.release():
                 station = body["station"]
                 if station not in self.parts:
                     raise ValueError("Unfunded station")
@@ -225,18 +246,26 @@ class Budget(Ledger):
             if path != "/finish" or not self.session or self.session[0] != body["key"]:
                 raise ValueError("Invalid session")
             rows = self.rows[self.session[2]:]
+            station = self.session[1]
             self.session = None
-            if not rows:
-                self.stop = self.stop or "No measured Astra request"
-                self.save()
+            if not rows and not self.stop:
+                if body.get("client_failed") is True:
+                    self.lose(station, "the client ended before any request")
+                else:
+                    self.stop = "No measured Astra request"
+                    self.save()
             usage = None
             if rows and all(r["status"] == "settled" for r in rows):
                 usage = {k: sum(r[k] for r in rows) for k in ("input_tokens", "output_tokens")}
-            return json.dumps(dict(usage=usage, stopped=self.stop, stop_kind=self.stop_kind)).encode()
+            return json.dumps(dict(usage=usage, usage_bound=self.usage_bound(rows), requests=len(rows),
+                                   stopped=self.stop, stop_kind=self.stop_kind)).encode()
 
 
 class ProviderError(ValueError):
     """Only include non-sensitive status information in public reports."""
+    def __init__(self, message, status=None):
+        super().__init__(message)
+        self.status = status
 
 
 def transport(env):
@@ -279,7 +308,8 @@ def post(host, route, body, headers):
                         break
             except (ValueError, AttributeError, TypeError, IndexError, KeyError):
                 pass
-            raise ProviderError(f"{route} HTTP {resp.status}{info}")
+            # The factory reads api_error_status to tell a refusal from an outage.
+            raise ProviderError(f"provider HTTP {resp.status}{info} api_error_status={resp.status}", resp.status)
         return resp.read()
     finally:
         conn.close()
@@ -297,7 +327,15 @@ class Handler(BaseHTTPRequestHandler):
             data = self.server.budget.dispatch(self.path, self.headers["Authorization"].removeprefix("Bearer "),
                                                json.loads(self.rfile.read(size)), self.server.send)
         except Exception:
-            self.send_error(403, "Astra budget or metering refused")
+            # The stop text is composed from sizes, statuses and station names.
+            budget = self.server.budget
+            data = json.dumps(dict(error=dict(kind=budget.stop_kind or "refused",
+                                              reason=budget.stop or "Invalid session or request"))).encode()
+            self.send_response(403)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
             return
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream" if self.path == "/responses" else "application/json")

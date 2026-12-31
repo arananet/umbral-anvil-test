@@ -5,7 +5,7 @@ type: bugfix
 status: review
 author: Codex
 created_at: '2026-12-29'
-updated_at: '2026-12-30'
+updated_at: '2026-12-31'
 roles:
   implementer:
   reviewer:
@@ -13,25 +13,31 @@ roles:
   product_owner:
 description: |
   A single input ceiling sufficient for builder calls can block intake before
-  execution. Support operator-attested station profiles under the owner-approved $10 cap.
+  execution. Support operator-attested station profiles under the owner-approved $20 cap.
 root_cause: The plan and dispatch shared one input guarantee across every station.
 reproduction_steps:
 - Set a global input guarantee of 44683 tokens on a five dollar order.
 - Plan intake with a 50000 token partition out of two million.
 - Observe rejection even when a separate smaller intake contract exists.
 acceptance_criteria:
-- Clamp each run at 1000 cents or a lower configured ceiling, retaining two million tokens.
+- Clamp each run at 2000 cents or a lower configured ceiling, retaining two million tokens.
 - Fund 3072 output tokens for design and UX, 1536 for tests and 384 for text reviewers before dispatch.
 - Validate each station contract and use the same selection during planning and dispatch.
 - Reject missing coverage, unsupported receipts and oversized requests before generation.
 - Keep legacy profiles and enforce environment and meter readiness before pinning.
 - Reserve a separate visual judge partition within the fixed two-million-token budget.
 - Plan all visual calls with an attested eleven-image contract and reject before dispatch if unfunded.
-- Reserve 9600 input and 1536 output without a cache discount for each of four rounds.
+- Reserve 9600 input and 1536 output without a cache discount for each visual round.
 - Classify byte admission failures separately from station budget exhaustion without leaking request content.
 - Use identical JSON serialization for admission and dispatch.
 - Check operator-declared byte and output requirements before intake and enforce them at dispatch.
+- Keep the full reservation of a request lost to infrastructure and let only the controller open the next dispatch.
+- Keep every other stop final and report its cause, including reported against attested tokens.
+- Take the number of dispatches per station from the factory and the spending ceiling from the broker alone.
+- Require measured or reserved usage for every dispatch.
 test_plan:
+- Lose a request with HTTP 503, repeat the dispatch and check both ledger rows. Refuse credentials and exceed a bound, and check that neither can be repeated.
+- Compare the broker plan with the factory sizing for the same policy.
 - Verify pre-dispatch refusal carries measured bytes and ceiling through the session and durable ledger with no reservation.
 - Exercise the visual plan, missing image evidence, price overrun and session boundaries.
 - Run offline broker tests for station selection, cost partitions and invalid receipts.

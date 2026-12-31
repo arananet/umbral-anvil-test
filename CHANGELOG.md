@@ -28,6 +28,10 @@ Guidelines:
 
 ### Changed
 
+- A request lost to infrastructure no longer ends the order: it keeps its reservation and the controller can open one more dispatch. Final stops now report their cause (spec: astra-station-metering).
+- The broker takes dispatch counts from the factory, and the setup script and readiness workflow take the ceiling from the broker (spec: astra-station-metering).
+- `check_meter.py` warns instead of blocking when the policy is experimental, as the broker does (spec: astra-station-metering).
+- `require_usage` is on again. It needs the factory version with decision 0021 (spec: astra-station-metering).
 - README starts with one minimal adoption path; agent check and auto-fix instructions follow the shared CLI and readiness contract (spec: lean-agent-workflow).
 - Markdown lint uses CLI 0.23.2 with a patched TOML parser; table spacing follows its new default rule without changing security policies (spec: lean-agent-workflow).
 - CLI, hooks and deterministic CI share a Ruby standard-library YAML engine; Ruby >= 2.6 is now required. `make test name=<slug>` verifies the selected spec.
