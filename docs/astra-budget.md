@@ -153,7 +153,7 @@ from tokens, relabel gateway routes or attest a profile from sample maxima.
 ## Opt-in independent visual review
 
 The order keeps 2M tokens. Allocate 200,000 to visual_judge for four
-25-cent replays, 676,000 to builder, 244,000 to test-writer, 120,000 to reviewer-tests,
+25-cent replays, 676,000 to builder, 170,000 to test-writer, 194,000 to reviewer-tests,
 140,000 each to design and UX and 100,000 per text reviewer. Require 3072 output
 tokens for design and UX, 1536 for tests and 384 for architecture, security and spec.
 At 30000 input tokens, each design and UX request reserves $0.66432 of $0.70.

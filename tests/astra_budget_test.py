@@ -395,6 +395,15 @@ class Meter(unittest.TestCase):
             check(profile, dict(policy, experimental=True), cfg)
         self.assertIn("Insufficient station funding", str(stderr.write.call_args_list))
 
+    def test_partitions_hold_three_dispatches_at_measured_use(self):
+        cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
+        budget = meter.Budget(cfg, 2000, 1600, 6000, self.path.with_name("rounds"))
+        for role, bound, output, used in (("reviewer-tests", 36000, 1536, (33743, 1536)),
+                                          ("test-writer", 28525, 8192, (3507, 5270))):
+            for _ in range(3):
+                budget.reserve_call(role, bound, output, lambda n, used=used: ("ok", dict(
+                    input_tokens=used[0], output_tokens=used[1], total_tokens=sum(used))), minimum=output)
+
     def test_no_second_copy_of_the_ceiling(self):
         root = Path(__file__).resolve().parents[1]
         for name in ("tools/configure_operator.sh", ".github/workflows/umbral-readiness.yml"):
