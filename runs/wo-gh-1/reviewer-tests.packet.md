@@ -39,10 +39,10 @@ The station field must equal "reviewer-tests", the verdict must be one of pass, 
 Fill the optional field owner_ruling, a string with the question and the options you see, only when a finding cannot be resolved by the builder inside the order's guardrails (a requirement contradicts a protected path or an existing protected test, two requirements conflict, or the fix needs an authorization the order does not give); a finding the builder can fix is never an owner ruling, and the verdict stays pass, fail or changes_requested.
 
 Return one review JSON object without duplicate fields. station must equal reviewer-tests. verdict (least to most severe): {"pass": "acceptable", "changes_requested": "needs revision", "fail": "blocking defect"}. findings is an array of nonblank strings. If split, include both quality and compliance objects, each with verdict and findings. Only split reviews may omit top-level findings. Overall verdict cannot be more favorable than either section. Use real observations, never copy example judgments.
-Valid skeleton: {"station":"reviewer-tests","verdict":"pass","findings":["Observed the transition"],"evidence":[{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/trace.json","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-changed-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-failure-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-recovery-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-complete-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-changed-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-failure-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-recovery-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-complete-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-390x844-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-390x844-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-1280x800-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-1280x800-changed.png","observation":"Visible change"}]}
+Valid skeleton: {"station":"reviewer-tests","verdict":"pass","findings":["Observed the transition"],"evidence":[{"path":"runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/trace.json","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/390x844-changed-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/390x844-failure-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/390x844-recovery-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/390x844-complete-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/1280x800-changed-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/1280x800-failure-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/1280x800-recovery-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/1280x800-complete-pair.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/anchor-0-390x844-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/before-390x844-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/anchor-0-1280x800-changed.png","observation":"Visible change"},{"path":"runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/before-1280x800-changed.png","observation":"Visible change"}]}
 
 Design and UX reviewers must include both quality and compliance objects, each with verdict and findings. Overall verdict must reflect the stricter judgment. Tests reviewers use top-level findings. Inspect the current trace and each paired image. Include nonempty findings and an evidence array in your review JSON. For each listed path include {"path":"exact relative path","observation":"what you observed in this artifact"}. For every -pair.png evidence item, design and UX must add a scores object. Grade both frames against the anchors and give the lower score per dimension as an integer 0 to 10. Below 8 requires a nonpassing quality verdict. Design keys ["composition and hierarchy", "palette and contrast", "texture", "detail", "lighting", "visual consistency", "responsive layout"]. UX keys controls, pacing, usability. Report defects with the affected action and expected behavior.
-Required interaction artifacts: ["runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/trace.json", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-changed-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-failure-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-recovery-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-complete-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-changed-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-failure-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-recovery-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-complete-pair.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-390x844-changed.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-390x844-changed.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-1280x800-changed.png", "runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-1280x800-changed.png"]
+Required interaction artifacts: ["runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/trace.json", "runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/390x844-changed-pair.png", "runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/390x844-failure-pair.png", "runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/390x844-recovery-pair.png", "runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/390x844-complete-pair.png", "runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/1280x800-changed-pair.png", "runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/1280x800-failure-pair.png", "runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/1280x800-recovery-pair.png", "runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/1280x800-complete-pair.png", "runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/anchor-0-390x844-changed.png", "runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/before-390x844-changed.png", "runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/anchor-0-1280x800-changed.png", "runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/before-1280x800-changed.png"]
 
 ## Executable acceptance criteria
 Reference: Umbral forest, 390 × 844
@@ -121,19 +121,19 @@ A test is evidence only if it would fail when the behaviour is wrong. A suite th
 
 ## Interaction evidence
 Inspect the input trace and paired frames. Report discontinuities and recovery failures.
-runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/trace.json
-runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-changed-pair.png
-runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-failure-pair.png
-runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-recovery-pair.png
-runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/390x844-complete-pair.png
-runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-changed-pair.png
-runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-failure-pair.png
-runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-recovery-pair.png
-runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/1280x800-complete-pair.png
-runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-390x844-changed.png
-runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-390x844-changed.png
-runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/anchor-0-1280x800-changed.png
-runs/wo-gh-1/journey-101ace9e4dbe4d13bf71453cd2a85059/before-1280x800-changed.png
+runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/trace.json
+runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/390x844-changed-pair.png
+runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/390x844-failure-pair.png
+runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/390x844-recovery-pair.png
+runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/390x844-complete-pair.png
+runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/1280x800-changed-pair.png
+runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/1280x800-failure-pair.png
+runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/1280x800-recovery-pair.png
+runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/1280x800-complete-pair.png
+runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/anchor-0-390x844-changed.png
+runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/before-390x844-changed.png
+runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/anchor-0-1280x800-changed.png
+runs/wo-gh-1/journey-0f70598b5ae84f1c88a11651c36c1256/before-1280x800-changed.png
 
 ## Work order
 
@@ -241,9 +241,22 @@ panel, gates.
 - builder: executed
 - builder: executed
 - builder: executed
+- build-restored: completed
 - checks-gate: passed
 - reviewer-spec: executed
 - reviewer-security: routed_out
+- reviewer-tests: executed
+- reviewer-architecture: routed_out
+- reviewer-design: executed
+- reviewer-ux: executed
+- approver: completed
+- approver: loopback
+- builder: executed
+- builder: executed
+- checks-gate: passed
+- reviewer-spec: executed
+- reviewer-security: routed_out
+- reviewer-tests: failed
 
 ## Run context
 
@@ -259,12 +272,46 @@ The checks gate runs the project checks listed here; run them yourself before yo
 - Output of builder: runs/wo-gh-1/builder.output.md
 - Output of builder: runs/wo-gh-1/builder.output.md
 - Output of reviewer-spec: runs/wo-gh-1/reviewer-spec.output.md
+- Output of reviewer-tests: runs/wo-gh-1/reviewer-tests.output.md
+- Output of reviewer-design: runs/wo-gh-1/reviewer-design.output.md
+- Output of reviewer-ux: runs/wo-gh-1/reviewer-ux.output.md
+- Output of builder: runs/wo-gh-1/builder.output.md
+- Output of builder: runs/wo-gh-1/builder.output.md
+- Output of reviewer-spec: runs/wo-gh-1/reviewer-spec.output.md
+- Output of reviewer-tests: runs/wo-gh-1/reviewer-tests.output.md
 - Project check: `npm --prefix tools/checks ci`
 - Project check: `node tools/checks/umbral_check.mjs`
 
 ## TDD red check
 
 The project checks passed before the builder ran: the new tests did not fail first. Verify that the tests exercise the new behavior and would fail without the change.
+
+## Loopback feedback (attempt 2 of 3)
+
+This is a re-review. The previous attempt was sent back by approver to builder. Judge the work as it is now, and check that each finding below is resolved; do not pass a finding that is still open.
+
+Reason: R3: In index.html, onkeydown sets touch=false for every keypress, hiding the touch controls through ui(). The global pointer handler restores touch mode only before play starts. A player who uses a keyboard during a touch session cannot return to touch controls without reloading.; R5: In the failure state, draw() renders the figure at y=604 while tick() leaves window.__umbral.playerY above 740. The exposed position no longer represents the displayed figure.; R2 and R6 (S1–S5): The supplied evidence contains no rendered frame at 390 × 844 or executed browser-gate results. Source inspection confirms monochrome drawing instructions and four parallax rates, but cannot establish the required opening composition, ink quality, clean runtime load, sampled canvas values, or actual movement and jump behavior.; R3 and S6: The final walkway sections now share elevation 548 at x=1800, resolving the identified traversal discontinuity in the source. However, the builder reports no executed keyboard o
+
+- R3: In index.html, onkeydown sets touch=false for every keypress, hiding the touch controls through ui(). The global pointer handler restores touch mode only before play starts. A player who uses a keyboard during a touch session cannot return to touch controls without reloading.
+- R5: In the failure state, draw() renders the figure at y=604 while tick() leaves window.__umbral.playerY above 740. The exposed position no longer represents the displayed figure.
+- R2 and R6 (S1–S5): The supplied evidence contains no rendered frame at 390 × 844 or executed browser-gate results. Source inspection confirms monochrome drawing instructions and four parallax rates, but cannot establish the required opening composition, ink quality, clean runtime load, sampled canvas values, or actual movement and jump behavior.
+- R3 and S6: The final walkway sections now share elevation 548 at x=1800, resolving the identified traversal discontinuity in the source. However, the builder reports no executed keyboard or touch replay demonstrating collection of all five cranes, completion, and retry.
+- S6 and the normal-entry journey in tests/wo-gh-1.spec.js call expectProgress(page) before starting play. That helper requires #objective-count to be visible, but index.html hides its parent #hud in the initial mode. Both supplied entry frames confirm that the counter is absent. These tests cannot pass against the supplied implementation. Check initial objective values through telemetry, then require visible HUD agreement after starting play.
+- The recovery test checks only that recovered.goalCollected is positive and below the total. It never compares the recovered count with failed.goalCollected. The supplied evidence shows 1/5 before and after retry, but the test would accept an incorrect increase. Assert the expected collection at failure and preservation across retry.
+- The normal-entry test replays only action.hold.keys, ignoring action.hold.touch in tests/wo-gh-1.journey.json. The narrow touch test exercises individual taps but not simultaneous movement and jumping, failure, retry or completion. The mobile captures show those outcomes, but the trace lists both input alternatives without identifying which was dispatched. Add a touch-only journey regression using supported simultaneous touch inputs and record the actual input modality.
+- S1–S6 have named tests that read live telemetry, sample rendered canvas pixels or exercise browser controls. The shared setup requires a real HTTP response, a telemetry object, a start method and a nonempty canvas, so an empty implementation would not satisfy the suite. However, the reported pre-builder gate pass does not establish that these new Playwright tests ran or failed for the intended reason.
+- The supplied checks-gate status reports a pass, but independent execution of npm --prefix tools/checks ci, node tools/checks/umbral_check.mjs and the ten supplied Playwright tests was unavailable. No reproducible full-suite result or pre-implementation red run was supplied. Resolve the identified assertion conflicts and provide actual execution results before a passing verdict.
+- The opening landscape has a conspicuous straight vertical boundary between the white paper and the distant mountain wash at both viewport sizes. This breaks the design system's washed, broken-edge treatment.
+- The first failed crossing awards a crane and displays 1/5 despite the figure falling beneath the destination platform. The failure and recovery frames need progress feedback that corresponds to the visible collection action.
+- The active rightward touch control exposes a square grey background around its circular outline, unlike the other controls and the reference.
+- The desktop failure and completion messages introduce an oversized, uniformly white horizontal glow that obscures the bamboo texture and weakens the continuity of the ink painting.
+- Composition and hierarchy — opening: the scale relationship between the figure and bamboo is convincing, but the abrupt vertical mountain boundary is visible immediately beside the title area at both widths. The reference transitions from paper to distant landscape through irregular, receding washes. Remove the rectangular seam without sacrificing the broad white opening.
+- Visual consistency — touch movement: in the right frame of 390x844-changed-pair.png and the left frame of 390x844-failure-pair.png, holding right produces a square grey highlight behind the circular button. Confine pressed feedback to the circular control, including the browser's touch-highlight treatment, and recapture the held state.
+- Detail and interaction continuity — first fall: both failure pairs show the figure beneath the platform while the counter has advanced to 1/5. The desktop frame also shows that the first platform's crane is gone. The recovery pair then retains that count. Align the collection region with the visible crane so the artwork clearly communicates why the count changed.
+- Lighting and texture — desktop failure, recovery and completion: the radial background behind the state message stretches across much of the viewport as a bright horizontal band, unlike the reference's textured atmospheric fog. Constrain the wash to the message's content, soften its opacity and retain underlying grain and bamboo detail. Keep the readable text and clear landing area.
+- The forest interiors successfully establish a dark canopy, differentiated bamboo values, visible node rings and an isolated black silhouette. The completion tableau also gives a clear visual correspondence between the five crane icons and the 5/5 counter. These strengths should be preserved during revision.
+- The supplied captures and trace were inspected alongside index.html. Independent real-time playback was unavailable, so the review does not claim verification of intermediate animation frames or input timing beyond the supplied evidence.
+- Broken brush edges and fog separation: index.html plate() begins both distant mountain polygons at W*.38 with a straight vertical edge. This produces a visible rectangular cutoff in the opening at 390×844 and 1280×800. Feather the leading edge of the distant wash into the paper or construct an irregular contour that gradually enters the composition.
 
 ## Output contract
 

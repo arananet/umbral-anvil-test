@@ -2,8 +2,9 @@
   "station": "reviewer-spec",
   "verdict": "changes_requested",
   "findings": [
-    "R2: The revised opening composition remains unverified at the required 390 × 844 reference size. The builder reports that the prior visual comparison failed, and no rendered frame or comparison evidence for the revised implementation was supplied. The drawing code alone cannot establish that the revised forest achieves the required dense, dark bamboo wall against vast white negative space.",
-    "R5–R6, S1–S6: The implementation declares the telemetry surface, four parallax layers and five collectible cranes, but no execution results for the revised index.html were supplied. The builder explicitly reports that no verification commands ran. Provide current gate results covering clean load, monochrome canvas sampling, movement, jump and return, layer count and initial objective values.",
-    "R3: The code contains keyboard and touch controls, platform traversal, recovery, collection, completion and replay logic, but the revised playable journey has not been verified. Provide execution evidence that the five-crane objective can be completed and that recovery and replay remain functional. The prior start → playable result does not verify the revised implementation."
+    "R3: In index.html, onkeydown sets touch=false for every keypress, hiding the touch controls through ui(). The global pointer handler restores touch mode only before play starts. A player who uses a keyboard during a touch session cannot return to touch controls without reloading.",
+    "R5: In the failure state, draw() renders the figure at y=604 while tick() leaves window.__umbral.playerY above 740. The exposed position no longer represents the displayed figure.",
+    "R2 and R6 (S1–S5): The supplied evidence contains no rendered frame at 390 × 844 or executed browser-gate results. Source inspection confirms monochrome drawing instructions and four parallax rates, but cannot establish the required opening composition, ink quality, clean runtime load, sampled canvas values, or actual movement and jump behavior.",
+    "R3 and S6: The final walkway sections now share elevation 548 at x=1800, resolving the identified traversal discontinuity in the source. However, the builder reports no executed keyboard or touch replay demonstrating collection of all five cranes, completion, and retry."
   ]
 }

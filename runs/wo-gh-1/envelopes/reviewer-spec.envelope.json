@@ -5,38 +5,38 @@
   "work_order_id": "wo-gh-1",
   "artifact_path": "runs/wo-gh-1/reviewer-spec.output.md",
   "status": "executed",
-  "created_at": "2026-12-30T22:21:36.448452+00:00",
+  "created_at": "2026-12-31T18:45:33.667338+00:00",
   "usage": {
-    "input_tokens": 6254,
-    "output_tokens": 380,
+    "input_tokens": 6131,
+    "output_tokens": 353,
     "cached_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "reasoning_tokens": 0,
-    "total_tokens": 6634,
+    "total_tokens": 6484,
     "input_tokens_includes_cache": true
   },
   "tokens": {
-    "input_tokens": 6254,
-    "output_tokens": 380,
+    "input_tokens": 6131,
+    "output_tokens": 353,
     "cached_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "reasoning_tokens": 0,
-    "total_tokens": 6634,
+    "total_tokens": 6484,
     "input_tokens_includes_cache": true
   },
   "review": {
     "station": "reviewer-spec",
     "verdict": "changes_requested",
     "findings": [
-      "R2: The revised opening composition remains unverified at the required 390 \u00d7 844 reference size. The builder reports that the prior visual comparison failed, and no rendered frame or comparison evidence for the revised implementation was supplied. The drawing code alone cannot establish that the revised forest achieves the required dense, dark bamboo wall against vast white negative space.",
-      "R5\u2013R6, S1\u2013S6: The implementation declares the telemetry surface, four parallax layers and five collectible cranes, but no execution results for the revised index.html were supplied. The builder explicitly reports that no verification commands ran. Provide current gate results covering clean load, monochrome canvas sampling, movement, jump and return, layer count and initial objective values.",
-      "R3: The code contains keyboard and touch controls, platform traversal, recovery, collection, completion and replay logic, but the revised playable journey has not been verified. Provide execution evidence that the five-crane objective can be completed and that recovery and replay remain functional. The prior start \u2192 playable result does not verify the revised implementation."
+      "R3 \u2014 Touch controls can become permanently unavailable during play. In index.html, onkeydown sets touch=false for every key, and ui() subsequently hides nav. The global pointer handler only restores touch mode before play begins, leaving no way to restore the hidden controls during an active journey. Allow touch input to restore the controls during play and verify switching between keyboard and touch.",
+      "R2 \u2014 The required opening composition and ink-painting quality at 390 \u00d7 844 remain unverified. The supplied implementation contains procedural bamboo, canopy, wash and grain rendering, but no rendered frame from this revision is available to establish that the dense, dark forest and vast white negative space meet the visual requirement.",
+      "R6, S1\u2013S6 \u2014 No executable acceptance results are supplied for this revision. The builder explicitly reports that verification did not run and that the reported playable result belongs to an earlier revision. Verify the current page over HTTP, including clean load, canvas monochrome sampling, timed movement, jump and landing, parallax telemetry, initial objective counts, and the start-to-playable acceptance case."
     ]
   },
   "configured_model": "gpt-6.3-astra",
   "executor": {
     "kind": "command",
-    "detail": "/home/runner/work/_temp/operator-c2rr5wr2/launcher"
+    "detail": "/home/runner/work/_temp/operator-bvy3o389/launcher"
   },
   "executed_model": null
 }
