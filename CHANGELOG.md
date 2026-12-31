@@ -32,6 +32,7 @@ Guidelines:
 - The broker takes dispatch counts from the factory, and the setup script and readiness workflow take the ceiling from the broker (spec: astra-station-metering).
 - `check_meter.py` warns instead of blocking when the policy is experimental, as the broker does (spec: astra-station-metering).
 - The reviewer-tests partition holds three rounds at the input it really uses, about 33,700 tokens. Design and UX read the same images and now hold two. The tokens come from test-writer and the text reviewers (spec: astra-station-metering).
+- A preflight stop names its cause, a stale meter profile is refused before spending, and a run without dispatches no longer republishes an earlier report (spec: astra-station-metering).
 - `require_usage` is on again. It needs the factory version with decision 0021 (spec: astra-station-metering).
 - README starts with one minimal adoption path; agent check and auto-fix instructions follow the shared CLI and readiness contract (spec: lean-agent-workflow).
 - Markdown lint uses CLI 0.23.2 with a patched TOML parser; table spacing follows its new default rule without changing security policies (spec: lean-agent-workflow).

@@ -110,7 +110,8 @@ class RemoteLedger:
 def materialize(project, root, raw, digest):
     """The operator explicitly pins every executable and the private scenarios."""
     if not digest or hashlib.sha256(raw).hexdigest() != digest:
-        raise ValueError("Unapproved operator bundle")
+        raise ValueError(f"Unapproved operator bundle: ANVIL_OPERATOR_SHA256 is {str(digest or 'unset')[:12]} "
+                         f"and the stored bundle is {hashlib.sha256(raw).hexdigest()[:12]}")
     bundle = json.loads(raw)
     policy = bundle["policy"]
     if policy["isolated_runtime"].get("isolation_verified") is not True or policy.get("metered_gateway"):
@@ -142,6 +143,14 @@ def materialize(project, root, raw, digest):
     preflight(control, stages, True, order)
     visual_budget(control, settings["servable"])
     return control
+
+
+def require_reviewed_meter(client, raw_profile):
+    """Actions fixes its variables when a run is created. Refuse a stale profile
+    before spending, not when a reviewer exceeds it."""
+    data, _ = client.read("meter.json")
+    if json.loads(data) != json.loads(raw_profile):
+        raise ValueError("ASTRA_METER_PROFILE differs from the reviewed meter.json in the operator repository")
 
 
 def provision(order):

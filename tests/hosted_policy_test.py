@@ -115,6 +115,14 @@ class Hosted(unittest.TestCase):
             budget.reserve_call("builder", 10, 20, lambda n: (_ for _ in ()).throw(TimeoutError()))
         self.assertEqual(json.loads(base64.b64decode(json.loads(self.store.data)["ledger"]))["calls"][0]["status"], "reserved")
 
+    def test_stale_pins_are_named_before_spending(self):
+        with self.assertRaisesRegex(ValueError, "SHA256 is 000000000000 and the stored bundle is"):
+            hosted.materialize(self.root, self.root, b"{}", "0"*64)
+        self.store.data = b'{"verified": true}'
+        hosted.require_reviewed_meter(self.store, '{ "verified":true }')
+        with self.assertRaisesRegex(ValueError, "ASTRA_METER_PROFILE differs"):
+            hosted.require_reviewed_meter(self.store, '{"verified": false}')
+
     def test_draft_disabled(self):
         profile = json.loads((ROOT / "docs/operator-draft/meter.json").read_text())
         self.assertEqual(profile["route"], broker.ROUTE)
