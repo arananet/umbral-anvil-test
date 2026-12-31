@@ -1,1 +1,1 @@
-{"schema": "anvil/usage@1", "engine": "files", "station": "builder", "usage": {"input_tokens": 9245, "output_tokens": 3234}, "attempts": [{"status": "completed", "reason": null}]}
+{"schema": "anvil/usage@1", "engine": "files", "station": "builder", "usage": null, "attempts": [{"status": "metering_failed", "reason": "Reservation or provider usage unverified"}]}
