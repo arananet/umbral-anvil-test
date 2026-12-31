@@ -188,19 +188,19 @@ class Meter(unittest.TestCase):
         cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
         parts = cfg["efficiency"]["station_budgets"]
         self.assertEqual(sum(parts.values()), 2_000_000)
-        for cap in (500, 1000, 1001):
+        for cap in (500, 1000, 2001, meter.MAX_CENTS):
             b = meter.Budget(cfg, cap, 1600, 6000, self.path.with_name(str(cap)), self.profile)
             self.assertEqual(b.money, min(cap, meter.MAX_CENTS)*1_000_000)
         for role, limit in meter.PANEL_OUTPUT.items():
             if role in ("reviewer-design","reviewer-ux"):
                 self.assertEqual(limit,3072)
-                self.assertEqual(parts[role],140000)
+                self.assertEqual(parts[role],177500)
             elif role=="reviewer-tests":
                 self.assertEqual(limit,1536)
             bound = 30000 if limit >= 1536 else 28672
             entry = dict(self.profile, planned_output_tokens=limit, max_input_tokens=bound)
             profile = dict(verified=True, stations={role:entry})
-            policy = dict(fixed_fee_cents={role:parts[role]//2000})
+            policy = dict(fixed_fee_cents={role:meter.MAX_CENTS*parts[role]//2_000_000})
             plan = meter.funded_plan(profile,policy,cfg,(1600,6000))
             self.assertEqual(plan[role],(1,bound,limit))
             self.assertTrue(b.plan(plan)[role]["feasible"])
@@ -395,12 +395,14 @@ class Meter(unittest.TestCase):
             check(profile, dict(policy, experimental=True), cfg)
         self.assertIn("Insufficient station funding", str(stderr.write.call_args_list))
 
-    def test_partitions_hold_three_dispatches_at_measured_use(self):
+    def test_partitions_hold_the_planned_rounds(self):
         cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
         budget = meter.Budget(cfg, 2000, 1600, 6000, self.path.with_name("rounds"))
-        for role, bound, output, used in (("reviewer-tests", 36000, 1536, (33743, 1536)),
-                                          ("test-writer", 28525, 8192, (3507, 5270))):
-            for _ in range(3):
+        plan = [("reviewer-tests", 36000, 1536, (33743, 1536), 3), ("test-writer", 28525, 8192, (3507, 5270), 3)]
+        plan += [(r, 40000, 3072, (36000, 3072), 2) for r in ("reviewer-ux", "reviewer-design")]
+        plan += [(r, 28672, 384, (6254, 384), 3) for r in ("reviewer-spec", "reviewer-security", "reviewer-architecture")]
+        for role, bound, output, used, rounds in plan:
+            for _ in range(rounds):
                 budget.reserve_call(role, bound, output, lambda n, used=used: ("ok", dict(
                     input_tokens=used[0], output_tokens=used[1], total_tokens=sum(used))), minimum=output)
 

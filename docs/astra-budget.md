@@ -154,9 +154,10 @@ from tokens, relabel gateway routes or attest a profile from sample maxima.
 
 The order keeps 2M tokens. Allocate 200,000 to visual_judge for four
 25-cent replays, 676,000 to builder, 170,000 to test-writer, 194,000 to reviewer-tests,
-140,000 each to design and UX and 100,000 per text reviewer. Require 3072 output
+177,500 each to design and UX and 75,000 per text reviewer. Require 3072 output
 tokens for design and UX, 1536 for tests and 384 for architecture, security and spec.
-At 30000 input tokens, each design and UX request reserves $0.66432 of $0.70.
+At 40000 input tokens, each design and UX request reserves $0.82432 of $1.775,
+so two rounds fit at the use expected from reviewer-tests.
 Set ASTRA_CAP_CENTS to the cap of the signed policy, at most MAX_CENTS in
 tools/astra_budget.py (2000). The setup script and the readiness workflow read
 that constant. A lower daily gateway policy can still block a run.
