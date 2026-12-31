@@ -35,6 +35,7 @@ acceptance_criteria:
 - Keep every other stop final and report its cause, including reported against attested tokens.
 - Take the number of dispatches per station from the factory and the spending ceiling from the broker alone.
 - Require measured or reserved usage for every dispatch.
+- Name the cause of a preflight stop and refuse a meter profile that differs from the reviewed one before spending.
 - Fund two design and UX rounds, three rounds of the other reviewers and three test-writer dispatches at their reserved maximum within two million tokens.
 test_plan:
 - Lose a request with HTTP 503, repeat the dispatch and check both ledger rows. Refuse credentials and exceed a bound, and check that neither can be repeated.

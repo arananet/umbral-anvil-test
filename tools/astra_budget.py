@@ -403,8 +403,9 @@ def main():
             order = json.loads(order_file.read_text())["id"]
             remote = None
             if os.environ.pop("ANVIL_HOSTED_GITHUB", "") == "1":
-                from hosted_policy import provision
+                from hosted_policy import provision, require_reviewed_meter
                 remote = provision(order)
+                require_reviewed_meter(remote.client, raw_profile)
             policy = OutcomePolicy.load(Path.cwd(), order)
             if not policy.isolated or not policy.isolated.get("launcher") or policy.cap > min(MAX_CENTS, rates[0]):
                 raise ValueError("Require an isolated broker launcher and funded operator policy")
@@ -426,8 +427,10 @@ def main():
             budget.requirements = policy.config.get("request_requirements", {})
             if "visual_judge" in estimates:
                 budget.visual_limit = estimates["visual_judge"][0]
-        except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
-            budget.stop = budget.stop or "Missing operator policy, unsafe funding or incompatible ledger"
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:
+            # Our own ValueErrors carry fixed texts, digests and station names.
+            cause = str(exc)[:300] if type(exc) is ValueError else type(exc).__name__
+            budget.stop = budget.stop or f"No paid execution, preflight failed: {cause}"
             budget.save()
             raise SystemExit(budget.stop) from None
         atexit.register(shutil.copyfile, ledger, path)
