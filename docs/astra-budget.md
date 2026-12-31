@@ -152,12 +152,15 @@ from tokens, relabel gateway routes or attest a profile from sample maxima.
 
 ## Opt-in independent visual review
 
-The $10 order keeps 2M tokens. Allocate 200,000 to visual_judge for four
-25-cent replays, 676,000 to builder, 244,000 to test-writer, 120,000 to reviewer-tests,
-140,000 each to design and UX and 100,000 per text reviewer. Require 3072 output
+The order keeps 2M tokens. Allocate 200,000 to visual_judge for four
+25-cent replays, 676,000 to builder, 170,000 to test-writer, 194,000 to reviewer-tests,
+177,500 each to design and UX and 75,000 per text reviewer. Require 3072 output
 tokens for design and UX, 1536 for tests and 384 for architecture, security and spec.
-At 30000 input tokens, each design and UX request reserves $0.66432 of $0.70.
-Set ASTRA_CAP_CENTS to 1000. A lower daily gateway policy can still block a run.
+At 40000 input tokens, each design and UX request reserves $0.82432 of $1.775,
+so two rounds fit at the use expected from reviewer-tests.
+Set ASTRA_CAP_CENTS to the cap of the signed policy, at most MAX_CENTS in
+tools/astra_budget.py (2000). The setup script and the readiness workflow read
+that constant. A lower daily gateway policy can still block a run.
 
 Each replay requires one high-detail JPEG anchor plus ten high-detail PNG
 frames in a single Unified Billing request. The station profile must use
@@ -180,8 +183,28 @@ Admission measures the serialized Responses body after runtime defaults are
 applied. The provider transport uses the same serializer. A request outside
 the attested byte limit is refused before reservation. The ledger and finish
 receipt carry a safe reason with actual and allowed bytes. Only a depleted
-dollar or token partition produces a budget stop. An unsettled provider call
-remains reserved until reconciliation. Never retry a stopped ledger as new.
+dollar or token partition produces a budget stop. Never retry a stopped ledger as new.
+
+## Lost requests and final stops
+
+The broker stops on every failure and says which kind it was in stop_kind.
+
+| stop_kind | Cause | Next dispatch |
+| --- | --- | --- |
+| infrastructure | HTTP 408, 425, 429 or 5xx, a broken connection, an answer cut before its usage, or a client that ended before asking | Allowed when the controller opens it, four losses per order |
+| provider_refused | Any other provider status, such as 401 or 402 | Refused |
+| provider_bound_violation | More tokens reported than attested. The reason gives both numbers | Refused |
+| request_refused, budget_exceeded | The request or the partition does not fit | Refused |
+| metering_failed | The ledger could not be saved or the usage is not valid | Refused |
+
+A lost request keeps its full reservation, because the provider may have billed
+it. Its ledger row stays reserved with a lost reason, and a restored ledger
+accepts it. An unexplained reservation still needs operator reconciliation.
+The finish receipt includes usage_bound, the measured or reserved maximum.
+The reasons contain sizes, statuses and station names, never request content.
+
+The number of dispatches per station comes from anvil.production.dispatches in
+the factory. The broker only adds the token contract.
 
 The signed policy can declare request_requirements per model station. Each
 entry specifies bytes and output_tokens. Funding checks the complete envelope

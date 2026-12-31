@@ -188,19 +188,19 @@ class Meter(unittest.TestCase):
         cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
         parts = cfg["efficiency"]["station_budgets"]
         self.assertEqual(sum(parts.values()), 2_000_000)
-        for cap in (500, 1000, 1001):
+        for cap in (500, 1000, 2001, meter.MAX_CENTS):
             b = meter.Budget(cfg, cap, 1600, 6000, self.path.with_name(str(cap)), self.profile)
             self.assertEqual(b.money, min(cap, meter.MAX_CENTS)*1_000_000)
         for role, limit in meter.PANEL_OUTPUT.items():
             if role in ("reviewer-design","reviewer-ux"):
                 self.assertEqual(limit,3072)
-                self.assertEqual(parts[role],140000)
+                self.assertEqual(parts[role],177500)
             elif role=="reviewer-tests":
                 self.assertEqual(limit,1536)
             bound = 30000 if limit >= 1536 else 28672
             entry = dict(self.profile, planned_output_tokens=limit, max_input_tokens=bound)
             profile = dict(verified=True, stations={role:entry})
-            policy = dict(fixed_fee_cents={role:parts[role]//2000})
+            policy = dict(fixed_fee_cents={role:meter.MAX_CENTS*parts[role]//2_000_000})
             plan = meter.funded_plan(profile,policy,cfg,(1600,6000))
             self.assertEqual(plan[role],(1,bound,limit))
             self.assertTrue(b.plan(plan)[role]["feasible"])
@@ -306,6 +306,112 @@ class Meter(unittest.TestCase):
         self.assertNotIn("sensitive", str(stored))
         self.assertEqual(stored["calls"], [])
         self.assertFalse(self.calls)
+
+    def open(self, name="builder"):
+        return json.loads(self.meter.dispatch("/start", self.meter.control, {"station": name}, self.send))
+
+    def finish(self, session, **extra):
+        return json.loads(self.meter.dispatch("/finish", self.meter.control, dict(session, **extra), self.send))
+
+    def test_a_lost_dispatch_can_be_repeated_and_stays_paid(self):
+        def outage(route, body):
+            raise meter.ProviderError("provider HTTP 503 api_error_status=503", 503)
+        session = self.open("review")
+        with self.assertRaises(meter.ProviderLost):
+            self.meter.dispatch("/responses", session["key"], request(), outage)
+        with self.assertRaises(ValueError):
+            self.meter.dispatch("/responses", session["key"], request(), self.send)
+        result = self.finish(session)
+        self.assertEqual(result["stop_kind"], "infrastructure")
+        self.assertIn("HTTP 503", result["stopped"])
+        self.assertIsNone(result["usage"])
+        self.assertEqual(result["usage_bound"], dict(input_tokens=10, output_tokens=40))
+        self.meter.parts["review"] = 100
+        self.meter.tokens = 150
+        session = self.open("review")
+        self.meter.dispatch("/responses", session["key"], request(), self.send)
+        self.assertEqual(self.finish(session)["usage"], dict(input_tokens=10, output_tokens=15))
+        self.assertEqual([r["tokens"] for r in self.meter.rows], [50, 25])
+
+    def test_a_client_that_never_asked_is_infrastructure_only_when_it_failed(self):
+        result = self.finish(self.open(), client_failed=True)
+        self.assertEqual((result["stop_kind"], result["requests"]), ("infrastructure", 0))
+        self.assertEqual(result["usage_bound"], dict(input_tokens=0, output_tokens=0))
+        self.assertEqual(self.finish(self.open())["stopped"], "No measured Astra request")
+        with self.assertRaises(ValueError):
+            self.open()
+
+    def test_deterministic_refusals_and_bound_violations_stay_final(self):
+        def refuse(route, body):
+            raise meter.ProviderError("provider HTTP 401 api_error_status=401", 401)
+        for send, kind in ((refuse, "provider_refused"), (lambda *_: event(11, 5), "provider_bound_violation")):
+            self.meter = self.budget(100, 100)
+            session = self.open()
+            with self.assertRaises(ValueError):
+                self.meter.dispatch("/responses", session["key"], request(), send)
+            self.assertEqual(self.finish(session)["stop_kind"], kind)
+            with self.assertRaises(ValueError):
+                self.open()
+
+    def test_the_client_hears_why(self):
+        with meter.ThreadingHTTPServer(("127.0.0.1", 0), meter.Handler) as srv:
+            srv.budget, srv.send = self.meter, lambda *_: event(11, 5)
+            threading.Thread(target=srv.serve_forever, daemon=True).start()
+            try:
+                conn = meter.http.client.HTTPConnection("127.0.0.1", srv.server_port)
+                conn.request("POST", "/responses", json.dumps(request()),
+                             {"Authorization": "Bearer " + self.open()["key"]})
+                response = conn.getresponse()
+                error = json.loads(response.read())["error"]
+                conn.close()
+            finally:
+                srv.shutdown()
+        self.assertEqual((response.status, error["kind"]), (403, "provider_bound_violation"))
+        self.assertIn("reported 11 input", error["reason"])
+
+    def test_one_sizing_for_the_broker_and_the_factory(self):
+        from anvil.production import dispatches
+        cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
+        policy = dict(visual=dict(engine="astra-broker", batch_frames=True, free=False, components={"hero":"pose"}),
+                      fixed_fee_cents={"visual_judge":25, "builder":169}, station_cents={"visual_judge":200, "builder":1014},
+                      builder_attempts=6, experimental=True)
+        profile = dict(verified=True, stations=dict(visual_judge=self.visual_fixture(), builder=self.profile))
+        plan = meter.funded_plan(profile, policy, cfg, (1600, 6000))
+        counts = dispatches(policy, sizes=cfg["servable"]["breakpoints"])
+        self.assertEqual({k: v[0] for k, v in plan.items()}, counts)
+        self.assertEqual(counts, {"builder": 6, "visual_judge": 8})
+        policy.update(experimental=False, station_cents=dict(policy["station_cents"], visual_judge=199))
+        with self.assertRaisesRegex(ValueError, "partition"):
+            meter.funded_plan(profile, policy, cfg, (1600, 6000))
+
+    def test_setup_check_follows_the_broker_on_experimental_orders(self):
+        from check_meter import check
+        cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
+        policy = dict(cap_cents=500, builder_attempts=6, fixed_fee_cents={"builder":169})
+        profile = dict(self.profile, max_input_tokens=52096)
+        with self.assertRaisesRegex(ValueError, "Insufficient station funding"):
+            check(profile, policy, cfg)
+        with patch("sys.stderr") as stderr:
+            check(profile, dict(policy, experimental=True), cfg)
+        self.assertIn("Insufficient station funding", str(stderr.write.call_args_list))
+
+    def test_partitions_hold_the_planned_rounds(self):
+        cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
+        budget = meter.Budget(cfg, 2000, 1600, 6000, self.path.with_name("rounds"))
+        plan = [("reviewer-tests", 36000, 1536, (33743, 1536), 3), ("test-writer", 28525, 8192, (3507, 5270), 3)]
+        plan += [(r, 40000, 3072, (36000, 3072), 2) for r in ("reviewer-ux", "reviewer-design")]
+        plan += [(r, 28672, 384, (6254, 384), 3) for r in ("reviewer-spec", "reviewer-security", "reviewer-architecture")]
+        for role, bound, output, used, rounds in plan:
+            for _ in range(rounds):
+                budget.reserve_call(role, bound, output, lambda n, used=used: ("ok", dict(
+                    input_tokens=used[0], output_tokens=used[1], total_tokens=sum(used))), minimum=output)
+
+    def test_no_second_copy_of_the_ceiling(self):
+        root = Path(__file__).resolve().parents[1]
+        for name in ("tools/configure_operator.sh", ".github/workflows/umbral-readiness.yml"):
+            text = (root / name).read_text()
+            self.assertIn("MAX_CENTS", text)
+            self.assertNotRegex(text, r"ASTRA_CAP_CENTS:\d|<= 1000|\"1000\"")
 
     def test_guard_invalid_sessions_and_hosted_tools(self):
         with self.assertRaises(ValueError):
