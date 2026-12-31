@@ -1,1 +1,1 @@
-{"schema": "anvil/usage@1", "engine": "responses", "station": "reviewer-spec", "usage": {"input_tokens": 6254, "output_tokens": 380}, "attempts": [{"status": "completed", "reason": null}]}
+{"schema": "anvil/usage@1", "engine": "responses", "station": "reviewer-spec", "usage": {"input_tokens": 6131, "output_tokens": 353}, "complete": true, "usage_basis": "measured", "attempts": [{"status": "completed", "reason": null, "usage": {"input_tokens": 6131, "output_tokens": 353}, "usage_complete": true}]}

@@ -8,7 +8,7 @@ Exit code: 0
 Output:
 ```
 
-added 2 packages, and audited 3 packages in 406ms
+added 2 packages, and audited 3 packages in 349ms
 
 found 0 vulnerabilities
 
@@ -22,8 +22,8 @@ C1: PASS telemetry present, consoleErrors=0, pageErrors=0
 S6: PASS goalTotal=5, goalCollected=0
 C5: PASS layers=4
 C2: PASS sampled=1730 coloured=0 maxSpread=0 
-C3: PASS playerX 0 -> 400.9759999999972
-C4: PASS playerY baseline=562 maxDeviation=72.4
+C3: PASS playerX 0 -> 410.46400000000494
+C4: PASS playerY baseline=548 maxDeviation=86.2
 ALL CHECKS PASS
 
 ```
