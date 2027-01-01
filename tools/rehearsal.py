@@ -18,7 +18,31 @@ from http.server import ThreadingHTTPServer
 FIXTURE = "quality/rehearsal"
 MARK = "\n<!-- rehearsal -->\n"
 SOURCE = "\nCurrent index.html (literal source follows):\n"
+FULL = 39000    # bytes: the largest file the builder may deliver is 40000
+BYTES_PER_TOKEN = 2.8  # run 28 measured 3.09 on a review, this keeps a tenth in reserve
 GATE = 3    # approved, waiting for the owner
+
+
+def tokens(body):
+    """What the provider should count: text, plus one token per 32 pixel patch of each image."""
+    import base64
+    import io
+    from PIL import Image
+    total = len(body.get("instructions") or "") / BYTES_PER_TOKEN
+    for item in body["input"][0]["content"]:
+        if item["type"] == "input_text":
+            total += len(item["text"].encode()) / BYTES_PER_TOKEN
+        else:
+            with Image.open(io.BytesIO(base64.b64decode(item["image_url"].split(",", 1)[1]))) as image:
+                total += -(-image.width // 32) * -(-image.height // 32)
+    return round(total)
+
+
+def padded(source):
+    """As large as a finished game, so that every station proves it can read one."""
+    line = "const ink = (x, y, w) => { c.beginPath(); c.moveTo(x, y); c.lineTo(x + w, y); c.stroke(); };\n"
+    room = FULL - len(source.encode()) - 20
+    return source + "\n<!--\n" + line * max(0, room // len(line)) + "-->\n"
 
 
 def answers(fixture):
@@ -38,7 +62,7 @@ def answers(fixture):
         if station == "builder":
             value = dict(report="Rehearsal with the last good product. window.__umbral telemetry kept.")
             if SOURCE not in task:
-                return dict(value, source=(fixture / "index.html").read_text() + MARK)
+                return dict(value, source=padded((fixture / "index.html").read_text()) + MARK)
             change = bool(pending) and MARK in task
             pending.clear()
             value["edits"] = [dict(before=MARK, after="\n")] if change else []
@@ -72,10 +96,14 @@ def rehearse(project, root, budget_for, order_file, timeout=900):
     fixture = project / FIXTURE
     if not fixture.is_dir():
         raise ValueError(f"Rehearsal needs the last good product in {FIXTURE}")
-    answer, sizes = answers(fixture), []
+    answer, sizes, oversized = answers(fixture), [], []
 
     def send(station, body):
-        sizes.append((station, len(broker.request_body(body))))
+        size, need = len(broker.request_body(body)), tokens(body)
+        sizes.append((station, size, need))
+        attested = (budget.profile.get("stations") or {}).get(station, {}).get("max_input_tokens")
+        if attested and need > attested:
+            oversized.append(f"{station} would use about {need} input tokens, its contract admits {attested}")
         response = dict(output=[dict(type="message", content=[
             dict(type="output_text", text=json.dumps(answer(station, body)))])],
             usage=dict(input_tokens=100, output_tokens=100, total_tokens=200))
@@ -112,6 +140,8 @@ def rehearse(project, root, budget_for, order_file, timeout=900):
         keep = os.environ.get("ANVIL_REHEARSAL_KEEP")
         if keep and found:
             shutil.copytree(found.parent, keep, dirs_exist_ok=True)
+    if oversized:
+        raise ValueError("Rehearsal stopped before spending: " + "; ".join(sorted(set(oversized)))[:600])
     if code == GATE and not budget.stop and report.get("verdict") == "approved":
         return sizes
     bad = [f"{s['station']}: {s.get('detail')}" for s in report.get("steps", [])

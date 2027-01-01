@@ -430,8 +430,8 @@ def main():
                     free.visual_limit = estimates.get("visual_judge", (0,))[0]
                     return free
                 print("Rehearsing the whole line without a model", flush=True)
-                for station, size in rehearse(Path.cwd().resolve(), policy.root, trial, order_file):
-                    print(f"  {station}: {size} bytes", flush=True)
+                for station, size, need in rehearse(Path.cwd().resolve(), policy.root, trial, order_file):
+                    print(f"  {station}: {size} bytes, about {need} tokens", flush=True)
             identity = hashlib.sha256(order_file.read_bytes() + policy.digest.encode() + raw_profile.encode()).hexdigest()
             ledger = policy.root / (order + ".astra-ledger")
             if remote and resume:

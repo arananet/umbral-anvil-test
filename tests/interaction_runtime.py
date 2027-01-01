@@ -29,7 +29,7 @@ def check():
         <section hidden><span id="Lost">Lost</span><button id="retry">Retry</button></section>
         <section hidden><span id="Won">Won</span></section>
         <script>
-        window.__umbral={goalCollected:0,goalTotal:2}
+        window.__umbral={goalCollected:0,goalTotal:2,screenX:640,screenY:400,start(){}}
         document.onclick=e=>{
           const [index,count]={start:[1,0],miss:[2,1],retry:[1,1],finish:[3,2]}[e.target.id]
           document.querySelectorAll('section').forEach((s,i)=>s.hidden=i!==index)
@@ -37,9 +37,14 @@ def check():
           document.querySelector('output').textContent=count+' / 2'
         }
         </script>""")
+        moving = settings["servable"]["motion"]["reference"]
+        (root / moving).parent.mkdir(parents=True)
+        (root / moving).write_bytes(Path(moving).read_bytes())
         _, traces = journey.capture(root, root / "evidence", settings["servable"], plan)
         if len(traces) != 2 or any(t["states"][-1]["outcome"]["current"] != 2 for t in traces):
             raise ValueError("Missing phone or desktop objective evidence")
+        if not (root / "evidence/scenes-motion.png").is_file():
+            raise ValueError("Missing the character in motion")
         station = "reviewer-tests"
         text = json.dumps(dict(station=station, verdict="pass", findings=["Observed recovery"],
                                evidence=[dict(path="trace.json", observation="Won after retry")]))

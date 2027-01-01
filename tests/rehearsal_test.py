@@ -61,5 +61,20 @@ class Rehearsal(unittest.TestCase):
         self.assertIn("hidden scenario", str(caught.exception))
 
 
+class FullSize(unittest.TestCase):
+    def test_the_rehearsed_game_is_as_large_as_allowed(self):
+        size = len(rehearsal.padded("<html></html>").encode())
+        self.assertTrue(38000 < size <= rehearsal.FULL)
+
+    def test_tokens_count_text_and_patches(self):
+        import base64, io
+        from PIL import Image
+        out = io.BytesIO()
+        Image.new("RGB", (65, 32)).save(out, "PNG")
+        url = "data:image/png;base64," + base64.b64encode(out.getvalue()).decode()
+        content = [dict(type="input_text", text="x" * 2800), dict(type="input_image", image_url=url)]
+        self.assertEqual(rehearsal.tokens(dict(input=[dict(content=content)])), 1003)
+
+
 if __name__ == "__main__":
     unittest.main()

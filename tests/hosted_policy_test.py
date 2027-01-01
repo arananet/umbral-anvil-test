@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import hosted_policy as hosted
 import astra_budget as broker
 import anvil
+from anvil import iteration
 
 
 class Store:
@@ -142,12 +143,23 @@ class Hosted(unittest.TestCase):
         cfg["fixed_fee_cents"] = dict.fromkeys(cfg["station_cents"], 1)
         cfg["isolated_runtime"]["isolation_verified"] = True
         cfg["visual"]["free"] = True
+        shutil.copytree(ROOT / "design/reference/scenes", project / "design/reference/scenes")
+        digest = lambda name: hashlib.sha256((ROOT / "design/reference/scenes" / name).read_bytes()).hexdigest()
+        cfg["visual"]["sha256"] = digest("390x844-changed.jpg")
+        cfg["visual"]["scenes"] = {key: dict(reference="scene-" + name, sha256=digest(name))
+                                   for key in iteration.scenes(ROOT) for name in [key.replace("/", "-") + ".jpg"]}
         cfg["holdouts"] = [dict(input="fixture", expected="ok")]
         raw = json.dumps(bundle).encode()
         with self.assertRaises(ValueError):
             hosted.materialize(project, self.root, raw, "invalid")
         result = hosted.materialize(project, self.root, raw, hashlib.sha256(raw).hexdigest())
         self.assertEqual(result.cap, 500)
+        self.assertEqual(len(list(self.root.glob("scene-*.jpg"))), 10)
+        (project / "design/reference/scenes/1280x800-complete.jpg").write_bytes(b"another ending")
+        with self.assertRaisesRegex(ValueError, "every reference scene"):
+            other = self.root / "other"
+            other.mkdir()
+            hosted.materialize(project, other, raw, hashlib.sha256(raw).hexdigest())
 
 
 if __name__ == "__main__":
