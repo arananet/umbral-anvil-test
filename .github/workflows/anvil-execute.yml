@@ -92,7 +92,7 @@ jobs:
         run: PYTHONPATH=.anvil-factory python3 tests/interaction_runtime.py
 
       - name: Check budget enforcement offline
-        run: PYTHONPATH=.anvil-factory python3 tests/astra_budget_test.py
+        run: PYTHONPATH=.anvil-factory python3 tests/astra_budget_test.py && PYTHONPATH=.anvil-factory python3 tests/rehearsal_test.py
 
       - name: Validate billing settings without exposing values
         env:
@@ -201,6 +201,8 @@ jobs:
               text = [f"Quality: {graded.get('status', 'not reported')}"]
               if "lowest" in graded:
                   text.append(f"Lowest score {graded['lowest']}, required {graded['minimum']}")
+              if graded.get("reason"):
+                  text.append(graded["reason"])
               text += [f"- {w['dimension']} {w['score']}: {w['missing']}" for w in graded.get("worst", [])]
               if graded.get("picture"):
                   repo = os.environ["GITHUB_REPOSITORY"]

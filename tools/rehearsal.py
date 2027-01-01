@@ -1,0 +1,123 @@
+"""Run the whole line once without a model before the first paid call.
+
+The last good product plays the builder and a lenient judge plays the panel.
+Everything else is real: operator bundle, station isolation, browser replay,
+hidden scenarios, project checks, request sizes and budgets. A line that cannot
+approve a good product for free cannot approve one for money.
+"""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+from http.server import ThreadingHTTPServer
+
+FIXTURE = "quality/rehearsal"
+MARK = "\n<!-- rehearsal -->\n"
+SOURCE = "\nCurrent index.html (literal source follows):\n"
+GATE = 3    # approved, waiting for the owner
+
+
+def answers(fixture):
+    """Deterministic station answers. The judge refuses the first build, so the correction path runs too."""
+    from anvil import iteration, review_contract
+    rounds, pending = [], []
+
+    def answer(station, body):
+        task = body["input"][0]["content"][0]["text"]
+        if station == "intake":
+            return json.loads((fixture / "intake.json").read_text())
+        if station == "spec-writer":
+            return json.loads((fixture / "craft.json").read_text())
+        if station == "test-writer":
+            return dict(journey=json.loads((fixture / "journey.json").read_text()),
+                        tests=(fixture / "spec.js").read_text())
+        if station == "builder":
+            value = dict(report="Rehearsal with the last good product. window.__umbral telemetry kept.")
+            if SOURCE not in task:
+                return dict(value, source=(fixture / "index.html").read_text() + MARK)
+            change = bool(pending) and MARK in task
+            pending.clear()
+            value["edits"] = [dict(before=MARK, after="\n")] if change else []
+            if "Inspection inputs: " not in task and MARK not in task:
+                # The run starts from a delivered product: the first build improves it.
+                source = task.split(SOURCE, 1)[1]
+                tail = next(source[-n:] for n in range(20, len(source)) if source.count(source[-n:]) == 1)
+                value["edits"] = [dict(before=tail, after=tail + MARK)]
+            if "Inspection inputs: " in task:
+                manifest = json.loads(task.split("Inspection inputs: ", 1)[1].splitlines()[0])
+                manifest["trace"] = manifest["source"]
+                value["inspection"] = iteration.example(manifest)
+                value["inspection"]["changes"] = ["index.html: rehearsal mark removed"] if change else []
+            return value
+        if station == "visual_judge":
+            asked = json.loads(task)
+            rounds.append(1)
+            score = 7 if len(rounds) == 1 else 9
+            pending.extend([1] if score == 7 else [])
+            size = len(asked["rubric"]) + len(asked["components"])
+            return dict(rows=[[name, "rehearsal", [score] * size] for name in asked["frames"]],
+                        notes={name: ["rehearsal", "no model", "none"] for name in asked["components"]})
+        return review_contract.example(station, review_contract.packet_paths(task))
+    return answer
+
+
+def rehearse(project, root, budget_for, order_file, timeout=900):
+    """Raise ValueError naming the station that would have stopped the paid run."""
+    import astra_budget as broker
+    import anvil
+    fixture = project / FIXTURE
+    if not fixture.is_dir():
+        raise ValueError(f"Rehearsal needs the last good product in {FIXTURE}")
+    answer, sizes = answers(fixture), []
+
+    def send(station, body):
+        sizes.append((station, len(broker.request_body(body))))
+        response = dict(output=[dict(type="message", content=[
+            dict(type="output_text", text=json.dumps(answer(station, body)))])],
+            usage=dict(input_tokens=100, output_tokens=100, total_tokens=200))
+        return b"data: " + json.dumps(dict(type="response.completed", response=response)).encode() + b"\n\n"
+
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp).resolve()
+        copy, private = work / "product", work / "operator"
+        subprocess.run(["git", "clone", "--no-local", "--quiet", str(project), str(copy)], check=True,
+                       capture_output=True)
+        factory = Path(anvil.__file__).resolve().parents[1]
+        shutil.copytree(factory / "pipelines", copy / ".anvil-factory/pipelines")
+        shutil.rmtree(copy / "runs", ignore_errors=True)
+        shutil.copytree(root, private, ignore=shutil.ignore_patterns("*ledger*"))
+        private.chmod(0o700)
+        budget = budget_for(work / "ledger.json")
+        with ThreadingHTTPServer(("127.0.0.1", 0), broker.Handler) as server:
+            server.budget, server.send = budget, send
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            env = dict(os.environ, ANVIL_PRODUCTION="1", ANVIL_POLICY_DIR=str(private),
+                       ANVIL_CONTROLLER=budget.control, ANVIL_BROKER=f"http://127.0.0.1:{server.server_port}",
+                       PYTHONPATH=str(factory))
+            try:
+                code = subprocess.run([sys.executable, "-m", "anvil.cli", "run", ".", "--pipeline",
+                                       str(factory / "pipelines/sdlc-default.json"), "--work-order", str(order_file),
+                                       "--base-ref", "HEAD", "--execute"], cwd=copy, env=env, timeout=timeout,
+                                      capture_output=True, text=True).returncode
+            except subprocess.TimeoutExpired:
+                raise ValueError(f"Rehearsal did not finish in {timeout} s") from None
+            finally:
+                server.shutdown()
+        found = next(iter((copy / "runs").glob("*/report.json")), None)
+        report = json.loads(found.read_text()) if found else {}
+        keep = os.environ.get("ANVIL_REHEARSAL_KEEP")
+        if keep and found:
+            shutil.copytree(found.parent, keep, dirs_exist_ok=True)
+    if code == GATE and not budget.stop and report.get("verdict") == "approved":
+        return sizes
+    bad = [f"{s['station']}: {s.get('detail')}" for s in report.get("steps", [])
+           if s.get("status") in ("failed", "budget_exceeded", "error", "timeout")]
+    hidden = (report.get("outcome") or {}).get("attempts") or [{}]
+    if hidden[-1].get("holdouts") == "fail":
+        bad.append("a hidden scenario refuses the last good product")
+    raise ValueError(f"Rehearsal stopped before spending, verdict {report.get('verdict', 'none')}: "
+                     + ("; ".join(bad) or str(budget.stop or report.get("termination_reason") or f"exit {code}"))[:600])

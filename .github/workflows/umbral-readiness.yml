@@ -60,6 +60,6 @@ jobs:
           path: .anvil-factory
           persist-credentials: false
       - name: Exercise broker with offline fixtures only
-        run: PYTHONPATH=.anvil-factory python3 tests/astra_budget_test.py
+        run: PYTHONPATH=.anvil-factory python3 tests/astra_budget_test.py && PYTHONPATH=.anvil-factory python3 tests/rehearsal_test.py
       - name: Verify protected storage and interruption handling offline
         run: PYTHONPATH=.anvil-factory python3 tests/hosted_policy_test.py
