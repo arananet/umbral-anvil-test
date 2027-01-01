@@ -10,7 +10,7 @@ if ! git diff --exit-code --name-status "$reviewed" "$run" --; then
   echo "Preserve previous evidence in history and prepare a clean tree before dispatch." >&2
   exit 1
 fi
-for path in design/DESIGN.md design/tokens.json design/reference/umbral.jpg tools/astra_budget.py work-orders/issue-1.json; do
+for path in design/DESIGN.md design/tokens.json design/reference/umbral.jpg design/reference/scenes/390x844-changed.jpg tools/astra_budget.py work-orders/issue-1.json; do
   git cat-file -e "$run:$path" || exit 1
 done
 echo "Clean execution tree $run matches reviewed $reviewed. No dispatch performed."

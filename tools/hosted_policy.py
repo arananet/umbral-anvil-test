@@ -8,6 +8,7 @@ import subprocess
 import sqlite3
 import json
 import os
+import re
 from pathlib import Path
 import tempfile
 
@@ -129,10 +130,19 @@ def materialize(project, root, raw, digest):
         with (root / name).open("x") as f:
             f.write(source)
         (root / name).chmod(0o700)
-    anchor = project / "design/reference/umbral.jpg"
-    if not anchor.resolve().is_relative_to(project.resolve()):
-        raise ValueError("Reference outside project")
-    (root / "anchor.jpg").write_bytes(anchor.read_bytes())
+    def reference(name, target):
+        source = project / "design/reference" / name
+        if source.is_symlink() or not source.resolve().is_relative_to(project.resolve()):
+            raise ValueError("Reference outside project")
+        (root / target).write_bytes(source.read_bytes())
+
+    scenes = policy["visual"].get("scenes") or {}
+    reference("scenes/390x844-changed.jpg" if scenes else "umbral.jpg", "anchor.jpg")
+    for identity, scene in scenes.items():
+        name = identity.replace("/", "-") + ".jpg"
+        if not re.fullmatch(r"[0-9]+x[0-9]+/[a-z]+", identity) or scene["reference"] != "scene-" + name:
+            raise ValueError("Unexpected reference scene")
+        reference("scenes/" + name, scene["reference"])  # the policy pins its digest
     (root / (ORDER + ".json")).write_text(json.dumps(policy, sort_keys=True))
     settings = json.loads((project / "anvil.yaml").read_text())
     order = WorkOrder.from_dict(json.loads((project / "work-orders/issue-1.json").read_text()))

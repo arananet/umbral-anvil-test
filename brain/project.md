@@ -11,13 +11,22 @@ merges to main and nothing publishes from this repo.
 
 ## The task
 
-Build the game shown in design/reference/umbral.jpg, as the spec
-describes it. The image rules over any words. A tiny caped figure on a
-plank walkway over water, in a tall misty forest of thin trunks. Blue
-green ink fading into warm paper, leaf canopy, mountains, drifting
-leaves, paper grain. Walking, jumping, a sword, five paper cranes, a
-completion state and a Spanish interface. At least three parallax
-layers. The likeness to the image is the product.
+Rebuild from zero the game shown in design/reference, as the spec
+describes it: a storyboard (umbral.jpg) and every screen in full size
+(scenes/). The images rule over any words. Ren follows four paper
+cranes through a misty forest of piers over water, fights Kuro in
+front of a torii and gets the fifth crane from her daughter Hana.
+Title, story, route, duel, ending. Blue green ink over warm paper, in
+Spanish. Each screen must hold beside its own scene, and the game
+must be as complete as the reference.
+
+The single file may grow to 40000 bytes. One answer cannot hold that:
+deliver first the whole journey, playable from title to ending, in
+about 28000 bytes, and use every later pass to add detail where the
+comparison sheets show the largest difference. Share drawing code
+between screens. Give Ren's cape, hair and run a real share of the
+bytes: she is on every screen. Draw static planes once into offscreen canvases so
+that a frame stays under 16 ms.
 
 ## Deliverable contract
 
@@ -25,6 +34,7 @@ layers. The likeness to the image is the product.
   statically over HTTP. No build step, no runtime dependencies, no
   network resources at runtime. Vanilla JavaScript on canvas.
 - The page exposes window.__umbral = { started, playerX, playerY,
+  screenX, screenY,
   layers, goalTotal, goalCollected, consoleErrors } with live values,
   plus window.__umbral.start(), per spec R5.
 - The checks gate (anvil.json) runs: the checks harness install, and
