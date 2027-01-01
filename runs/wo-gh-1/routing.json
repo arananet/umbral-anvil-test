@@ -1,0 +1,110 @@
+{
+  "selected_reviewers": [
+    "reviewer-spec",
+    "reviewer-security",
+    "reviewer-tests",
+    "reviewer-architecture",
+    "reviewer-design",
+    "reviewer-ux"
+  ],
+  "routed_out": [],
+  "selected_models": {
+    "reviewer-tests": "review-balanced",
+    "reviewer-security": "review-strong",
+    "reviewer-spec": "review-balanced",
+    "reviewer-ux": "review-balanced",
+    "reviewer-architecture": "review-balanced",
+    "reviewer-design": "review-balanced"
+  },
+  "reason": "Medium risk: full panel at policy models",
+  "practices": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [],
+      "test-writer": [],
+      "builder": [],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [],
+      "reviewer-tests": [],
+      "reviewer-architecture": [],
+      "reviewer-design": [],
+      "reviewer-ux": [],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "excluded_topics": [],
+    "active_count": 0
+  },
+  "skills": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [
+        "architecture-fundamentals",
+        "environment-art",
+        "game-design-feel",
+        "interaction-continuity",
+        "spec-writing"
+      ],
+      "test-writer": [
+        "game-engineering",
+        "interaction-continuity",
+        "motion-timing",
+        "test-design"
+      ],
+      "builder": [
+        "architecture-fundamentals",
+        "environment-art",
+        "game-design-feel",
+        "game-engineering",
+        "image-to-code",
+        "implementation-craft",
+        "interaction-continuity",
+        "motion-timing",
+        "security-baseline"
+      ],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [
+        "security-baseline"
+      ],
+      "reviewer-tests": [
+        "interaction-continuity",
+        "test-design"
+      ],
+      "reviewer-architecture": [
+        "architecture-fundamentals"
+      ],
+      "reviewer-design": [
+        "environment-art",
+        "explainer-video",
+        "image-to-code",
+        "interaction-continuity",
+        "motion-timing"
+      ],
+      "reviewer-ux": [
+        "interaction-continuity"
+      ],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "disabled": [],
+    "catalog_count": 24,
+    "signals": {
+      "surfaces": [
+        "content",
+        "ui"
+      ],
+      "product_types": [
+        "game"
+      ],
+      "kinds": [
+        "feature"
+      ]
+    }
+  }
+}

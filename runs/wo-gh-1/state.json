@@ -1,0 +1,149 @@
+{
+  "schema": "anvil/run-state@1",
+  "run_id": "ca1dc89c113846aba39a385e22ad8805",
+  "work_order_id": "wo-gh-1",
+  "project": "umbral-anvil-test",
+  "pipeline": "sdlc-default",
+  "state": "finished",
+  "current_station": null,
+  "verdict": "gate_failed",
+  "loopbacks": 0,
+  "started_at": "2027-01-01T23:24:46.405903+00:00",
+  "updated_at": "2027-01-01T23:39:54.012878+00:00",
+  "stations": [
+    "intake",
+    "spec-writer",
+    "test-writer",
+    "builder",
+    "checks-gate",
+    "reviewer-spec",
+    "reviewer-security",
+    "reviewer-tests",
+    "reviewer-architecture",
+    "reviewer-design",
+    "reviewer-ux",
+    "approver",
+    "triage-human",
+    "deployer",
+    "observer"
+  ],
+  "steps": [
+    {
+      "station": "intake",
+      "status": "executed",
+      "total_tokens": 544
+    },
+    {
+      "station": "spec-writer",
+      "status": "executed",
+      "total_tokens": 6649
+    },
+    {
+      "station": "test-writer",
+      "status": "executed",
+      "total_tokens": 10274
+    },
+    {
+      "station": "builder",
+      "status": "executed",
+      "total_tokens": 34275
+    },
+    {
+      "station": "builder",
+      "status": "executed",
+      "total_tokens": 23040
+    },
+    {
+      "station": "builder",
+      "status": "executed",
+      "total_tokens": 21914
+    },
+    {
+      "station": "builder",
+      "status": "executed",
+      "total_tokens": 22978
+    },
+    {
+      "station": "builder",
+      "status": "executed",
+      "total_tokens": 23341
+    },
+    {
+      "station": "builder",
+      "status": "executed",
+      "total_tokens": 23282
+    },
+    {
+      "station": "builder",
+      "status": "executed",
+      "total_tokens": 23340
+    },
+    {
+      "station": "checks-gate",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-spec",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-security",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-tests",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-architecture",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-design",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "reviewer-ux",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "approver",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "triage-human",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "deployer",
+      "status": "not_run",
+      "total_tokens": 0
+    },
+    {
+      "station": "observer",
+      "status": "not_run",
+      "total_tokens": 0
+    }
+  ],
+  "token_usage": {
+    "calls": 10,
+    "total_tokens": 189637,
+    "measured_calls": 10,
+    "unmeasured_calls": 0
+  },
+  "cost": 6.28,
+  "export_errors": [],
+  "human_required": false,
+  "deployment_status": null,
+  "exit_status": "checks_stopped",
+  "sinks": []
+}
