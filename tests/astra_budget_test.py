@@ -72,7 +72,7 @@ class Meter(unittest.TestCase):
         limits = cfg["efficiency"]
         self.assertEqual(limits["max_run_tokens"], 2_000_000)
         self.assertEqual(sum(limits["station_budgets"].values()), 2_000_000)
-        self.assertEqual(limits["station_budgets"]["builder"], 625_000)
+        self.assertEqual(limits["station_budgets"]["builder"], 576_000)
         limits["max_run_tokens"] = 4_000_000
         self.assertEqual(meter.Budget(cfg, 100, 1, 1, self.path.with_name("other")).tokens, 2_000_000)
 
@@ -195,7 +195,7 @@ class Meter(unittest.TestCase):
             image = role in ("reviewer-design","reviewer-ux","reviewer-tests")
             # Longest answers measured: 2902 tokens in images, 353 in text.
             self.assertEqual(limit, 4608 if image else 1024)
-            bound = 42000 if image else 24000 if role == "reviewer-spec" else 12288
+            bound = 48000 if image else 24000 if role == "reviewer-spec" else 12288
             entry = dict(self.profile, planned_output_tokens=limit, max_input_tokens=bound)
             profile = dict(verified=True, stations={role:entry})
             policy = dict(fixed_fee_cents={role:meter.MAX_CENTS*parts[role]//2_000_000})
@@ -396,10 +396,10 @@ class Meter(unittest.TestCase):
     def test_partitions_hold_the_planned_rounds(self):
         cfg = json.loads((Path(__file__).resolve().parents[1]/"anvil.yaml").read_text())
         budget = meter.Budget(cfg, 2000, 1600, 6000, self.path.with_name("rounds"))
-        plan = [("builder", 52096, 13000, (26000, 4000), 8), ("visual_judge", 9600, 1536, (8847, 1178), 10),
+        plan = [("builder", 52096, 13000, (28000, 4000), 7), ("visual_judge", 9600, 1536, (8847, 1178), 8),
                 ("test-writer", 28525, 8192, (3507, 4500), 2),
                 ("spec-writer", 16651, 8192, (1675, 1567), 2), ("intake", 6852, 2048, (6852, 2048), 2)]
-        plan += [(r, 42000, 4608, (36500, 2900), 3) for r in ("reviewer-tests", "reviewer-ux", "reviewer-design")]
+        plan += [(r, 48000, 4608, (42000, 2100), 3) for r in ("reviewer-tests", "reviewer-ux", "reviewer-design")]
         plan += [(r, bound, 1024, (bound // 2, 1024), n) for r, bound, n in
                  (("reviewer-spec", 24000, 3), ("reviewer-security", 12288, 1), ("reviewer-architecture", 12288, 1))]
         for role, bound, output, used, rounds in plan:

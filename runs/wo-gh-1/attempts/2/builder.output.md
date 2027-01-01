@@ -1,5 +1,0 @@
-Reviewed the supplied source, journey, reference, phone and desktop movement captures and overview. The previous controller reported ALL CHECKS PASS, zero coloured samples among 1,730, 403.296 units of travel, 86.5 units of jump deviation, four layers and initial 0/5 progress. These are prior results, not verification of this revision.
-
-The edits preserve window.__umbral, the journey selectors, movement timing, collision coordinates, five pickups and checkpoint recovery. They refine the bamboo, mist, paper, deck, reflections and traveler; soften the outcome treatment; and improve keyboard navigation, active-input hints, touch feedback, zoom and accessible state feedback. The current source already contained several accessibility fixes absent from the earlier review; those were retained.
-
-No commands or independent browser runs were available in this dispatch. Final UTF-8 size, project checks, rendered comparison, motion, delayed entry, hybrid input, keyboard focus, assistive announcements, recovery and replay remain unverified. The raw trace and separate comparison sheets were not supplied as readable files. No approval is asserted.

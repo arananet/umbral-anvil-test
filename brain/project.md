@@ -11,13 +11,13 @@ merges to main and nothing publishes from this repo.
 
 ## The task
 
-Build the game the spec describes: a monochrome ink bamboo forest
-browser game. A tiny figure on a vast white emptiness before a dense
-wall of bamboo; the figure walks in and plays: movement, jumping,
-terrain or platforms, one countable objective, a completion state.
-Black, white and greys only. Parallax depth of at least three layers.
-The aesthetic is the product: bamboo drawn as bamboo (segmented culms,
-node rings, clumps, leaf canopy), ink texture, paper grain.
+Build the game shown in design/reference/umbral.jpg, as the spec
+describes it. The image rules over any words. A tiny caped figure on a
+plank walkway over water, in a tall misty forest of thin trunks. Blue
+green ink fading into warm paper, leaf canopy, mountains, drifting
+leaves, paper grain. Walking, jumping, a sword, five paper cranes, a
+completion state and a Spanish interface. At least three parallax
+layers. The likeness to the image is the product.
 
 ## Deliverable contract
 
@@ -28,7 +28,7 @@ node rings, clumps, leaf canopy), ink texture, paper grain.
   layers, goalTotal, goalCollected, consoleErrors } with live values,
   plus window.__umbral.start(), per spec R5.
 - The checks gate (anvil.json) runs: the checks harness install, and
-  node tools/checks/umbral_check.mjs, which verifies C1 to C5 and S6
+  node tools/checks/umbral_check.mjs, which verifies C1 to C6 and S6
   from the spec against the served page. Run the project checks
   yourself before handing off.
 

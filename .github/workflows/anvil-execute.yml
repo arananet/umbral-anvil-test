@@ -138,7 +138,10 @@ jobs:
           PYTHONPATH=.anvil-factory python3 tools/astra_budget.py run . "${flags[@]}" \
             --pipeline .anvil-factory/pipelines/sdlc-default.json \
             --work-order "work-orders/issue-${ORDER_NUMBER}.json" \
-            --execute
+            --execute && code=0 || code=$?
+          # 3 means approved and waiting for the owner. It is not a failure.
+          if [[ "$code" == 3 ]]; then echo "::notice::Approved. Waiting for the owner."; exit 0; fi
+          exit "$code"
 
       - name: Commit the run evidence and the product back to the branch
         if: always() && steps.line.outcome != 'skipped' && hashFiles('runs/**/report.json') != ''
@@ -193,6 +196,18 @@ jobs:
                   f"Reason: {budget['stopped'] or 'see the workflow run'}\nWorkflow run: {run_url}\n")
               raise SystemExit(0)
           report = json.loads(report_path.read_text())
+          def quality_lines(report, branch):
+              graded = report.get("quality") or {}
+              text = [f"Quality: {graded.get('status', 'not reported')}"]
+              if "lowest" in graded:
+                  text.append(f"Lowest score {graded['lowest']}, required {graded['minimum']}")
+              text += [f"- {w['dimension']} {w['score']}: {w['missing']}" for w in graded.get("worst", [])]
+              if graded.get("picture"):
+                  repo = os.environ["GITHUB_REPOSITORY"]
+                  text.append(f"Reference beside the delivered screens: "
+                              f"https://github.com/{repo}/blob/{branch}/{graded['picture']}")
+              return text
+
           lines = [
               "## ANVIL execute run report",
               "",
@@ -201,7 +216,8 @@ jobs:
               f"Metering stop: {budget['stopped'] or 'none'}",
               f"Work order: {report['work_order_id']}",
               f"Pipeline: {report['pipeline']}",
-              f"Approver verdict: {report['verdict']}",
+              f"Verdict: {report['verdict']}",
+              *quality_lines(report, branch),
               f"Human review required: {report['human_required']}",
               "",
               "| Station | Status | Configured model | Executed model |",

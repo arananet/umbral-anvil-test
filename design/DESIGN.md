@@ -1,10 +1,11 @@
 # Umbral
 
-Use the filed ink painting in `design/reference/umbral.jpg` as the visual anchor. The values in `design/tokens.json` define the neutral range, with continuous washes between them.
+`design/reference/umbral.jpg` is the product to reach, not an inspiration. Where any text differs from the image, the image rules. The values in `design/tokens.json` were measured on it.
 
 ## Quality Bars
 
-- Keep the lone figure tiny against an expanse of paper. The bamboo wall must dwarf it while the silhouette and landing edges remain readable.
-- Separate at least three parallax planes with ink density and fog. Preserve broken brush edges, segmented culms, irregular leaves and paper grain in motion.
-- Use only neutral greys, including controls and text. Keep progress legible through play, failure and recovery without covering the landing area.
-- Compare the opening, movement, fall, recovery and completion on phone and desktop against the anchor. Keyboard and touch must both support the complete journey.
+- Beside the reference, a stranger says both are the same game. Compare palette, trunk shape and spacing, canopy, fog, walkway, figure and interface one by one.
+- The forest fills the width on every screen, the title included. Planes pale with distance and dissolve into fog before the water. No large blank area without mist, grain or leaves.
+- Ink is blue green and paper is warm. Neutral grey and saturated colour both fail.
+- The interface is in Spanish and uses the thin line icons and round outlined buttons of the reference. Every icon works. Text keeps 4.5:1 contrast over what is behind it at every moment.
+- Compare the opening, movement, fall, recovery and completion on phone and desktop. Keyboard and touch must both support the complete journey. Landing edges stay readable.

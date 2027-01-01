@@ -1,4 +1,4 @@
-// Umbral deterministic checks (spec .openspec/specs/umbral/spec.md, C1 to C5 + S6).
+// Umbral deterministic checks (spec .openspec/specs/umbral/spec.md, C1 to C6 + S6).
 //
 // Serves the repository root statically, loads index.html in headless
 // Chromium, and reads the page's own telemetry (window.__umbral) plus
@@ -91,8 +91,14 @@ try {
   // C5: parallax layers
   report("C5", !!boot && boot.layers >= 3, boot ? `layers=${boot.layers}` : "no telemetry");
 
-  // C2: monochrome frame, sampled from the page's main canvas
-  const mono = await page.evaluate(() => {
+  // C6: Spanish interface
+  const lang = await page.evaluate(() => document.documentElement.lang || "");
+  report("C6", /^es\b/i.test(lang), `lang=${lang || "missing"}`);
+
+  // C2: palette of the reference, sampled from the page's main canvas.
+  // The reference measures mean spread 8.1, peak 22 and hue 180. A neutral
+  // grey frame measures 0 and a saturated one goes far over the limit.
+  const tint = await page.evaluate(() => {
     const cvs = [...document.querySelectorAll("canvas")].sort((a, b) => b.width * b.height - a.width * a.height)[0];
     if (!cvs || !cvs.width) return { ok: false, why: "no canvas" };
     const t = document.createElement("canvas");
@@ -100,16 +106,19 @@ try {
     const g = t.getContext("2d", { willReadFrequently: true });
     g.drawImage(cvs, 0, 0, t.width, t.height);
     const d = g.getImageData(0, 0, t.width, t.height).data;
-    let sampled = 0, coloured = 0, maxSpread = 0;
+    let sampled = 0, total = 0, loud = 0, tinted = 0, cool = 0;
     for (let i = 0; i < d.length; i += 4 * 37) {
       const r = d[i], gg = d[i + 1], b = d[i + 2];
-      const spread = Math.max(Math.abs(r - gg), Math.abs(gg - b), Math.abs(r - b));
-      maxSpread = Math.max(maxSpread, spread);
-      sampled++; if (spread > 14) coloured++;
+      const spread = Math.max(r, gg, b) - Math.min(r, gg, b);
+      sampled++; total += spread;
+      if (spread > 60) loud++;
+      if (spread > 8) { tinted++; if (r <= gg && r <= b) cool++; }
     }
-    return { ok: sampled > 0 && coloured / sampled < 0.01, sampled, coloured, maxSpread };
+    const mean = total / sampled;
+    return { ok: mean >= 3 && loud / sampled < 0.02 && tinted > 0 && cool / tinted > 0.6,
+      sampled, mean: mean.toFixed(1), loud, tinted, cool };
   });
-  report("C2", mono.ok, `sampled=${mono.sampled} coloured=${mono.coloured} maxSpread=${mono.maxSpread} ${mono.why || ""}`);
+  report("C2", tint.ok, `sampled=${tint.sampled} meanSpread=${tint.mean} saturated=${tint.loud} blueGreen=${tint.cool}/${tint.tinted} ${tint.why || ""}`);
 
   // Start play
   if (boot && boot.hasStart) await page.evaluate(() => window.__umbral.start());
