@@ -1,6 +1,6 @@
 # Checks Gate: pre-review
 Basis: builder_delta
-Attempt: 6
+Attempt: 8
 
 # Check Commands
 ## Command 1: npm --prefix tools/checks ci
@@ -8,7 +8,7 @@ Exit code: 0
 Output:
 ```
 
-added 2 packages, and audited 3 packages in 347ms
+added 2 packages, and audited 3 packages in 541ms
 
 found 0 vulnerabilities
 
@@ -22,8 +22,8 @@ C1: PASS telemetry present, consoleErrors=0, pageErrors=0
 S6: PASS goalTotal=5, goalCollected=0
 C5: PASS layers=4
 C2: PASS sampled=1730 coloured=0 maxSpread=0 
-C3: PASS playerX 0 -> 400.35199999999276
-C4: PASS playerY baseline=548 maxDeviation=86.7
+C3: PASS playerX 0 -> 403.1200000000013
+C4: PASS playerY baseline=548 maxDeviation=85.4
 ALL CHECKS PASS
 
 ```

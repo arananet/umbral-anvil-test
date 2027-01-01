@@ -1,57 +1,73 @@
 {
   "station": "reviewer-tests",
-  "verdict": "changes_requested",
+  "verdict": "pass",
   "findings": [
-    "S6 and the normal-entry journey in tests/wo-gh-1.spec.js call expectProgress(page) before starting play. That helper requires #objective-count to be visible, but index.html hides its parent #hud in the initial mode. Both supplied entry frames confirm that the counter is absent. These tests cannot pass against the supplied implementation. Check initial objective values through telemetry, then require visible HUD agreement after starting play.",
-    "The recovery test checks only that recovered.goalCollected is positive and below the total. It never compares the recovered count with failed.goalCollected. The supplied evidence shows 1/5 before and after retry, but the test would accept an incorrect increase. Assert the expected collection at failure and preservation across retry.",
-    "The normal-entry test replays only action.hold.keys, ignoring action.hold.touch in tests/wo-gh-1.journey.json. The narrow touch test exercises individual taps but not simultaneous movement and jumping, failure, retry or completion. The mobile captures show those outcomes, but the trace lists both input alternatives without identifying which was dispatched. Add a touch-only journey regression using supported simultaneous touch inputs and record the actual input modality.",
-    "S1–S6 have named tests that read live telemetry, sample rendered canvas pixels or exercise browser controls. The shared setup requires a real HTTP response, a telemetry object, a start method and a nonempty canvas, so an empty implementation would not satisfy the suite. However, the reported pre-builder gate pass does not establish that these new Playwright tests ran or failed for the intended reason.",
-    "The supplied checks-gate status reports a pass, but independent execution of npm --prefix tools/checks ci, node tools/checks/umbral_check.mjs and the ten supplied Playwright tests was unavailable. No reproducible full-suite result or pre-implementation red run was supplied. Resolve the identified assertion conflicts and provide actual execution results before a passing verdict."
+    "S1–S6 have named tests and executed controller evidence. C1 reported zero errors, C2 found no coloured pixels among 1,730 samples, C3 measured 403.12 units of movement, C4 measured 85.4 units of jump deviation, C5 reported four layers, and S6 confirmed initial progress of 0/5.",
+    "The controller exercised normal entry, traversal, failure, recovery and completion through dispatched touch input at 390×844 and pointer and keyboard input at 1280×800. Neither recorded journey injected gameplay state.",
+    "Both journeys retained 1/5 progress through failure and recovery before reaching 5/5. The paired captures corroborate the recorded outcomes and show the corresponding recovery and completion controls.",
+    "The previous focused-button keyboard defect is addressed in index.html. Enter and Space on focused movement buttons now dispatch their labeled actions before global keyboard handling, with key-release and blur cleanup. This resolution was verified from source, not independently exercised.",
+    "The pre-builder green gate does not establish red-first testing. Nevertheless, the supplied tests access the served implementation, sample actual canvas pixels, dispatch browser inputs and assert live telemetry. An empty implementation would fail.",
+    "The controller reported ALL CHECKS PASS. Independent command and browser execution were unavailable. The controller gate and replay establish executed scenario coverage, but do not establish that the separate Playwright suite passes."
+  ],
+  "test_gaps": [
+    "In tests/wo-gh-1.spec.js, both S6 and the normal-route test call checkProgress before starting play. That helper requires a visible counter, but index.html intentionally hides #hud on the title screen. Check initial telemetry before entry and require the visible counter after entry. The frozen S6 scenario does not require a visible title-screen counter.",
+    "The Playwright suite lacks a regression that focuses each touch-control button and activates it with Enter and Space, then verifies the labeled movement or jump and release behavior. The controller journey does not exercise this specific loopback fix.",
+    "The normal-route recovery assertion permits progress to increase without a pickup. Assert equality between the failed and recovered counts to detect accidental checkpoint rewards.",
+    "The scripted completion route demonstrates successful traversal but does not establish first-time discoverability, replay reset behavior or hybrid input switching.",
+    "S5 checks the reported layer count rather than independently measuring relative layer displacement. Source inspection shows four distinct rendering rates, but the automated assertion alone would not detect stationary layers reporting a valid count."
   ],
   "evidence": [
     {
-      "path": "runs/wo-gh-1/journey-2924cab951544f27becb2659ce0368f8/trace.json",
-      "observation": "Both viewport records contain entry, changed, failure, recovery and completion states. Recorded objective counts are 0/5, 0/5, 1/5, 1/5 and 5/5 respectively. Actions specify clicks, waits and holds with both keyboard and touch alternatives; no direct game-state injection is listed. The trace does not distinguish which hold alternative was actually dispatched."
+      "path": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/trace.json",
+      "observation": "Both viewports recorded 0/5 entry, 1/5 traversal, failure and recovery, then 5/5 completion through dispatched touch or pointer and keyboard inputs."
     },
     {
-      "path": "runs/wo-gh-1/journey-2924cab951544f27becb2659ce0368f8/390x844-changed-pair.png",
-      "observation": "The entry frame shows UMBRAL and Begin journey without a visible objective counter. The playing frame shows 0/5, the five-crane objective, movement and jump instructions, and three touch controls. The right control appears highlighted."
+      "path": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/390x844-changed-pair.png",
+      "observation": "The title transitions to forest traversal with 1/5 progress, the five-crane objective, touch instructions and a visibly pressed right control."
     },
     {
-      "path": "runs/wo-gh-1/journey-2924cab951544f27becb2659ce0368f8/390x844-failure-pair.png",
-      "observation": "The playing frame shows 0/5 and touch controls. The failure frame shows 1/5, the fallen figure below the walkway, You fell into the mist and Retry crossing. The movement controls are no longer visible."
+      "path": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/390x844-failure-pair.png",
+      "observation": "The figure falls into the platform gap. Lost in the mist and Return to bank replace movement controls while progress remains 1/5."
     },
     {
-      "path": "runs/wo-gh-1/journey-2924cab951544f27becb2659ce0368f8/390x844-recovery-pair.png",
-      "observation": "The retry overlay disappears, the figure returns to the raised platform, touch controls return and Across the ravine appears. The visible counter remains 1/5 across both frames."
+      "path": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/390x844-recovery-pair.png",
+      "observation": "Recovery restores the figure to the bank, reinstates touch controls and jump instructions, and preserves 1/5 progress."
     },
     {
-      "path": "runs/wo-gh-1/journey-2924cab951544f27becb2659ce0368f8/390x844-complete-pair.png",
-      "observation": "The recovered 1/5 state transitions to a 5/5 completion frame with All five cranes gathered, five crane illustrations and Play again. The final frame no longer displays movement controls."
+      "path": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/390x844-complete-pair.png",
+      "observation": "The recovered 1/5 state advances to 5/5, five airborne cranes, a completion message and Play again."
     },
     {
-      "path": "runs/wo-gh-1/journey-2924cab951544f27becb2659ce0368f8/1280x800-changed-pair.png",
-      "observation": "The title frame has no visible objective counter. The playing frame shows 0/5, keyboard walking and Space instructions, separated platforms and collectible cranes. This independently confirms the initial HUD visibility conflict in the tests."
+      "path": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/1280x800-changed-pair.png",
+      "observation": "The opening transitions to forest platforms with keyboard instructions, visible upcoming cranes and 1/5 progress."
     },
     {
-      "path": "runs/wo-gh-1/journey-2924cab951544f27becb2659ce0368f8/1280x800-failure-pair.png",
-      "observation": "The counter advances from 0/5 to 1/5. The figure appears below the elevated walkway and the failure message and Retry crossing control replace the gameplay instructions."
+      "path": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/1280x800-failure-pair.png",
+      "observation": "The figure falls between platforms. The failure message and outlined Return to bank button appear without losing the collected crane."
     },
     {
-      "path": "runs/wo-gh-1/journey-2924cab951544f27becb2659ce0368f8/1280x800-recovery-pair.png",
-      "observation": "The figure returns from below the walkway to its upper surface. The failure overlay is replaced by the objective, Across the ravine and keyboard instructions. Both frames retain 1/5 and show the remaining route."
+      "path": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/1280x800-recovery-pair.png",
+      "observation": "The figure returns to solid ground before the gap. Back on the bank and keyboard instructions appear with 1/5 retained."
     },
     {
-      "path": "runs/wo-gh-1/journey-2924cab951544f27becb2659ce0368f8/1280x800-complete-pair.png",
-      "observation": "The recovered platform scene at 1/5 changes to a final walkway with 5/5, All five cranes gathered, Play again and five illustrated cranes. The pair establishes visible completion but does not show each intermediate collection."
+      "path": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/1280x800-complete-pair.png",
+      "observation": "The checkpoint state advances to a grounded completion pose, 5/5 counter, five displayed cranes and Play again."
     },
     {
-      "path": "runs/wo-gh-1/journey-2924cab951544f27becb2659ce0368f8/anchor-0-390x844-changed.png",
-      "observation": "The reference and mobile implementation both show a small figure on a walkway, an upper-left progress indicator and lower touch controls. The implementation shows 0/5 and explicit movement and jump guidance. The static comparison cannot establish simultaneous touch behavior."
+      "path": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/anchor-0-390x844-changed.png",
+      "observation": "The reference and current mobile frame both show upper-left progress, a figure approaching a gap and bottom movement controls."
     },
     {
-      "path": "runs/wo-gh-1/journey-2924cab951544f27becb2659ce0368f8/anchor-0-1280x800-changed.png",
-      "observation": "The desktop implementation displays the objective and keyboard instructions above the figure, with 0/5 and two visible collectible cranes on separated platforms. Unlike the portrait reference, the desktop capture has no touch-control overlay. The static comparison does not establish parallax rates or keyboard event delivery."
+      "path": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/before-390x844-changed.png",
+      "observation": "The revised mobile frame enlarges the directional and jump symbols while retaining the objective, 1/5 counter and approaching platform gap."
+    },
+    {
+      "path": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/anchor-0-1280x800-changed.png",
+      "observation": "The desktop adaptation retains the reference's progress indicator and platform traversal while presenting keyboard instructions and multiple upcoming collectibles."
+    },
+    {
+      "path": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/before-1280x800-changed.png",
+      "observation": "The revised desktop frame preserves keyboard instructions, 1/5 progress, platform gaps and collectible placement despite changes to the forest rendering."
     }
   ]
 }

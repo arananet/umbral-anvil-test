@@ -5,7 +5,7 @@
   "work_order_id": "wo-gh-1",
   "artifact_path": "runs/wo-gh-1/checks-gate.pre-review.output.md",
   "status": "passed",
-  "created_at": "2026-12-31T18:45:16.743670+00:00",
+  "created_at": "2027-01-01T04:38:12.529339+00:00",
   "phase": "pre-review",
   "commands": [
     "npm --prefix tools/checks ci",
@@ -30,7 +30,7 @@
   "protected_path_verdict": "pass",
   "protected_path_findings": [],
   "observed_additions": [],
-  "basis": "builder_delta (attempt 6)",
+  "basis": "builder_delta (attempt 8)",
   "gate_verdict": "pass",
   "artifact_validation": {
     "passed": true,
