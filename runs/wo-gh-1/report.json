@@ -1,0 +1,906 @@
+{
+  "work_order_id": "wo-gh-1",
+  "pipeline": "sdlc-default",
+  "title": "[Umbral] The brief through the full ANVIL line on Astra",
+  "kind": "feature",
+  "repair_counts": {
+    "intake": 0,
+    "spec-writer": 0,
+    "test-writer": 0
+  },
+  "steps": [
+    {
+      "station": "intake",
+      "status": "executed",
+      "detail": "Executed by command; outcome: rescoped",
+      "duration_ms": 9357.827,
+      "cost": 0.08,
+      "artifacts": [
+        "runs/wo-gh-1/intake.output.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "/home/runner/work/_temp/operator-xkvlf8_g/launcher"
+      },
+      "measured_tokens": 3220,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 464,
+        "output_tokens": 200,
+        "cached_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 664,
+        "input_tokens_includes_cache": true
+      },
+      "fixed_fee_cents": 8,
+      "attempts": [
+        {
+          "status": "completed",
+          "reason": null,
+          "usage": {
+            "input_tokens": 464,
+            "output_tokens": 200
+          },
+          "usage_complete": true
+        }
+      ],
+      "usage_complete": true
+    },
+    {
+      "station": "spec-writer",
+      "status": "failed",
+      "detail": "Executor failed: command executor exited 1: the request could not be prepared (ValueError); ValueError: Missing or rescoped brief",
+      "duration_ms": 73.824,
+      "cost": 0.2,
+      "artifacts": [
+        "runs/wo-gh-1/spec-writer.packet.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "/home/runner/work/_temp/operator-xkvlf8_g/launcher"
+      },
+      "measured_tokens": 5688,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_includes_cache": true
+      },
+      "fixed_fee_cents": 20,
+      "attempts": [
+        {
+          "status": "failed",
+          "reason": "the request could not be prepared (ValueError)",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "usage_complete": true
+        }
+      ],
+      "usage_complete": true
+    },
+    {
+      "station": "test-writer",
+      "status": "failed",
+      "detail": "Executor failed: command executor exited 1: the request could not be prepared (ValueError); ValueError: Missing or rescoped brief",
+      "duration_ms": 87.844,
+      "cost": 0.4,
+      "artifacts": [
+        "runs/wo-gh-1/test-writer.packet.md"
+      ],
+      "configured_model": "gpt-6.3-astra",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "/home/runner/work/_temp/operator-xkvlf8_g/launcher"
+      },
+      "measured_tokens": 4579,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_includes_cache": true
+      },
+      "fixed_fee_cents": 40,
+      "attempts": [
+        {
+          "status": "failed",
+          "reason": "the request could not be prepared (ValueError)",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "usage_complete": true
+        }
+      ],
+      "usage_complete": true
+    },
+    {
+      "station": "interaction-gate",
+      "status": "failed",
+      "detail": "Interaction preflight: Missing pre-build craft plan",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "executor": null
+    },
+    {
+      "station": "builder",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "checks-gate",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-spec",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-security",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-tests",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-architecture",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-design",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "reviewer-ux",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "approver",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "triage-human",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "deployer",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    },
+    {
+      "station": "observer",
+      "status": "not_run",
+      "detail": "The run ended before this station ran.",
+      "duration_ms": 0,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null
+    }
+  ],
+  "verdict": "gate_failed",
+  "human_required": false,
+  "max_loopbacks": 2,
+  "loopbacks": 0,
+  "deployment_status": null,
+  "verify_results": [],
+  "risk_hints": [],
+  "decision": {
+    "approver": {
+      "reviews_counted": [],
+      "reviews_expected": [
+        "reviewer-spec",
+        "reviewer-security",
+        "reviewer-tests",
+        "reviewer-architecture",
+        "reviewer-design",
+        "reviewer-ux"
+      ],
+      "rule": "The run ended (checks_stopped) before the approver step, so no reviews were aggregated into a verdict.",
+      "reliability": {
+        "required": 6,
+        "completed": 0,
+        "completion_rate": 0.0,
+        "dispatches": 0,
+        "corrections": 0,
+        "correction_rate": null,
+        "recovered": 0,
+        "recovery_rate": null
+      }
+    },
+    "human_gate": {
+      "required": false,
+      "rule": "No approver verdict was produced by this pipeline and no risk hints matched (scanned: auth, payments, data-deletion, production-deploy, secrets, publishing), so no human is required.",
+      "hints_matched": []
+    }
+  },
+  "warnings": [
+    "Quality not measured: No independent grader compared the product with a reference in this run. The reviewers read it, which does not prove how it looks or feels"
+  ],
+  "astra_measured_tokens_total": 0,
+  "base_ref": "e183c1a17590f11d11b5dbc4a00ac5bafb92cd2e",
+  "evidence": [],
+  "cost": {
+    "total": 0.68,
+    "measured_steps": 3,
+    "unmeasured_steps": 0,
+    "stations": {
+      "intake": {
+        "partition": 47000,
+        "consumed": 664,
+        "amount": 0.08,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "spec-writer": {
+        "partition": 95000,
+        "consumed": 0,
+        "amount": 0.2,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "test-writer": {
+        "partition": 140000,
+        "consumed": 0,
+        "amount": 0.4,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "builder": {
+        "partition": 740000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-spec": {
+        "partition": 90000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-security": {
+        "partition": 46000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-tests": {
+        "partition": 205000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-architecture": {
+        "partition": 46000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-design": {
+        "partition": 205000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "reviewer-ux": {
+        "partition": 205000,
+        "consumed": 0,
+        "amount": 0.0,
+        "priced": true,
+        "source": "operator fee schedule",
+        "label": "fixed USD dispatch fees"
+      },
+      "approver": {
+        "partition": 1250,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "triage-human": {
+        "partition": 1250,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "deployer": {
+        "partition": 1250,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      },
+      "observer": {
+        "partition": 1250,
+        "consumed": 0,
+        "amount": null,
+        "priced": false,
+        "source": null,
+        "label": "tokens only: unmeasured in money (no recorded price covers this station)"
+      }
+    }
+  },
+  "practices": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [],
+      "test-writer": [],
+      "builder": [],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [],
+      "reviewer-tests": [],
+      "reviewer-architecture": [],
+      "reviewer-design": [],
+      "reviewer-ux": [],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "excluded_topics": [],
+    "active_count": 0
+  },
+  "skills": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [
+        "architecture-fundamentals",
+        "environment-art",
+        "game-design-feel",
+        "interaction-continuity",
+        "spec-writing"
+      ],
+      "test-writer": [
+        "game-engineering",
+        "interaction-continuity",
+        "motion-timing",
+        "test-design"
+      ],
+      "builder": [
+        "architecture-fundamentals",
+        "environment-art",
+        "game-design-feel",
+        "game-engineering",
+        "image-to-code",
+        "implementation-craft",
+        "interaction-continuity",
+        "motion-timing",
+        "security-baseline"
+      ],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [
+        "security-baseline"
+      ],
+      "reviewer-tests": [
+        "interaction-continuity",
+        "test-design"
+      ],
+      "reviewer-architecture": [
+        "architecture-fundamentals"
+      ],
+      "reviewer-design": [
+        "environment-art",
+        "explainer-video",
+        "image-to-code",
+        "interaction-continuity",
+        "motion-timing"
+      ],
+      "reviewer-ux": [
+        "interaction-continuity"
+      ],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "disabled": [],
+    "catalog_count": 24,
+    "signals": {
+      "surfaces": [
+        "content",
+        "ui"
+      ],
+      "product_types": [
+        "game"
+      ],
+      "kinds": [
+        "feature"
+      ]
+    }
+  },
+  "token_usage": {
+    "input_tokens": 464,
+    "output_tokens": 200,
+    "cached_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "reasoning_tokens": 0,
+    "total_tokens": 664,
+    "measured_calls": 3,
+    "unmeasured_calls": 0,
+    "calls": 3,
+    "retries": 0,
+    "complete": true,
+    "by_station": {
+      "intake": {
+        "calls": 1,
+        "measured_calls": 1,
+        "total_tokens": 664
+      },
+      "spec-writer": {
+        "calls": 1,
+        "measured_calls": 1,
+        "total_tokens": 0
+      },
+      "test-writer": {
+        "calls": 1,
+        "measured_calls": 1,
+        "total_tokens": 0
+      }
+    },
+    "by_model": {
+      "unreported": {
+        "calls": 3,
+        "measured_calls": 3,
+        "total_tokens": 664
+      }
+    }
+  },
+  "efficiency": {
+    "limits": {
+      "cache_read_weight": 1,
+      "carry_passed_reviews": true,
+      "max_agent_calls": 32,
+      "max_packet_tokens": 48000,
+      "max_run_tokens": 2000000,
+      "max_runtime_turns": 100,
+      "require_usage": true,
+      "station_budgets": {
+        "approver": 1250,
+        "builder": 740000,
+        "deployer": 1250,
+        "intake": 47000,
+        "observer": 1250,
+        "reviewer-architecture": 46000,
+        "reviewer-design": 205000,
+        "reviewer-security": 46000,
+        "reviewer-spec": 90000,
+        "reviewer-tests": 205000,
+        "reviewer-ux": 205000,
+        "spec-writer": 95000,
+        "test-writer": 140000,
+        "triage-human": 1250,
+        "visual_judge": 176000
+      },
+      "tool_output_tokens": 2000
+    },
+    "stopped": false
+  },
+  "run_id": "b71bc6fa91644cb8b092cca62bdb8f11",
+  "delivery_state": "unverified",
+  "outcome": {
+    "practice_review": {},
+    "release_controlled": true,
+    "policy_digest": "60ded978faacaa5c747bbfcfd6e4115a796f8291a6e37e46a32ef17fec5c8d0d",
+    "metered": false,
+    "domain": "visual",
+    "anchor": "Umbral reference game, ten scenes",
+    "examples": [
+      {
+        "expected": "playable\n",
+        "input": "start"
+      }
+    ],
+    "attempts": [],
+    "order_spent_cents": {
+      "intake": 8,
+      "spec-writer": 20,
+      "test-writer": 40
+    },
+    "station_cents": {
+      "builder": 640,
+      "intake": 47,
+      "reviewer-architecture": 46,
+      "reviewer-design": 205,
+      "reviewer-security": 46,
+      "reviewer-spec": 90,
+      "reviewer-tests": 205,
+      "reviewer-ux": 205,
+      "spec-writer": 95,
+      "test-writer": 140,
+      "visual_judge": 250
+    },
+    "attempt_limit": 8,
+    "cap_cents": 2000,
+    "passed": false
+  },
+  "checkpoint": {
+    "last_completed_station": "interaction-gate",
+    "elapsed_ms": 9638.784,
+    "usage_so_far": {
+      "input_tokens": 464,
+      "output_tokens": 200,
+      "cached_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "total_tokens": 664,
+      "measured_calls": 3,
+      "unmeasured_calls": 0,
+      "calls": 3,
+      "retries": 0,
+      "complete": true,
+      "by_station": {
+        "intake": {
+          "calls": 1,
+          "measured_calls": 1,
+          "total_tokens": 664
+        },
+        "spec-writer": {
+          "calls": 1,
+          "measured_calls": 1,
+          "total_tokens": 0
+        },
+        "test-writer": {
+          "calls": 1,
+          "measured_calls": 1,
+          "total_tokens": 0
+        }
+      },
+      "by_model": {
+        "unreported": {
+          "calls": 3,
+          "measured_calls": 3,
+          "total_tokens": 664
+        }
+      }
+    }
+  },
+  "exit_status": "checks_stopped",
+  "termination_reason": "Interaction preflight: Missing pre-build craft plan",
+  "budgets": {
+    "stations": {
+      "intake": {
+        "partition": 47000,
+        "consumed": 664,
+        "measured_tokens": 664,
+        "calls": 1,
+        "unmeasured_calls": 0
+      },
+      "spec-writer": {
+        "partition": 95000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 1,
+        "unmeasured_calls": 0
+      },
+      "test-writer": {
+        "partition": 140000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 1,
+        "unmeasured_calls": 0
+      },
+      "builder": {
+        "partition": 740000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-spec": {
+        "partition": 90000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-security": {
+        "partition": 46000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-tests": {
+        "partition": 205000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-architecture": {
+        "partition": 46000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-design": {
+        "partition": 205000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "reviewer-ux": {
+        "partition": 205000,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "approver": {
+        "partition": 1250,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "triage-human": {
+        "partition": 1250,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "deployer": {
+        "partition": 1250,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      },
+      "observer": {
+        "partition": 1250,
+        "consumed": 0,
+        "measured_tokens": 0,
+        "calls": 0,
+        "unmeasured_calls": 0
+      }
+    },
+    "outcomes": [],
+    "source": "per-attempt usage artifacts (token-efficiency), summed per station"
+  },
+  "envelope": {
+    "builder_attempts": 8,
+    "max_loopbacks": 2,
+    "correction_reserve": 4,
+    "first_pass_attempts": 4,
+    "max_agent_calls": 32,
+    "max_run_tokens": 2000000,
+    "max_packet_tokens": 48000,
+    "max_runtime_turns": 100,
+    "station_partitions": {
+      "intake": 47000,
+      "spec-writer": 95000,
+      "test-writer": 140000,
+      "builder": 740000,
+      "reviewer-spec": 90000,
+      "reviewer-security": 46000,
+      "reviewer-tests": 205000,
+      "reviewer-architecture": 46000,
+      "reviewer-design": 205000,
+      "reviewer-ux": 205000,
+      "approver": 1250,
+      "triage-human": 1250,
+      "deployer": 1250,
+      "observer": 1250
+    },
+    "warnings": [],
+    "funding": {
+      "stations": {
+        "reviewer-ux": {
+          "dispatches": 1,
+          "fee_cents": 95,
+          "required_cents": 95,
+          "partition_cents": 205,
+          "funded": true,
+          "affordable_dispatches": 2
+        },
+        "intake": {
+          "dispatches": 1,
+          "fee_cents": 8,
+          "required_cents": 8,
+          "partition_cents": 47,
+          "funded": true
+        },
+        "test-writer": {
+          "dispatches": 1,
+          "fee_cents": 40,
+          "required_cents": 40,
+          "partition_cents": 140,
+          "funded": true
+        },
+        "reviewer-security": {
+          "dispatches": 1,
+          "fee_cents": 45,
+          "required_cents": 45,
+          "partition_cents": 46,
+          "funded": true,
+          "affordable_dispatches": 1
+        },
+        "reviewer-tests": {
+          "dispatches": 1,
+          "fee_cents": 95,
+          "required_cents": 95,
+          "partition_cents": 205,
+          "funded": true,
+          "affordable_dispatches": 2
+        },
+        "reviewer-architecture": {
+          "dispatches": 1,
+          "fee_cents": 45,
+          "required_cents": 45,
+          "partition_cents": 46,
+          "funded": true,
+          "affordable_dispatches": 1
+        },
+        "reviewer-design": {
+          "dispatches": 1,
+          "fee_cents": 95,
+          "required_cents": 95,
+          "partition_cents": 205,
+          "funded": true,
+          "affordable_dispatches": 2
+        },
+        "builder": {
+          "dispatches": 8,
+          "fee_cents": 80,
+          "required_cents": 640,
+          "partition_cents": 640,
+          "funded": true
+        },
+        "spec-writer": {
+          "dispatches": 1,
+          "fee_cents": 20,
+          "required_cents": 20,
+          "partition_cents": 95,
+          "funded": true
+        },
+        "reviewer-spec": {
+          "dispatches": 1,
+          "fee_cents": 40,
+          "required_cents": 40,
+          "partition_cents": 90,
+          "funded": true,
+          "affordable_dispatches": 2
+        },
+        "visual_judge": {
+          "dispatches": 10,
+          "fee_cents": 25,
+          "required_cents": 250,
+          "partition_cents": 250,
+          "funded": true
+        }
+      },
+      "warnings": [
+        "reviewer-architecture is funded for 1 dispatches, fewer than the 3 rounds this run allows",
+        "reviewer-design is funded for 2 dispatches, fewer than the 3 rounds this run allows",
+        "reviewer-security is funded for 1 dispatches, fewer than the 3 rounds this run allows",
+        "reviewer-spec is funded for 2 dispatches, fewer than the 3 rounds this run allows",
+        "reviewer-tests is funded for 2 dispatches, fewer than the 3 rounds this run allows",
+        "reviewer-ux is funded for 2 dispatches, fewer than the 3 rounds this run allows"
+      ]
+    }
+  },
+  "quality": {
+    "status": "not_measured",
+    "reason": "No independent grader compared the product with a reference in this run. The reviewers read it, which does not prove how it looks or feels"
+  }
+}

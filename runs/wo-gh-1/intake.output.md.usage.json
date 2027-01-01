@@ -1,0 +1,1 @@
+{"schema": "anvil/usage@1", "engine": "responses", "station": "intake", "usage": {"input_tokens": 464, "output_tokens": 200}, "complete": true, "usage_basis": "measured", "attempts": [{"status": "completed", "reason": null, "usage": {"input_tokens": 464, "output_tokens": 200}, "usage_complete": true}]}
