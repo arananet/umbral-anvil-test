@@ -46,14 +46,21 @@ def padded(source):
 
 
 def answers(fixture):
-    """Deterministic station answers. The judge refuses the first build, so the correction path runs too."""
+    """Deterministic station answers. Intake cuts the scope once and the judge refuses the first build, so the correction paths run too."""
     from anvil import iteration, review_contract
-    rounds, pending = [], []
+    rounds, pending, asked_intake = [], [], []
 
     def answer(station, body):
         task = body["input"][0]["content"][0]["text"]
         if station == "intake":
-            return json.loads((fixture / "intake.json").read_text())
+            value = json.loads((fixture / "intake.json").read_text())
+            asked_intake.append(1)
+            if len(asked_intake) == 1:
+                # What a real intake answered in run 53192717959. The owner approved the whole scope.
+                value["intake_outcome"] = dict(
+                    outcome="rescoped", reasons=["The requested full game spans multiple features."] * 3,
+                    rescoped_description="Implement one original canvas route screen with Spanish controls. " * 3)
+            return value
         if station == "spec-writer":
             return json.loads((fixture / "craft.json").read_text())
         if station == "test-writer":
