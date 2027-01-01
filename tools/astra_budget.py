@@ -421,6 +421,17 @@ def main():
                 raise
             if not resume and not policy.config.get("experimental"):
                 check_plan(budget, estimates)
+            if not resume and policy.config["isolated_runtime"]["launcher"] == "launcher":
+                from rehearsal import rehearse
+
+                def trial(where):
+                    free = Budget(cfg, *rates, where, profile)
+                    free.requirements = policy.config.get("request_requirements", {})
+                    free.visual_limit = estimates.get("visual_judge", (0,))[0]
+                    return free
+                print("Rehearsing the whole line without a model", flush=True)
+                for station, size in rehearse(Path.cwd().resolve(), policy.root, trial, order_file):
+                    print(f"  {station}: {size} bytes", flush=True)
             identity = hashlib.sha256(order_file.read_bytes() + policy.digest.encode() + raw_profile.encode()).hexdigest()
             ledger = policy.root / (order + ".astra-ledger")
             if remote and resume:
@@ -431,7 +442,7 @@ def main():
                 budget.visual_limit = estimates["visual_judge"][0]
         except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:
             # Our own ValueErrors carry fixed texts, digests and station names.
-            cause = str(exc)[:300] if type(exc) is ValueError else type(exc).__name__
+            cause = str(exc)[:900] if type(exc) is ValueError else type(exc).__name__
             budget.stop = budget.stop or f"No paid execution, preflight failed: {cause}"
             budget.save()
             raise SystemExit(budget.stop) from None
