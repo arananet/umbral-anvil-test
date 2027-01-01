@@ -1,0 +1,190 @@
+{
+ "id": "6bb0af03e6984081b11a750a7959adae",
+ "work_order_id": "wo-gh-1",
+ "owner": false,
+ "note": "El juego no se le parece en nada al ejemplo",
+ "trace": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/trace.json",
+ "minimum": 8,
+ "states": [
+  {
+   "id": "390x844/entry",
+   "frame": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/390x844-entry.png",
+   "scores": {
+    "composition and hierarchy": 8,
+    "palette and contrast": 6,
+    "texture": 7,
+    "detail": 6,
+    "lighting": 5,
+    "visual consistency": 7,
+    "responsive layout": 8,
+    "component/atmosphere": 5,
+    "component/figure": 7,
+    "component/forest": 6,
+    "component/ground": 7,
+    "component/interface": 7
+   }
+  },
+  {
+   "id": "390x844/changed",
+   "frame": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/390x844-changed.png",
+   "scores": {
+    "composition and hierarchy": 8,
+    "palette and contrast": 7,
+    "texture": 7,
+    "detail": 7,
+    "lighting": 7,
+    "visual consistency": 7,
+    "responsive layout": 8,
+    "component/atmosphere": 8,
+    "component/figure": 7,
+    "component/forest": 8,
+    "component/ground": 7,
+    "component/interface": 6
+   }
+  },
+  {
+   "id": "390x844/failure",
+   "frame": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/390x844-failure.png",
+   "scores": {
+    "composition and hierarchy": 8,
+    "palette and contrast": 7,
+    "texture": 7,
+    "detail": 7,
+    "lighting": 7,
+    "visual consistency": 8,
+    "responsive layout": 8,
+    "component/atmosphere": 8,
+    "component/figure": 8,
+    "component/forest": 8,
+    "component/ground": 7,
+    "component/interface": 7
+   }
+  },
+  {
+   "id": "390x844/recovery",
+   "frame": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/390x844-recovery.png",
+   "scores": {
+    "composition and hierarchy": 8,
+    "palette and contrast": 7,
+    "texture": 7,
+    "detail": 7,
+    "lighting": 7,
+    "visual consistency": 8,
+    "responsive layout": 8,
+    "component/atmosphere": 8,
+    "component/figure": 7,
+    "component/forest": 8,
+    "component/ground": 7,
+    "component/interface": 7
+   }
+  },
+  {
+   "id": "390x844/complete",
+   "frame": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/390x844-complete.png",
+   "scores": {
+    "composition and hierarchy": 9,
+    "palette and contrast": 7,
+    "texture": 7,
+    "detail": 7,
+    "lighting": 7,
+    "visual consistency": 8,
+    "responsive layout": 9,
+    "component/atmosphere": 8,
+    "component/figure": 8,
+    "component/forest": 8,
+    "component/ground": 7,
+    "component/interface": 8
+   }
+  },
+  {
+   "id": "1280x800/entry",
+   "frame": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/1280x800-entry.png",
+   "scores": {
+    "composition and hierarchy": 8,
+    "palette and contrast": 6,
+    "texture": 7,
+    "detail": 6,
+    "lighting": 5,
+    "visual consistency": 7,
+    "responsive layout": 9,
+    "component/atmosphere": 5,
+    "component/figure": 7,
+    "component/forest": 7,
+    "component/ground": 7,
+    "component/interface": 7
+   }
+  },
+  {
+   "id": "1280x800/changed",
+   "frame": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/1280x800-changed.png",
+   "scores": {
+    "composition and hierarchy": 8,
+    "palette and contrast": 7,
+    "texture": 7,
+    "detail": 7,
+    "lighting": 7,
+    "visual consistency": 8,
+    "responsive layout": 9,
+    "component/atmosphere": 8,
+    "component/figure": 7,
+    "component/forest": 8,
+    "component/ground": 7,
+    "component/interface": 8
+   }
+  },
+  {
+   "id": "1280x800/failure",
+   "frame": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/1280x800-failure.png",
+   "scores": {
+    "composition and hierarchy": 8,
+    "palette and contrast": 7,
+    "texture": 7,
+    "detail": 7,
+    "lighting": 7,
+    "visual consistency": 8,
+    "responsive layout": 8,
+    "component/atmosphere": 8,
+    "component/figure": 8,
+    "component/forest": 8,
+    "component/ground": 7,
+    "component/interface": 7
+   }
+  },
+  {
+   "id": "1280x800/recovery",
+   "frame": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/1280x800-recovery.png",
+   "scores": {
+    "composition and hierarchy": 8,
+    "palette and contrast": 7,
+    "texture": 7,
+    "detail": 7,
+    "lighting": 7,
+    "visual consistency": 8,
+    "responsive layout": 9,
+    "component/atmosphere": 8,
+    "component/figure": 7,
+    "component/forest": 8,
+    "component/ground": 7,
+    "component/interface": 8
+   }
+  },
+  {
+   "id": "1280x800/complete",
+   "frame": "runs/wo-gh-1/journey-ab6408b96093410fb7ab9aaaf25d0f2f/1280x800-complete.png",
+   "scores": {
+    "composition and hierarchy": 8,
+    "palette and contrast": 7,
+    "texture": 7,
+    "detail": 7,
+    "lighting": 7,
+    "visual consistency": 8,
+    "responsive layout": 8,
+    "component/atmosphere": 8,
+    "component/figure": 8,
+    "component/forest": 8,
+    "component/ground": 7,
+    "component/interface": 8
+   }
+  }
+ ]
+}

@@ -6,13 +6,13 @@
 
 ## About
 
-A disposable ANVIL consumer repository for a single controlled comparison. The spec at `.openspec/specs/umbral/spec.md` carries one brief at brief level: a monochrome ink bamboo forest browser game. The ANVIL line implements it with GPT-6.3 Astra at every station (this repo's decision 0001), under the factory's full ceremony: filed spec, work order, checks gate, reviewer panel, human gate. The owner compares the result against the same brief produced by a direct single model pass and by a hand built proof.
+A disposable ANVIL consumer repository for a single controlled comparison. The spec at `.openspec/specs/umbral/spec.md` carries one brief at brief level: a browser game that looks like its reference painting. The ANVIL line implements it with GPT-6.3 Astra at every station (this repo's decision 0001), under the factory's full ceremony: filed spec, work order, checks gate, reviewer panel, human gate. The owner compares the result against the same brief produced by a direct single model pass and by a hand built proof.
 
 ## The experiment
 
 - Canonical spec: `.openspec/specs/umbral/spec.md`
 - Work order: `work-orders/issue-1.json` (wo-gh-1)
-- Checks gate: C1 to C5 plus S6, in `tools/checks/umbral_check.mjs`, wired in `anvil.json`
+- Checks gate: C1 to C6 plus S6, in `tools/checks/umbral_check.mjs`, wired in `anvil.json`
 - The run stops at the human gate on its branch. Nothing merges and nothing publishes from this repo.
 - The final verdict is the owner playing the page.
 
